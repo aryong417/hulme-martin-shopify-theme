@@ -1,0 +1,263 @@
+<div class="m-util m-util--article{% if section.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if section.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if section.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}{% if section.settings.entrance_animation != 'none' %} m-animate{% endif %}" {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %} data-m-animation="{{ section.settings.entrance_animation }}" data-animation-trigger="{{ section.settings.animation_trigger }}" style="--mu-max:{% if section.settings.inner_width > 0 %}{{ section.settings.inner_width }}px{% else %}none{% endif %};--mu-top:{{ section.settings.padding_top }}px;--mu-bottom:{{ section.settings.padding_bottom }}px;--mu-side:{{ section.settings.padding_side }}px;--mu-tt:{{ section.settings.padding_top_tablet }}px;--mu-tb:{{ section.settings.padding_bottom_tablet }}px;--mu-ts:{{ section.settings.padding_side_tablet }}px;--mu-mt:{{ section.settings.padding_top_mobile }}px;--mu-mb:{{ section.settings.padding_bottom_mobile }}px;--mu-ms:{{ section.settings.padding_side_mobile }}px;--mu-outer-top:{{ section.settings.margin_top }}px;--mu-outer-bottom:{{ section.settings.margin_bottom }}px;--mu-bg:{{ section.settings.bg_color }};--mu-color:{{ section.settings.text_color }};">
+<div class="m-util__inner">{% if article != blank %}<article class="m-util__article" itemscope itemtype="https://schema.org/BlogPosting"><header class="m-util__heading"><p class="m-util__eyebrow">{{ article.published_at | date: format: 'date' }}{% if section.settings.show_author %} · {{ article.author | escape }}{% endif %}</p><h1 itemprop="headline">{{ article.title | escape }}</h1><a href="{{ blog.url }}" class="m-util__link">← {{ 'meridian.utility.back_to_journal' | t }}</a></header>
+{% if article.image != blank %}<div class="m-util__article-cover">{% assign article_alt = article.image.alt | default: article.title %}{{ article.image | image_url: width: 1800 | image_tag: loading: 'eager', widths: '750, 1100, 1500, 1800', sizes: '100vw', alt: article_alt }}</div>{% endif %}
+<div class="m-util__rte rte" itemprop="articleBody">{{ article.content }}</div>
+{% if section.settings.show_tags and article.tags.size > 0 %}<div class="m-util__tags">{% for tag in article.tags %}<a href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag | escape }}</a>{% endfor %}</div>{% endif %}
+{% if blog.comments_enabled? and section.settings.show_comments %}<section class="m-util__comments"><h2>{{ 'meridian.utility.comments' | t }} ({{ article.comments_count }})</h2>
+{% paginate article.comments by 15 %}{% for comment in article.comments %}<div class="m-util__comment"><strong>{{ comment.author | escape }}</strong><small>{{ comment.created_at | date: format: 'date' }}</small><div class="rte">{{ comment.content }}</div></div>{% endfor %}
+{% if paginate.pages > 1 %}<nav class="m-util__pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{% endif %}{% endpaginate %}
+{% form 'new_comment', article %}{% if form.posted_successfully? %}<p role="status">{{ 'meridian.utility.comment_success' | t }}</p>{% endif %}{{ form.errors | default_errors }}
+<label for="CommentAuthor">{{ 'meridian.customer.first_name' | t }}</label><input id="CommentAuthor" name="comment[author]" required value="{{ form.author | escape }}">
+<label for="CommentEmail">{{ 'meridian.customer.email' | t }}</label><input id="CommentEmail" type="email" name="comment[email]" required value="{{ form.email | escape }}">
+<label for="CommentBody">{{ 'meridian.utility.comment_body' | t }}</label><textarea id="CommentBody" name="comment[body]" required rows="5">{{ form.body }}</textarea>
+<button class="m-util__button" type="submit">{{ 'meridian.utility.post_comment' | t }}</button>{% endform %}
+</section>{% endif %}</article>{% endif %}
+{% content_for 'blocks' %}</div></div>
+{% if section.settings.advanced_css != blank %}<style>#shopify-section-{{ section.id }} .m-util { {{ section.settings.advanced_css }} }</style>{% endif %}
+{% schema %}{
+  "name": "t:sections.main_article.name",
+  "tag": "section",
+  "class": "m-utility-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main_article.settings.show_author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "t:sections.main_article.settings.show_tags",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_comments",
+      "label": "t:sections.main_article.settings.show_comments",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:sections.main_article.settings.anchor_id"
+    },
+    {
+      "type": "range",
+      "id": "inner_width",
+      "label": "t:sections.main_article.settings.inner_width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1380
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.main_article.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.main_article.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_side",
+      "label": "t:sections.main_article.settings.padding_side",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.main_article.settings.bg_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.main_article.settings.text_color",
+      "default": "#142033"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:sections.main_article.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:sections.main_article.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:sections.main_article.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:sections.main_article.settings.custom_class"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "t:sections.main_article.settings.entrance_animation",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.main_article.options.entrance_animation.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:sections.main_article.options.entrance_animation.fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:sections.main_article.options.entrance_animation.fade-up"
+        },
+        {
+          "value": "slide-left",
+          "label": "t:sections.main_article.options.entrance_animation.slide-left"
+        },
+        {
+          "value": "slide-right",
+          "label": "t:sections.main_article.options.entrance_animation.slide-right"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "animation_trigger",
+      "label": "t:sections.main_article.settings.animation_trigger",
+      "options": [
+        {
+          "value": "load",
+          "label": "t:sections.main_article.options.animation_trigger.load"
+        },
+        {
+          "value": "scroll",
+          "label": "t:sections.main_article.options.animation_trigger.scroll"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "textarea",
+      "id": "advanced_css",
+      "label": "t:sections.main_article.settings.custom_css"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_tablet",
+      "label": "t:sections.main_article.settings.padding_top_tablet",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 68,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_tablet",
+      "label": "t:sections.main_article.settings.padding_bottom_tablet",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 68,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_side_tablet",
+      "label": "t:sections.main_article.settings.padding_side_tablet",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.main_article.settings.padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.main_article.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_side_mobile",
+      "label": "t:sections.main_article.settings.padding_side_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:sections.main_article.settings.margin_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:sections.main_article.settings.margin_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main_article.presets.0"
+    }
+  ]
+}{% endschema %}

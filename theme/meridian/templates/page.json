@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "eyebrow": "Hulme Martin",
+        "show_page_content": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

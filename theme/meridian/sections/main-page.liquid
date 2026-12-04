@@ -1,0 +1,330 @@
+<div class="m-util m-util--page{% if section.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if section.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if section.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}{% if section.settings.entrance_animation != 'none' %} m-animate{% endif %}" {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %} data-m-animation="{{ section.settings.entrance_animation }}" data-animation-trigger="{{ section.settings.animation_trigger }}" style="--mu-max:{% if section.settings.inner_width > 0 %}{{ section.settings.inner_width }}px{% else %}none{% endif %};--mu-top:{{ section.settings.padding_top }}px;--mu-bottom:{{ section.settings.padding_bottom }}px;--mu-side:{{ section.settings.padding_side }}px;--mu-tt:{{ section.settings.padding_top_tablet }}px;--mu-tb:{{ section.settings.padding_bottom_tablet }}px;--mu-ts:{{ section.settings.padding_side_tablet }}px;--mu-mt:{{ section.settings.padding_top_mobile }}px;--mu-mb:{{ section.settings.padding_bottom_mobile }}px;--mu-ms:{{ section.settings.padding_side_mobile }}px;--mu-outer-top:{{ section.settings.margin_top }}px;--mu-outer-bottom:{{ section.settings.margin_bottom }}px;--mu-bg:{{ section.settings.bg_color }};--mu-color:{{ section.settings.text_color }};">
+<div class="m-util__inner">{% case request.page_type %}
+{% when 'page' %}
+{% if page != blank %}<header class="m-util__heading"><span class="m-util__eyebrow">{{ section.settings.eyebrow | escape }}</span><h1>{{ page.title | escape }}</h1></header>{% if section.settings.show_page_content and page.content != blank %}<div class="m-util__rte rte">{{ page.content }}</div>{% endif %}{% endif %}
+{% when 'customers/login' %}
+<div class="m-util__card m-util__card--small"><h1>{{ 'meridian.customer.sign_in' | t }}</h1>
+{% form 'customer_login' %}
+{{ form.errors | default_errors }}
+<label for="CustomerEmail">{{ 'meridian.customer.email' | t }}</label><input id="CustomerEmail" type="email" name="customer[email]" autocomplete="email" required>
+<label for="CustomerPassword">{{ 'meridian.customer.password' | t }}</label><input id="CustomerPassword" type="password" name="customer[password]" autocomplete="current-password" required>
+<button type="submit" class="m-util__button">{{ 'meridian.customer.sign_in' | t }}</button>{% endform %}
+<details class="m-util__disclosure"><summary>{{ 'meridian.customer.forgot_password' | t }}</summary>
+{% form 'recover_customer_password' %}{% if form.posted_successfully? %}<p role="status">{{ 'meridian.customer.recover_sent' | t }}</p>{% endif %}{{ form.errors | default_errors }}
+<label for="RecoverEmail">{{ 'meridian.customer.email' | t }}</label><input type="email" id="RecoverEmail" name="email" autocomplete="email" required>
+<button class="m-util__button" type="submit">{{ 'meridian.customer.send_recovery' | t }}</button>{% endform %}</details>
+<a href="{{ routes.account_register_url }}" class="m-util__link">{{ 'meridian.customer.create_account' | t }}</a></div>
+{% when 'customers/register' %}
+<div class="m-util__card m-util__card--small"><h1>{{ 'meridian.customer.create_account' | t }}</h1>
+{% form 'create_customer' %}{{ form.errors | default_errors }}
+<label for="RegisterFirst">{{ 'meridian.customer.first_name' | t }}</label><input id="RegisterFirst" type="text" name="customer[first_name]" autocomplete="given-name" value="{{ form.first_name | escape }}">
+<label for="RegisterLast">{{ 'meridian.customer.last_name' | t }}</label><input id="RegisterLast" type="text" name="customer[last_name]" autocomplete="family-name" value="{{ form.last_name | escape }}">
+<label for="RegisterEmail">{{ 'meridian.customer.email' | t }}</label><input id="RegisterEmail" type="email" name="customer[email]" autocomplete="email" required value="{{ form.email | escape }}">
+<label for="RegisterPassword">{{ 'meridian.customer.password' | t }}</label><input id="RegisterPassword" type="password" name="customer[password]" autocomplete="new-password" required>
+<button class="m-util__button" type="submit">{{ 'meridian.customer.create_account' | t }}</button>{% endform %}
+<a href="{{ routes.account_login_url }}" class="m-util__link">{{ 'meridian.customer.sign_in' | t }}</a></div>
+{% when 'customers/reset_password' %}
+<div class="m-util__card m-util__card--small"><h1>{{ 'meridian.customer.reset_password' | t }}</h1>
+{% form 'reset_customer_password' %}{{ form.errors | default_errors }}
+<label for="ResetPassword">{{ 'meridian.customer.new_password' | t }}</label><input id="ResetPassword" name="customer[password]" type="password" autocomplete="new-password" required>
+<label for="ResetConfirmation">{{ 'meridian.customer.confirm_password' | t }}</label><input id="ResetConfirmation" name="customer[password_confirmation]" type="password" autocomplete="new-password" required>
+<button class="m-util__button" type="submit">{{ 'meridian.customer.reset_password' | t }}</button>{% endform %}</div>
+{% when 'customers/activate_account' %}
+<div class="m-util__card m-util__card--small"><h1>{{ 'meridian.customer.activate_account' | t }}</h1>
+{% form 'activate_customer_password' %}{{ form.errors | default_errors }}
+<label for="ActivatePassword">{{ 'meridian.customer.new_password' | t }}</label><input id="ActivatePassword" name="customer[password]" type="password" autocomplete="new-password" required>
+<label for="ActivateConfirm">{{ 'meridian.customer.confirm_password' | t }}</label><input id="ActivateConfirm" name="customer[password_confirmation]" type="password" autocomplete="new-password" required>
+<button class="m-util__button" type="submit">{{ 'meridian.customer.activate_account' | t }}</button><button class="m-util__button m-util__button--outline" name="decline" type="submit">{{ 'meridian.customer.decline' | t }}</button>{% endform %}</div>
+{% when 'customers/account' %}
+<header class="m-util__heading"><p class="m-util__eyebrow">{{ 'meridian.customer.my_account' | t }}</p><h1>{{ 'meridian.customer.welcome' | t: name: customer.first_name }}</h1><div class="m-util__actions"><a href="{{ routes.account_addresses_url }}" class="m-util__link">{{ 'meridian.customer.addresses' | t }}</a><a href="{{ routes.account_logout_url }}" class="m-util__link">{{ 'meridian.customer.sign_out' | t }}</a></div></header>
+<div class="m-util__grid m-util__grid--account"><div><h2>{{ 'meridian.customer.order_history' | t }}</h2>
+{% paginate customer.orders by 12 %}
+{% if customer.orders.size > 0 %}<div class="m-util__scroll"><table><thead><tr><th scope="col">{{ 'meridian.customer.order' | t }}</th><th scope="col">{{ 'meridian.customer.date' | t }}</th><th scope="col">{{ 'meridian.customer.total' | t }}</th><th scope="col">{{ 'meridian.customer.status' | t }}</th></tr></thead><tbody>
+{% for purchase in customer.orders %}<tr><td><a href="{{ purchase.customer_url }}">{{ purchase.name | escape }}</a></td><td>{{ purchase.created_at | date: format: 'date' }}</td><td>{{ purchase.total_price | money }}</td><td>{{ purchase.financial_status_label | escape }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p>{{ 'meridian.customer.no_orders' | t }}</p>{% endif %}
+{% if paginate.pages > 1 %}<nav class="m-util__pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{% endif %}{% endpaginate %}</div>
+<aside class="m-util__card"><h2>{{ 'meridian.customer.account_details' | t }}</h2><p>{{ customer.name | escape }}</p><p>{{ customer.email | escape }}</p>{% if customer.default_address %}<div>{{ customer.default_address | format_address }}</div>{% endif %}</aside></div>
+{% when 'customers/order' %}
+<nav class="m-util__breadcrumb"><a href="{{ routes.account_url }}">← {{ 'meridian.customer.back_account' | t }}</a></nav><header class="m-util__heading"><h1>{{ order.name | escape }}</h1><p>{{ order.created_at | date: format: 'date' }}</p></header>
+<div class="m-util__scroll"><table><thead><tr><th scope="col">{{ 'meridian.customer.product' | t }}</th><th scope="col">{{ 'meridian.customer.quantity' | t }}</th><th scope="col">{{ 'meridian.customer.total' | t }}</th></tr></thead><tbody>
+{% for item in order.line_items %}<tr><td>{% if item.url != blank %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</td><td>{{ item.quantity }}</td><td>{{ item.final_line_price | money }}</td></tr>{% endfor %}</tbody><tfoot><tr><th colspan="2" scope="row">{{ 'meridian.customer.subtotal' | t }}</th><td>{{ order.line_items_subtotal_price | money }}</td></tr><tr><th colspan="2" scope="row">{{ 'meridian.customer.shipping' | t }}</th><td>{{ order.shipping_price | money }}</td></tr><tr><th colspan="2" scope="row">{{ 'meridian.customer.total' | t }}</th><td>{{ order.total_price | money }}</td></tr></tfoot></table></div>
+<div class="m-util__grid m-util__grid--2"><section class="m-util__card"><h2>{{ 'meridian.customer.payment_status' | t }}</h2><p>{{ order.financial_status_label | escape }}</p><h3>{{ 'meridian.customer.billing_address' | t }}</h3>{{ order.billing_address | format_address }}</section><section class="m-util__card"><h2>{{ 'meridian.customer.fulfillment_status' | t }}</h2><p>{{ order.fulfillment_status_label | escape }}</p><h3>{{ 'meridian.customer.shipping_address' | t }}</h3>{{ order.shipping_address | format_address }}</section></div>
+{% when 'customers/addresses' %}
+<header class="m-util__heading"><p class="m-util__eyebrow">{{ 'meridian.customer.my_account' | t }}</p><h1>{{ 'meridian.customer.addresses' | t }}</h1><a class="m-util__link" href="{{ routes.account_url }}">← {{ 'meridian.customer.back_account' | t }}</a></header>
+<div class="m-util__grid m-util__grid--2">
+{% paginate customer.addresses by 8 %}
+{% for address in customer.addresses %}<article class="m-util__card"><h2>{{ 'meridian.customer.address' | t }} {{ forloop.index }}{% if address == customer.default_address %} · {{ 'meridian.customer.default_address' | t }}{% endif %}</h2>{{ address | format_address }}
+<details><summary>{{ 'meridian.customer.edit_address' | t }}</summary>
+{% form 'customer_address', address %}{{ form.errors | default_errors }}
+<label for="EditFirst-{{ address.id }}">{{ 'meridian.customer.first_name' | t }}</label><input id="EditFirst-{{ address.id }}" name="address[first_name]" value="{{ form.first_name | escape }}">
+<label for="EditLast-{{ address.id }}">{{ 'meridian.customer.last_name' | t }}</label><input id="EditLast-{{ address.id }}" name="address[last_name]" value="{{ form.last_name | escape }}">
+<label for="EditCompany-{{ address.id }}">{{ 'meridian.customer.company' | t }}</label><input id="EditCompany-{{ address.id }}" name="address[company]" value="{{ form.company | escape }}">
+<label for="EditLine1-{{ address.id }}">{{ 'meridian.customer.address_line1' | t }}</label><input id="EditLine1-{{ address.id }}" name="address[address1]" required value="{{ form.address1 | escape }}">
+<label for="EditLine2-{{ address.id }}">{{ 'meridian.customer.address_line2' | t }}</label><input id="EditLine2-{{ address.id }}" name="address[address2]" value="{{ form.address2 | escape }}">
+<label for="EditCity-{{ address.id }}">{{ 'meridian.customer.city' | t }}</label><input id="EditCity-{{ address.id }}" name="address[city]" required value="{{ form.city | escape }}">
+<label for="EditCountry-{{ address.id }}">{{ 'meridian.customer.country' | t }}</label><select id="EditCountry-{{ address.id }}" name="address[country]" data-default="{{ form.country | escape }}">{{ country_option_tags }}</select>
+<label for="EditProvince-{{ address.id }}">{{ 'meridian.customer.province' | t }}</label><select id="EditProvince-{{ address.id }}" name="address[province]" data-default="{{ form.province | escape }}" data-meridian-province-select><option value="">—</option></select>
+<label for="EditZip-{{ address.id }}">{{ 'meridian.customer.zip' | t }}</label><input id="EditZip-{{ address.id }}" name="address[zip]" value="{{ form.zip | escape }}">
+<label for="EditPhone-{{ address.id }}">{{ 'meridian.customer.phone' | t }}</label><input id="EditPhone-{{ address.id }}" type="tel" name="address[phone]" value="{{ form.phone | escape }}">
+<label class="m-util__checkbox"><input type="checkbox" name="address[default]" value="1" {% if address == customer.default_address %}checked{% endif %}> {{ 'meridian.customer.default_address' | t }}</label>
+<button class="m-util__button" type="submit">{{ 'meridian.customer.save_address' | t }}</button>{% endform %}</details>
+<form class="m-util__delete-form" method="post" action="{{ routes.account_addresses_url }}/{{ address.id }}"><input type="hidden" name="_method" value="delete"><button class="m-util__link-button" type="submit" data-meridian-address-delete data-meridian-delete-confirm="{{ 'meridian.customer.confirm_delete' | t }}">{{ 'meridian.customer.delete_address' | t }}</button></form></article>{% endfor %}
+{% if paginate.pages > 1 %}<nav class="m-util__pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{% endif %}{% endpaginate %}
+</div><details class="m-util__card m-util__new-address"><summary>{{ 'meridian.customer.add_address' | t }}</summary>
+{% form 'customer_address', customer.new_address %}{{ form.errors | default_errors }}
+<label for="NewFirst">{{ 'meridian.customer.first_name' | t }}</label><input id="NewFirst" name="address[first_name]" autocomplete="given-name">
+<label for="NewLast">{{ 'meridian.customer.last_name' | t }}</label><input id="NewLast" name="address[last_name]" autocomplete="family-name">
+<label for="NewCompany">{{ 'meridian.customer.company' | t }}</label><input id="NewCompany" name="address[company]" autocomplete="organization">
+<label for="NewAddress1">{{ 'meridian.customer.address_line1' | t }}</label><input id="NewAddress1" name="address[address1]" autocomplete="address-line1" required>
+<label for="NewAddress2">{{ 'meridian.customer.address_line2' | t }}</label><input id="NewAddress2" name="address[address2]" autocomplete="address-line2">
+<label for="NewCity">{{ 'meridian.customer.city' | t }}</label><input id="NewCity" name="address[city]" autocomplete="address-level2" required>
+<label for="NewCountry">{{ 'meridian.customer.country' | t }}</label><select id="NewCountry" name="address[country]" autocomplete="country-name">{{ country_option_tags }}</select>
+<label for="NewProvince">{{ 'meridian.customer.province' | t }}</label><select id="NewProvince" name="address[province]" autocomplete="address-level1" data-meridian-province-select><option value="">—</option></select>
+<label for="NewZip">{{ 'meridian.customer.zip' | t }}</label><input id="NewZip" name="address[zip]" autocomplete="postal-code">
+<label for="NewPhone">{{ 'meridian.customer.phone' | t }}</label><input id="NewPhone" type="tel" name="address[phone]" autocomplete="tel">
+<label class="m-util__checkbox"><input name="address[default]" type="checkbox" value="1"> {{ 'meridian.customer.default_address' | t }}</label>
+<button type="submit" class="m-util__button">{{ 'meridian.customer.add_address' | t }}</button>{% endform %}</details>
+{% endcase %}
+{% content_for 'blocks' %}</div></div>
+{% if section.settings.advanced_css != blank %}<style>#shopify-section-{{ section.id }} .m-util { {{ section.settings.advanced_css }} }</style>{% endif %}
+{% schema %}{
+  "name": "t:sections.main_page.name",
+  "tag": "section",
+  "class": "m-utility-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.main_page.settings.eyebrow",
+      "default": "Explore"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_page_content",
+      "label": "t:sections.main_page.settings.show_page_content",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:sections.main_page.settings.anchor_id"
+    },
+    {
+      "type": "range",
+      "id": "inner_width",
+      "label": "t:sections.main_page.settings.inner_width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1380
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.main_page.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.main_page.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_side",
+      "label": "t:sections.main_page.settings.padding_side",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.main_page.settings.bg_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.main_page.settings.text_color",
+      "default": "#142033"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:sections.main_page.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:sections.main_page.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:sections.main_page.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:sections.main_page.settings.custom_class"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "t:sections.main_page.settings.entrance_animation",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.main_page.options.entrance_animation.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:sections.main_page.options.entrance_animation.fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:sections.main_page.options.entrance_animation.fade-up"
+        },
+        {
+          "value": "slide-left",
+          "label": "t:sections.main_page.options.entrance_animation.slide-left"
+        },
+        {
+          "value": "slide-right",
+          "label": "t:sections.main_page.options.entrance_animation.slide-right"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "animation_trigger",
+      "label": "t:sections.main_page.settings.animation_trigger",
+      "options": [
+        {
+          "value": "load",
+          "label": "t:sections.main_page.options.animation_trigger.load"
+        },
+        {
+          "value": "scroll",
+          "label": "t:sections.main_page.options.animation_trigger.scroll"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "textarea",
+      "id": "advanced_css",
+      "label": "t:sections.main_page.settings.custom_css"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_tablet",
+      "label": "t:sections.main_page.settings.padding_top_tablet",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 68,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_tablet",
+      "label": "t:sections.main_page.settings.padding_bottom_tablet",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 68,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_side_tablet",
+      "label": "t:sections.main_page.settings.padding_side_tablet",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.main_page.settings.padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.main_page.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_side_mobile",
+      "label": "t:sections.main_page.settings.padding_side_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:sections.main_page.settings.margin_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:sections.main_page.settings.margin_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main_page.presets.0"
+    }
+  ]
+}{% endschema %}

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "s1": {
+      "type": "hm-article",
+      "settings": {
+        "width": "reading"
+      }
+    }
+  },
+  "order": [
+    "s1"
+  ]
+}

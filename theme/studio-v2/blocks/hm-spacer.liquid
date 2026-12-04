@@ -1,0 +1,30 @@
+<div style="height:{{ block.settings.height }}px;{% if block.settings.divider %}border-top:1px solid var(--line){% endif %}" aria-hidden="true" {{ block.shopify_attributes }}></div>
+{% schema %}
+{
+  "name": "Space / divider",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Height",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "checkbox",
+      "id": "divider",
+      "label": "Show divider",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Space / divider"
+    }
+  ]
+}
+{% endschema %}

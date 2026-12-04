@@ -1,0 +1,40 @@
+{
+  "sections": {
+    "s1": {
+      "type": "hm-hero",
+      "settings": {
+        "heading": "Packaging for your industry.",
+        "text": "<p>Describe the materials, products and production requirements for this industry. Add the approved page content in Shopify.</p>",
+        "eyebrow": "Applications",
+        "bundled_image": "hm-305-ctd-large.webp",
+        "height": 520,
+        "heading_size": 60
+      }
+    },
+    "s2": {
+      "type": "hm-page",
+      "settings": {
+        "show_title": false
+      }
+    },
+    "s3": {
+      "type": "hm-featured",
+      "settings": {}
+    },
+    "s4": {
+      "type": "hm-cta",
+      "settings": {
+        "heading": "Let’s discuss your application.",
+        "text": "<p>Share your packaging and workflow so we can help you consider the options.</p>",
+        "button_label": "Talk to our team",
+        "button_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ]
+}

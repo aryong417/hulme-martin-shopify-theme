@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "s1": {
+      "type": "hm-hero",
+      "settings": {
+        "heading": "Let’s find your<br>starting point.",
+        "text": "<p>A few simple questions will help narrow down your options. Your answers can be carried straight into an enquiry, so our team can confirm the right machine and configuration.</p>",
+        "eyebrow": "Find the right sealer",
+        "bundled_image": "hm-3000-cd.webp",
+        "height": 440,
+        "heading_size": 58,
+        "overlay": 25,
+        "note": "Guidance first. Final suitability confirmed by our team."
+      }
+    },
+    "s2": {
+      "type": "hm-finder",
+      "settings": {}
+    }
+  },
+  "order": [
+    "s1",
+    "s2"
+  ]
+}

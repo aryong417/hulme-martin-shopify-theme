@@ -1,0 +1,100 @@
+<header class="hm-site-header color-{{ section.settings.color_scheme }}{% if section.settings.sticky %} hm-sticky{% endif %}" style="--logo-width:{{ settings.logo_width }}px;--header-space:{{ section.settings.padding }}px"><div class="hm-header-inner">{% render 'hm-brand', title: section.settings.brand_title, subtitle: section.settings.brand_subtitle %}<nav class="hm-desktop-nav" aria-label="Main navigation">{% if section.settings.menu != blank %}{% render 'hm-nav-links', menu: section.settings.menu %}{% else %}{% for block in section.blocks %}<a href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>{% endfor %}{% endif %}</nav><div class="hm-header-actions">{% if section.settings.show_mark %}{% render 'hm-britain-mark' %}{% endif %}{% if section.settings.show_search %}<a class="hm-icon-button" href="{{ routes.search_url }}" aria-label="Search">⌕</a>{% endif %}{% if settings.show_enquiry_list %}<button class="hm-icon-button" data-open-list aria-label="Open enquiry list">≡<span data-list-count>0</span></button>{% endif %}{% if section.settings.show_cart %}<a class="hm-icon-button" href="{{ routes.cart_url }}" aria-label="Basket">▢<span>{{ cart.item_count }}</span></a>{% endif %}{% if section.settings.button_label != blank %}<a class="hm-button hm-header-quote" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }} ↗</a>{% endif %}<button class="hm-icon-button menu-toggle" aria-expanded="false" aria-controls="mobile-navigation" aria-label="Open menu">☰</button></div></div><nav class="hm-mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>{% if section.settings.menu != blank %}{% render 'hm-nav-links', menu: section.settings.menu %}{% else %}{% for block in section.blocks %}<a href="{{ block.settings.link }}">{{ block.settings.label | escape }}</a>{% endfor %}{% endif %}<a href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a></nav></header>
+{% schema %}
+{
+  "name": "HM — Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_title",
+      "label": "Brand title",
+      "default": "Hulme Martin"
+    },
+    {
+      "type": "text",
+      "id": "brand_subtitle",
+      "label": "Brand subtitle",
+      "default": "HEAT SEALERS"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky",
+      "label": "Sticky header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mark",
+      "label": "Show Made in Britain mark",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Search link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Basket link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Enquiry button",
+      "default": "Request a quote"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Enquiry link",
+      "default": "/pages/contact"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Vertical spacing",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Fallback navigation link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

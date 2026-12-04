@@ -1,0 +1,15 @@
+{%- comment -%}Shared display for /blocks/product-card and collection templates.{%- endcomment -%}
+{%- assign m_quote_label = quote_label -%}
+{%- if m_quote_label == blank -%}{%- assign m_quote_label = 'meridian.products.request_quote' | t -%}{%- endif -%}
+{%- if product != blank -%}
+{% assign m_commerce = commerce_override | default: 'inherit' %}{% if m_commerce == 'inherit' %}{% assign m_commerce = settings.commerce_mode | default: 'both' %}{% endif %}
+<article class="m-b-product-display">
+{% if show_image and product.featured_image != blank %}<a href="{{ product.url }}" class="m-b-product-thumb">{{ product.featured_image | image_url: width: 950 | image_tag: loading: 'lazy', widths: '320, 480, 640, 950', sizes: '(max-width:749px) 90vw, 30vw', alt: product.title }}</a>{% endif %}
+<div class="m-b-product-details">{% if show_vendor %}<small>{{ product.vendor | escape }}</small>{% endif %}<h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+{% if show_spec %}{% assign m_spec = product.metafields.custom.short_spec.value %}{% if m_spec != blank %}<p>{{ m_spec | escape }}</p>{% endif %}{% endif %}
+{% if m_commerce != 'quote' and show_price %}{% render 'price', product: product, commerce_override: m_commerce %}{% endif %}
+{% if m_commerce == 'quote' or m_commerce == 'both' %}<a href="{{ settings.quote_page_url | default: '/pages/request-a-quote' }}?product={{ product.handle | url_encode }}" class="m-b-product-quote">{{ m_quote_label | escape }} →</a>{% endif %}
+</div></article>
+{%- else -%}
+<article class="m-b-product-display m-b-product-empty">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}<div class="m-b-product-details"><h3>{{ 'meridian.products.select_product' | t }}</h3></div></article>
+{%- endif -%}

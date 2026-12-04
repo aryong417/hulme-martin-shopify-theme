@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Tell us what you need to seal.",
+        "eyebrow": "Technical guidance · Request a quote",
+        "form_heading": "Your requirements",
+        "phone": "+44 (0)1483 476787"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,350 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Hulme Martin Studio",
+    "theme_version": "2.0.0",
+    "theme_author": "Hulme Martin project",
+    "theme_documentation_url": "https://help.shopify.com/en/manual/online-store/themes/customizing-themes",
+    "theme_support_url": "https://www.hulmemartin.co.uk/page/contact/"
+  },
+  {
+    "name": "Brand & contact",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Company logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 60,
+        "max": 240,
+        "step": 5,
+        "unit": "px",
+        "default": 90
+      },
+      {
+        "type": "image_picker",
+        "id": "made_in_britain",
+        "label": "Approved Made in Britain mark"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "text",
+        "id": "phone",
+        "label": "Telephone",
+        "default": "01483 476767"
+      },
+      {
+        "type": "text",
+        "id": "phone_link",
+        "label": "Telephone link",
+        "default": "+441483476767"
+      },
+      {
+        "type": "text",
+        "id": "email",
+        "label": "Email",
+        "default": "info@hulmemartin.co.uk"
+      },
+      {
+        "type": "richtext",
+        "id": "address",
+        "label": "Address",
+        "default": "<p>Hulme Martin Heat Sealers Ltd<br>Unit 12, Blackbrook Business Park<br>Fareham, Hampshire PO15 5DR</p>"
+      },
+      {
+        "type": "color",
+        "id": "navy",
+        "label": "Deep navy",
+        "default": "#123B5D"
+      },
+      {
+        "type": "color",
+        "id": "blue",
+        "label": "Made in Britain blue",
+        "default": "#1B327B"
+      },
+      {
+        "type": "color",
+        "id": "engineering",
+        "label": "Engineering blue",
+        "default": "#4F98C5"
+      },
+      {
+        "type": "color",
+        "id": "red",
+        "label": "Made in Britain red",
+        "default": "#E30614"
+      },
+      {
+        "type": "color",
+        "id": "graphite",
+        "label": "Graphite",
+        "default": "#2B3137"
+      },
+      {
+        "type": "color",
+        "id": "steel",
+        "label": "Pale steel",
+        "default": "#DCEAF2"
+      },
+      {
+        "type": "color",
+        "id": "white",
+        "label": "Warm white",
+        "default": "#F7F7F4"
+      },
+      {
+        "type": "url",
+        "id": "privacy_url",
+        "label": "Fallback privacy policy link"
+      },
+      {
+        "type": "url",
+        "id": "terms_url",
+        "label": "Fallback terms link"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "heading_font",
+        "label": "Heading font",
+        "default": "assistant_n7"
+      },
+      {
+        "type": "font_picker",
+        "id": "body_font",
+        "label": "Body font",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "body_size",
+        "label": "Body size",
+        "min": 14,
+        "max": 22,
+        "step": 1,
+        "unit": "px",
+        "default": 17
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "label": "Heading scale",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "range",
+        "id": "heading_tracking",
+        "label": "Heading letter spacing",
+        "min": -5,
+        "max": 5,
+        "step": 1,
+        "default": -2
+      },
+      {
+        "type": "range",
+        "id": "body_line_height",
+        "label": "Body line height",
+        "min": 130,
+        "max": 200,
+        "step": 5,
+        "unit": "%",
+        "default": 165
+      }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Background",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Text",
+            "default": "#123B5D"
+          },
+          {
+            "type": "color",
+            "id": "muted",
+            "label": "Secondary text",
+            "default": "#4D5E6B"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Accent",
+            "default": "#4F98C5"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "Button background",
+            "default": "#123B5D"
+          },
+          {
+            "type": "color",
+            "id": "button_label",
+            "label": "Button text",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "border",
+            "label": "Dividers",
+            "default": "#D4DCE1"
+          }
+        ],
+        "role": {
+          "text": "text",
+          "background": "background",
+          "primary_button": "button",
+          "on_primary_button": "button_label",
+          "primary_button_border": "button",
+          "secondary_button": "background",
+          "on_secondary_button": "text",
+          "secondary_button_border": "text"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Layout & effects",
+    "settings": [
+      {
+        "type": "range",
+        "id": "gutter",
+        "label": "Desktop side space",
+        "min": 16,
+        "max": 96,
+        "step": 4,
+        "unit": "px",
+        "default": 48
+      },
+      {
+        "type": "range",
+        "id": "wide_width",
+        "label": "Wide content maximum",
+        "min": 1000,
+        "max": 1800,
+        "step": 40,
+        "unit": "px",
+        "default": 1400
+      },
+      {
+        "type": "range",
+        "id": "button_radius",
+        "label": "Button corner radius",
+        "min": 0,
+        "max": 28,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "label": "Card corner radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "default": 0
+      },
+      {
+        "type": "checkbox",
+        "id": "motion",
+        "label": "Subtle motion",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_comparison",
+        "label": "Machine comparison",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_enquiry_list",
+        "label": "Enquiry list",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Catalogue & destinations",
+    "settings": [
+      {
+        "type": "collection",
+        "id": "machine_collection",
+        "label": "Collection used by finder and comparison"
+      },
+      {
+        "type": "url",
+        "id": "machine_url",
+        "label": "Machine catalogue",
+        "default": "/collections/machines"
+      },
+      {
+        "type": "url",
+        "id": "spares_url",
+        "label": "Spares catalogue",
+        "default": "/collections/spares"
+      },
+      {
+        "type": "url",
+        "id": "finder_url",
+        "label": "Sealer finder",
+        "default": "/pages/find-the-right-sealer"
+      },
+      {
+        "type": "url",
+        "id": "contact_url",
+        "label": "Contact / quotation",
+        "default": "/pages/contact"
+      },
+      {
+        "type": "url",
+        "id": "support_url",
+        "label": "Support",
+        "default": "/pages/support"
+      },
+      {
+        "type": "url",
+        "id": "about_url",
+        "label": "About",
+        "default": "/pages/about"
+      },
+      {
+        "type": "url",
+        "id": "henkelman_url",
+        "label": "Henkelman",
+        "default": "/pages/henkelman"
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "s1": {
+      "type": "hm-announcement",
+      "settings": {}
+    },
+    "s2": {
+      "type": "hm-header",
+      "settings": {},
+      "blocks": {
+        "b1": {
+          "type": "link",
+          "settings": {
+            "label": "Machines",
+            "link": "/collections/machines"
+          }
+        },
+        "b2": {
+          "type": "link",
+          "settings": {
+            "label": "Spares",
+            "link": "/collections/spares"
+          }
+        },
+        "b3": {
+          "type": "link",
+          "settings": {
+            "label": "Find a sealer",
+            "link": "/pages/find-the-right-sealer"
+          }
+        },
+        "b4": {
+          "type": "link",
+          "settings": {
+            "label": "Support",
+            "link": "/pages/support"
+          }
+        },
+        "b5": {
+          "type": "link",
+          "settings": {
+            "label": "About",
+            "link": "/pages/about"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    }
+  },
+  "order": [
+    "s1",
+    "s2"
+  ]
+}

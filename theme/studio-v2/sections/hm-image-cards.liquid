@@ -1,0 +1,287 @@
+<section id="{% if section.settings.anchor != blank %}{{ section.settings.anchor | handleize }}{% else %}hm-{{ section.id }}{% endif %}" class="hm-section color-{{ section.settings.color_scheme }}{% if section.settings.border_top %} hm-divider{% endif %}" style="--pt:{{ section.settings.padding_top }}px;--pb:{{ section.settings.padding_bottom }}px;--mp:{{ section.settings.mobile_padding }}px"><div class="hm-container hm-width-{{ section.settings.width }}"><div class="hm-section-heading"><div>{% if section.settings.eyebrow != blank %}<p class="hm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}{% if section.settings.heading != blank %}<h2 class="hm-title">{{ section.settings.heading }}</h2>{% endif %}</div><div class="hm-rte">{{ section.settings.text }}</div></div><div class="hm-card-grid" style="--columns:{{ section.settings.columns }};--mobile-columns:{{ section.settings.mobile_columns }};--card-ratio:{{ section.settings.image_ratio }}">{% for block in section.blocks %}{% if block.type == '@app' %}{% render block %}{% else %}<article class="hm-image-card" {{ block.shopify_attributes }}><div class="hm-card-media">{% render 'hm-image', image: block.settings.image, mobile_image: block.settings.mobile_image, fallback: block.settings.bundled_image, fit: block.settings.image_fit, alt: block.settings.image_alt, loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw' %}</div><div class="hm-card-copy"><p class="hm-eyebrow">{{ block.settings.eyebrow | escape }}</p><h3>{{ block.settings.heading | escape }}</h3><div class="hm-rte">{{ block.settings.text }}</div>{% if block.settings.link != blank %}<a class="hm-text-link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}</div></article>{% endif %}{% endfor %}</div></div></section>
+{% schema %}
+{
+  "name": "HM — Image cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Equipment. Advice. Ongoing support."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Introduction"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "mobile_columns",
+      "label": "Mobile columns",
+      "options": [
+        {
+          "value": "1",
+          "label": "One"
+        },
+        {
+          "value": "2",
+          "label": "Two"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "options": [
+        {
+          "value": "1.5",
+          "label": "Landscape"
+        },
+        {
+          "value": "1",
+          "label": "Square"
+        },
+        {
+          "value": "0.8",
+          "label": "Portrait"
+        }
+      ],
+      "default": "1.5"
+    },
+    {
+      "type": "header",
+      "content": "Layout & appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Content width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "wide",
+          "label": "Wide / centred"
+        },
+        {
+          "value": "reading",
+          "label": "Reading width"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile vertical space",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "Top divider",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section anchor (no spaces)"
+    }
+  ],
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Image card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Explore the range"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image (optional)"
+        },
+        {
+          "type": "select",
+          "id": "bundled_image",
+          "label": "Bundled image",
+          "options": [
+            {
+              "value": "none",
+              "label": "No bundled image"
+            },
+            {
+              "value": "hm-3000-cd.webp",
+              "label": "HM 3000 CD"
+            },
+            {
+              "value": "hm-1000p.webp",
+              "label": "HM 1000P"
+            },
+            {
+              "value": "hm-6500-dl.webp",
+              "label": "HM 6500 DL"
+            },
+            {
+              "value": "hm-305-ctd-large.webp",
+              "label": "HM 305 CTD"
+            },
+            {
+              "value": "boxer-42.webp",
+              "label": "Henkelman Boxer 42"
+            },
+            {
+              "value": "jumbo-35.webp",
+              "label": "Henkelman Jumbo 35"
+            },
+            {
+              "value": "hm-hero-photo.webp",
+              "label": "HM machinery photograph"
+            },
+            {
+              "value": "hm-detail-photo.png",
+              "label": "HM machine detail"
+            },
+            {
+              "value": "hm-support-photo.webp",
+              "label": "HM support photograph"
+            },
+            {
+              "value": "vacuum-application.jpg",
+              "label": "Vacuum packaging application"
+            }
+          ],
+          "default": "hm-3000-cd.webp"
+        },
+        {
+          "type": "select",
+          "id": "image_fit",
+          "label": "Image fit",
+          "options": [
+            {
+              "value": "cover",
+              "label": "Fill / crop"
+            },
+            {
+              "value": "contain",
+              "label": "Fit entire image"
+            }
+          ],
+          "default": "cover"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image description"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Explore"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "HM — Image cards",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "heading": "Machines",
+            "link_label": "Explore",
+            "link": "/collections/machines",
+            "bundled_image": "hm-3000-cd.webp"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "heading": "Support",
+            "link_label": "Get help",
+            "link": "/pages/support",
+            "bundled_image": "hm-detail-photo.png"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

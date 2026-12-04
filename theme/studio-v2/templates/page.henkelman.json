@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "s1": {
+      "type": "hm-hero",
+      "settings": {
+        "heading": "A new chapter in your packaging.",
+        "text": "<p class=\"lead muted\">Professional Henkelman vacuum packing equipment, with Hulme Martin helping you explore the right fit for your products. Machines are supplied through Windsor Food Machinery.</p>",
+        "eyebrow": "Henkelman vacuum packing",
+        "bundled_image": "boxer-42.webp",
+        "height": 520,
+        "heading_size": 60,
+        "button_label": "Discuss your requirements",
+        "button_link": "/pages/contact?type=Henkelman"
+      }
+    },
+    "s2": {
+      "type": "hm-image-text",
+      "settings": {
+        "heading": "Good packaging begins with the right questions.",
+        "text": "<p class=\"muted\">What are you packing? How large is it? How will the packaged product move through your business? Those details help determine the chamber dimensions, seal bar length and control options worth considering.</p><p class=\"muted\">Start with our selected tabletop models below. For larger packs, more demanding workflows or a specialist application, talk to us about the wider Henkelman range.</p>",
+        "eyebrow": "Hulme Martin",
+        "bundled_image": "vacuum-application.jpg",
+        "image_position": "left",
+        "color_scheme": "scheme-1",
+        "button_label": "Discuss your requirements",
+        "button_link": "/pages/contact?type=henkelman"
+      }
+    },
+    "s3": {
+      "type": "hm-image-cards",
+      "settings": {
+        "heading": "Meet Boxer. Meet Jumbo.",
+        "columns": 2
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "heading": "Boxer 42",
+            "text": "<p>A professional chamber machine with sensor control and ten programmes for repeatable vacuum packing.</p>",
+            "bundled_image": "boxer-42.webp",
+            "link_label": "Explore / enquire",
+            "link": "/products/henkelman-boxer-42",
+            "eyebrow": ""
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "heading": "Jumbo 35",
+            "text": "<p>A compact chamber machine with straightforward controls for day-to-day vacuum packing.</p>",
+            "bundled_image": "jumbo-35.webp",
+            "link_label": "Explore / enquire",
+            "link": "/products/henkelman-jumbo-35",
+            "eyebrow": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    },
+    "s4": {
+      "type": "hm-faq",
+      "settings": {
+        "heading": "From an idea to a clear enquiry."
+      },
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Which chamber size do I need?",
+            "answer": "<p>Share the largest product and bag dimensions you expect to use. The seal bar length alone does not tell the whole story: the product must also fit within the usable chamber height and footprint.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I discuss liquid control or other options?",
+            "answer": "<p>Yes. Tell us what you want to pack and how you intend to use the machine. Model-dependent options can then be discussed with the equipment supplier.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "How is Henkelman equipment supplied?",
+            "answer": "<p>Hulme Martin supplies Henkelman machines through Windsor Food Machinery. Contact us to discuss the model, configuration, pricing and availability for your application.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    }
+  },
+  "order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ]
+}

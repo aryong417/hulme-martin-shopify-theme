@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "eyebrow": "Engineering insights",
+        "page_size": 9,
+        "columns": 3
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,62 @@
+<div class="m-builder-block m-b-spacer{% if block.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if block.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if block.settings.hide_on_mobile %} m-hide-mobile{% endif %}" id="shopify-block-{{ block.id }}" style="--mb-spacer-d:{{ block.settings.height_desktop }}px;--mb-spacer-t:{{ block.settings.height_tablet }}px;--mb-spacer-m:{{ block.settings.height_mobile }}px" role="presentation" {{ block.shopify_attributes }}></div>
+{% schema %}
+{
+  "name": "t:blocks.spacer.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "label": "t:blocks.spacer.settings.height_desktop",
+      "min": 0,
+      "max": 400,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "height_tablet",
+      "label": "t:blocks.spacer.settings.height_tablet",
+      "min": 0,
+      "max": 400,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "t:blocks.spacer.settings.height_mobile",
+      "min": 0,
+      "max": 400,
+      "step": 4,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:blocks.spacer.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:blocks.spacer.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:blocks.spacer.settings.hide_on_mobile",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.spacer.presets.0"
+    }
+  ]
+}
+{% endschema %}

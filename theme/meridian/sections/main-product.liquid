@@ -1,0 +1,296 @@
+{% assign mp_variant = product.selected_or_first_available_variant %}
+{% assign mp_mode = section.settings.commerce_mode %}
+{% if mp_mode == 'inherit' %}{% assign mp_mode = settings.commerce_mode | default: 'both' %}{% endif %}
+{% assign mp_quote_url = section.settings.quote_link | default: settings.quote_page_url | default: '/pages/request-a-quote' %}
+{% assign mp_form_id = 'meridian-product-' | append: section.id %}
+{%- comment -%}MERIDIAN product — per-section settings{%- endcomment -%}
+<div class="m-commerce m-commerce--product{% if section.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if section.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if section.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}" {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %} style="--mc-inner:{% if section.settings.inner_width > 0 %}{{ section.settings.inner_width }}px{% else %}none{% endif %};--mc-pt:{{ section.settings.padding_top }}px;--mc-pb:{{ section.settings.padding_bottom }}px;--mc-px:{{ section.settings.padding_side }}px;--mc-bg:{{ section.settings.bg_color }};--mc-fg:{{ section.settings.text_color }};">
+<div class="m-commerce__inner">
+{% if product != blank %}
+  <div class="m-pdp" data-meridian-product-root data-commerce-mode="{{ mp_mode }}">
+    <div class="m-pdp__gallery" aria-label="{{ 'meridian.commerce.product_gallery' | t }}">
+      <div class="m-pdp__main-image" data-meridian-gallery-current>
+        {% if product.featured_image != blank %}
+          {% assign mp_main_image_alt = product.featured_image.alt | default: product.title %}
+          {{ product.featured_image | image_url: width: 1600 | image_tag: widths: '480, 750, 1100, 1600', sizes: '(max-width: 989px) 92vw, 50vw', loading: 'eager', alt: mp_main_image_alt, fetchpriority: 'high' }}
+        {% else %}{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}{% endif %}
+      </div>
+      {% if section.settings.show_thumbnails and product.images.size > 1 %}
+      <div class="m-pdp__thumbs" aria-label="{{ 'meridian.commerce.other_images' | t }}">
+        {% for image in product.images %}
+        <button type="button" class="m-pdp__thumb{% if forloop.first %} is-active{% endif %}" data-meridian-product-thumb data-url="{{ image | image_url: width: 1600 }}" data-alt="{{ image.alt | default: product.title | escape }}" aria-label="{{ 'meridian.commerce.image_number' | t: number: forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+          {% assign mp_thumb_alt = image.alt | default: product.title %}
+          {{ image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '80px', alt: mp_thumb_alt }}
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="m-pdp__info">
+      {% if section.settings.show_vendor %}<p class="m-commerce__eyebrow">{{ product.vendor | escape }}</p>{% endif %}
+      <h1>{{ product.title | escape }}</h1>
+      {% if section.settings.show_sku %}<p class="m-pdp__sku">{{ 'meridian.commerce.sku' | t }} <span data-meridian-product-sku>{{ mp_variant.sku | escape }}</span></p>{% endif %}
+      {% if product.metafields.custom.short_spec != blank %}<p class="m-pdp__short-spec">{{ product.metafields.custom.short_spec.value | escape }}</p>{% endif %}
+      {% if mp_mode != 'quote' and section.settings.show_price %}
+        <div class="m-pdp__price" aria-live="polite">
+          <strong data-meridian-product-price>{{ mp_variant.price | money }}</strong>
+          <s data-meridian-product-compare {% unless mp_variant.compare_at_price > mp_variant.price %}hidden{% endunless %}>{{ mp_variant.compare_at_price | money }}</s>
+          <small data-meridian-product-unit>{% if mp_variant.unit_price_measurement %}{{ mp_variant.unit_price | money }} / {{ mp_variant.unit_price_measurement.reference_unit }}{% endif %}</small>
+        </div>
+      {% endif %}
+      {% if section.settings.show_description and product.description != blank %}<div class="m-pdp__description rte">{{ product.description }}</div>{% endif %}
+      {% if mp_mode != 'quote' %}
+        {% form 'product', product, id: mp_form_id, class: 'm-product-form' %}
+          <label for="MeridianVariant-{{ section.id }}">{{ 'meridian.commerce.variant' | t }}</label>
+          <select id="MeridianVariant-{{ section.id }}" name="id" data-meridian-variant-picker {% unless product.has_only_default_variant %}class="m-commerce__select"{% else %}class="m-visually-hidden"{% endunless %}>
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}" {% if variant.id == mp_variant.id %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title | escape }}{% unless variant.available %} — {{ 'products.sold_out' | t }}{% endunless %}</option>
+            {% endfor %}
+          </select>
+          {% if section.settings.show_quantity %}
+            <label for="MeridianQty-{{ section.id }}">{{ 'cart.quantity' | t }}</label>
+            <input class="m-commerce__quantity" type="number" id="MeridianQty-{{ section.id }}" name="quantity" min="1" step="1" value="1" inputmode="numeric">
+          {% else %}<input type="hidden" name="quantity" value="1">{% endif %}
+          <button class="m-commerce__button" type="submit" data-meridian-add-button {% unless mp_variant.available %}disabled{% endunless %}><span data-meridian-add-label>{% if mp_variant.available %}{{ 'cart.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</span> <span aria-hidden="true">↗</span></button>
+          <p class="m-commerce__notice" aria-live="polite" data-meridian-form-error hidden></p>
+        {% endform %}
+      {% endif %}
+      {% if mp_mode == 'quote' or mp_mode == 'both' %}
+        <a class="m-commerce__button m-commerce__button--outline" data-meridian-quote-link href="{{ mp_quote_url }}?product={{ product.handle | url_encode }}&variant={{ mp_variant.id }}">{{ section.settings.quote_label | escape }} <span aria-hidden="true">↗</span></a>
+      {% endif %}
+      {% if section.settings.show_availability %}<p class="m-pdp__stock" data-meridian-product-stock>{{ 'meridian.commerce.availability' | t }}: {% if mp_variant.available %}{{ 'meridian.commerce.in_stock' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</p>{% endif %}
+      {% if product.metafields.custom.specifications != blank or section.settings.fallback_specs != blank %}
+        <details class="m-commerce__disclosure"><summary>{{ 'meridian.commerce.specifications' | t }}</summary>
+        <div class="rte">
+          {% if product.metafields.custom.specifications != blank %}{{ product.metafields.custom.specifications | metafield_tag }}
+          {% else %}{{ section.settings.fallback_specs | newline_to_br }}{% endif %}
+        </div></details>
+      {% endif %}
+      {% assign mp_sheet = product.metafields.custom.spec_sheet.value | default: section.settings.spec_sheet_url %}
+      {% if mp_sheet != blank %}<p><a class="m-commerce__text-link" href="{{ mp_sheet | escape }}" target="_blank" rel="noopener noreferrer">{{ 'meridian.commerce.download_spec' | t }} ↗</a></p>{% endif %}
+      <script type="application/json" data-meridian-product-variants>{{ product.variants | json }}</script>
+    </div>
+  </div>
+  {% if section.settings.related_collection != blank %}
+  <div class="m-commerce__related"><h2>{{ 'meridian.commerce.related_products' | t }}</h2><div class="m-commerce__grid m-commerce__grid--4">
+    {% for related in section.settings.related_collection.products limit: section.settings.related_limit %}
+      {% if related.id != product.id %}{% render 'product-card', product: related, show_image: true, show_price: true, show_spec: true, commerce_override: mp_mode %}{% endif %}
+    {% endfor %}
+  </div></div>
+  {% endif %}
+{% else %}<p>{{ 'meridian.commerce.no_product' | t }}</p>{% endif %}
+  {% content_for 'blocks' %}
+</div></div>
+{% if section.settings.advanced_css != blank %}<style>#shopify-section-{{ section.id }} .m-commerce { {{ section.settings.advanced_css }} }</style>{% endif %}
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "tag": "section",
+  "class": "m-commerce-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.main_product.headers.header_0"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:sections.main_product.settings.show_vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "t:sections.main_product.settings.show_sku",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "t:sections.main_product.settings.show_price",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.main_product.settings.show_description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "t:sections.main_product.settings.show_quantity",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_thumbnails",
+      "label": "t:sections.main_product.settings.show_thumbnails",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_availability",
+      "label": "t:sections.main_product.settings.show_availability",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "commerce_mode",
+      "label": "t:sections.main_product.settings.commerce_mode",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "t:sections.main_product.options.commerce_mode.inherit"
+        },
+        {
+          "value": "cart",
+          "label": "t:sections.main_product.options.commerce_mode.cart"
+        },
+        {
+          "value": "quote",
+          "label": "t:sections.main_product.options.commerce_mode.quote"
+        },
+        {
+          "value": "both",
+          "label": "t:sections.main_product.options.commerce_mode.both"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "text",
+      "id": "quote_label",
+      "label": "t:sections.main_product.settings.quote_label",
+      "default": "Request a quote"
+    },
+    {
+      "type": "url",
+      "id": "quote_link",
+      "label": "t:sections.main_product.settings.quote_link"
+    },
+    {
+      "type": "textarea",
+      "id": "fallback_specs",
+      "label": "t:sections.main_product.settings.fallback_specs"
+    },
+    {
+      "type": "url",
+      "id": "spec_sheet_url",
+      "label": "t:sections.main_product.settings.spec_sheet_url"
+    },
+    {
+      "type": "collection",
+      "id": "related_collection",
+      "label": "t:sections.main_product.settings.related_collection"
+    },
+    {
+      "type": "range",
+      "id": "related_limit",
+      "label": "t:sections.main_product.settings.related_limit",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:sections.main_product.settings.anchor_id"
+    },
+    {
+      "type": "range",
+      "id": "inner_width",
+      "label": "t:sections.main_product.settings.inner_width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "default": 1380,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.main_product.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 88,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.main_product.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 88,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_side",
+      "label": "t:sections.main_product.settings.padding_side",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 44,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.main_product.settings.bg_color",
+      "default": "#F7F7F4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.main_product.settings.text_color",
+      "default": "#142033"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:sections.main_product.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:sections.main_product.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:sections.main_product.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:sections.main_product.settings.custom_class"
+    },
+    {
+      "type": "textarea",
+      "id": "advanced_css",
+      "label": "t:sections.main_product.settings.custom_css"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product details"
+    }
+  ]
+}
+{% endschema %}

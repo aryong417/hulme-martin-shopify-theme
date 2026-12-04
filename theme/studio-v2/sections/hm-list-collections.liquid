@@ -1,0 +1,8 @@
+<section class="page-header"><div class="wrap"><h1>{{ 'interface.explore_the_range' | t }}</h1></div></section><section class="section wrap"><div class="route-grid">{% for collection in collections %}<a class="support-card" href="{{ collection.url }}"><h3>{{ collection.title | escape }}</h3><p>{{ collection.description | strip_html | truncatewords: 30 }}</p><span class="text-link">{{ 'interface.explore_collection' | t }}</span></a>{% endfor %}</div></section>
+
+{% schema %}
+{
+  "name": "HM — All collections",
+  "settings": []
+}
+{% endschema %}

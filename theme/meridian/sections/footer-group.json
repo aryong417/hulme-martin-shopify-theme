@@ -1,0 +1,207 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {},
+      "blocks": {
+        "footer01": {
+          "type": "group",
+          "settings": {
+            "layout_mode": "grid",
+            "layout_tablet": "grid",
+            "layout_mobile": "grid",
+            "columns_desktop": 4,
+            "columns_tablet": 2,
+            "columns_mobile": 1,
+            "gap_desktop": 34,
+            "gap_tablet": 20,
+            "gap_mobile": 14,
+            "align_items": "stretch",
+            "custom_class": "m-footer__grid"
+          },
+          "blocks": {
+            "footer01n01": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-footer__brand"
+              },
+              "blocks": {
+                "footer01n01n01": {
+                  "type": "logo",
+                  "settings": {
+                    "logo_width": 210,
+                    "brand_name": "HULME MARTIN",
+                    "brand_tagline": "HEAT SEALING EQUIPMENT"
+                  }
+                },
+                "footer01n01n02": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>British engineering, dependable equipment and real technical support. Since 1960.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#BBCDD9",
+                    "custom_class": ""
+                  }
+                }
+              },
+              "block_order": [
+                "footer01n01n01",
+                "footer01n01n02"
+              ]
+            },
+            "footer01n02": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-footer__links"
+              },
+              "blocks": {
+                "footer01n02n01": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h3",
+                    "heading": "Equipment",
+                    "font_size_desktop": 16,
+                    "font_size_tablet": 16,
+                    "font_size_mobile": 16,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "footer01n02n02": {
+                  "type": "menu",
+                  "settings": {
+                    "menu": "footer",
+                    "font_size_desktop": 12,
+                    "text_color": "#BBCDD9",
+                    "fallback_mode": "equipment"
+                  }
+                }
+              },
+              "block_order": [
+                "footer01n02n01",
+                "footer01n02n02"
+              ]
+            },
+            "footer01n03": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-footer__links"
+              },
+              "blocks": {
+                "footer01n03n01": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h3",
+                    "heading": "Explore",
+                    "font_size_desktop": 16,
+                    "font_size_tablet": 16,
+                    "font_size_mobile": 16,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "footer01n03n02": {
+                  "type": "menu",
+                  "settings": {
+                    "menu": "footer-company",
+                    "font_size_desktop": 12,
+                    "text_color": "#BBCDD9",
+                    "fallback_mode": "company"
+                  }
+                }
+              },
+              "block_order": [
+                "footer01n03n01",
+                "footer01n03n02"
+              ]
+            },
+            "footer01n04": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-footer__contact"
+              },
+              "blocks": {
+                "footer01n04n01": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h3",
+                    "heading": "Contact",
+                    "font_size_desktop": 16,
+                    "font_size_tablet": 16,
+                    "font_size_mobile": 16,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "footer01n04n02": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>For quotations, spare parts and technical questions, our team is here to help.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#BBCDD9",
+                    "custom_class": ""
+                  }
+                },
+                "footer01n04n03": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Request a Quote",
+                    "button_link": "/pages/request-a-quote",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              },
+              "block_order": [
+                "footer01n04n01",
+                "footer01n04n02",
+                "footer01n04n03"
+              ]
+            }
+          },
+          "block_order": [
+            "footer01n01",
+            "footer01n02",
+            "footer01n03",
+            "footer01n04"
+          ]
+        }
+      },
+      "block_order": [
+        "footer01"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

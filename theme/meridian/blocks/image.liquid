@@ -1,0 +1,369 @@
+<div class="m-builder-block m-b-image{% if block.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if block.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if block.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if block.settings.entrance_animation != 'none' %} m-animate{% endif %}{% if block.settings.custom_class != blank %} {{ block.settings.custom_class | escape }}{% endif %}"  data-m-animation="{{ block.settings.entrance_animation }}" data-animation-trigger="{{ block.settings.animation_trigger }}" data-ratio="{{ block.settings.image_ratio }}" id="shopify-block-{{ block.id }}" style="--mb-pt:{{ block.settings.padding_top | default: 0 }}px;--mb-pr:{{ block.settings.padding_right | default: 0 }}px;--mb-pb:{{ block.settings.padding_bottom | default: 0 }}px;--mb-pl:{{ block.settings.padding_left | default: 0 }}px;--mb-mt:{{ block.settings.margin_top | default: 0 }}px;--mb-mb:{{ block.settings.margin_bottom | default: 0 }}px;--m-anim-duration:{{ block.settings.animation_duration | default: 650 }}ms;--m-anim-delay:{{ block.settings.animation_delay | default: 0 }}ms;--mb-fit:{{ block.settings.object_fit }};--mb-focus:{{ block.settings.object_position_x }}% {{ block.settings.object_position_y }}%;--mb-width:{{ block.settings.width_percent }}%;--mb-max-width:{% if block.settings.max_width > 0 %}{{ block.settings.max_width }}px{% else %}none{% endif %};--mb-radius:{{ block.settings.border_radius }}px;" {{ block.shopify_attributes }}>{% assign m_image = block.settings.image %}
+{% if m_image == blank and block.settings.fallback_style == 'machine_demo' %}
+  <img class="m-b-image-media m-b-image-concept" src="{{ 'machine-hero.svg' | asset_url }}" width="640" height="425" loading="eager" alt="{{ block.settings.alt_text | default: 'Heat sealing equipment concept illustration' | escape }}">
+{% elsif m_image == blank and block.settings.fallback_style == 'bench_demo' %}
+  <img class="m-b-image-media m-b-image-concept" src="{{ 'machine-bench.svg' | asset_url }}" width="640" height="425" loading="lazy" alt="{{ block.settings.alt_text | default: 'Industrial heat sealing equipment concept illustration' | escape }}">
+{% elsif m_image == blank and block.settings.fallback_style == 'vacuum_demo' %}
+  <img class="m-b-image-media m-b-image-concept" src="{{ 'machine-vacuum.svg' | asset_url }}" width="640" height="425" loading="lazy" alt="{{ block.settings.alt_text | default: 'Industrial heat sealing equipment concept illustration' | escape }}">
+{% elsif m_image == blank and block.settings.fallback_style == 'pouch_demo' %}
+  <img class="m-b-image-media m-b-image-concept" src="{{ 'machine-pouch.svg' | asset_url }}" width="640" height="425" loading="lazy" alt="{{ block.settings.alt_text | default: 'Industrial heat sealing equipment concept illustration' | escape }}">
+{% elsif m_image == blank and block.settings.fallback_style == 'parts_demo' %}
+  <img class="m-b-image-media m-b-image-concept" src="{{ 'machine-parts.svg' | asset_url }}" width="640" height="425" loading="lazy" alt="{{ block.settings.alt_text | default: 'Industrial heat sealing equipment concept illustration' | escape }}">
+{% elsif m_image != blank %}
+{% if block.settings.link_url != blank %}<a href="{{ block.settings.link_url }}" class="m-b-image-wrap">{% else %}<div class="m-b-image-wrap">{% endif %}
+{% if block.settings.mobile_image != blank %}<picture><source media="(max-width: 749px)" srcset="{{ block.settings.mobile_image | image_url: width: 800 }}">{% endif %}
+{{ m_image | image_url: width: 2200 | image_tag: loading: block.settings.loading_priority, widths: '320, 480, 640, 800, 1000, 1200, 1600, 2200', sizes: '(max-width: 749px) 100vw, 50vw', alt: block.settings.alt_text, class: 'm-b-image-media' }}
+{% if block.settings.mobile_image != blank %}</picture>{% endif %}
+{% if block.settings.link_url != blank %}</a>{% else %}</div>{% endif %}
+{% else %}<div class="m-b-image-placeholder">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>{% endif %}{%- if block.settings.custom_css != blank -%}
+  <style>#shopify-block-{{ block.id }} { {{ block.settings.custom_css }} }</style>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "t:blocks.image.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:blocks.image.settings.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "t:blocks.image.settings.mobile_image"
+    },
+    {
+      "type": "select",
+      "id": "fallback_style",
+      "label": "t:blocks.image.settings.fallback_style",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:blocks.image.options.fallback_style.none"
+        },
+        {
+          "value": "machine_demo",
+          "label": "t:blocks.image.options.fallback_style.machine_demo"
+        },
+        {
+          "value": "bench_demo",
+          "label": "t:blocks.image.options.fallback_style.bench_demo"
+        },
+        {
+          "value": "vacuum_demo",
+          "label": "t:blocks.image.options.fallback_style.vacuum_demo"
+        },
+        {
+          "value": "pouch_demo",
+          "label": "t:blocks.image.options.fallback_style.pouch_demo"
+        },
+        {
+          "value": "parts_demo",
+          "label": "t:blocks.image.options.fallback_style.parts_demo"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "text",
+      "id": "alt_text",
+      "label": "t:blocks.image.settings.alt_text"
+    },
+    {
+      "type": "select",
+      "id": "object_fit",
+      "label": "t:blocks.image.settings.object_fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "t:blocks.image.options.object_fit.cover"
+        },
+        {
+          "value": "contain",
+          "label": "t:blocks.image.options.object_fit.contain"
+        },
+        {
+          "value": "fill",
+          "label": "t:blocks.image.options.object_fit.fill"
+        },
+        {
+          "value": "none",
+          "label": "t:blocks.image.options.object_fit.none"
+        },
+        {
+          "value": "scale-down",
+          "label": "t:blocks.image.options.object_fit.scale-down"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "range",
+      "id": "object_position_x",
+      "label": "t:blocks.image.settings.object_position_x",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "object_position_y",
+      "label": "t:blocks.image.settings.object_position_y",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:blocks.image.settings.image_ratio",
+      "options": [
+        {
+          "value": "natural",
+          "label": "t:blocks.image.options.image_ratio.natural"
+        },
+        {
+          "value": "square",
+          "label": "t:blocks.image.options.image_ratio.square"
+        },
+        {
+          "value": "landscape",
+          "label": "t:blocks.image.options.image_ratio.landscape"
+        },
+        {
+          "value": "wide",
+          "label": "t:blocks.image.options.image_ratio.wide"
+        },
+        {
+          "value": "portrait",
+          "label": "t:blocks.image.options.image_ratio.portrait"
+        }
+      ],
+      "default": "natural"
+    },
+    {
+      "type": "range",
+      "id": "width_percent",
+      "label": "t:blocks.image.settings.width_percent",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "t:blocks.image.settings.max_width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "loading_priority",
+      "label": "t:blocks.image.settings.loading_priority",
+      "options": [
+        {
+          "value": "lazy",
+          "label": "t:blocks.image.options.loading_priority.lazy"
+        },
+        {
+          "value": "eager",
+          "label": "t:blocks.image.options.loading_priority.eager"
+        }
+      ],
+      "default": "lazy"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "t:blocks.image.settings.link_url"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "t:blocks.image.settings.border_radius",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:blocks.image.settings.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "t:blocks.image.settings.padding_right",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:blocks.image.settings.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "t:blocks.image.settings.padding_left",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:blocks.image.settings.margin_top",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:blocks.image.settings.margin_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:blocks.image.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:blocks.image.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:blocks.image.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "t:blocks.image.settings.entrance_animation",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:blocks.image.options.entrance_animation.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:blocks.image.options.entrance_animation.fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:blocks.image.options.entrance_animation.fade-up"
+        },
+        {
+          "value": "fade-down",
+          "label": "t:blocks.image.options.entrance_animation.fade-down"
+        },
+        {
+          "value": "slide-left",
+          "label": "t:blocks.image.options.entrance_animation.slide-left"
+        },
+        {
+          "value": "slide-right",
+          "label": "t:blocks.image.options.entrance_animation.slide-right"
+        },
+        {
+          "value": "zoom",
+          "label": "t:blocks.image.options.entrance_animation.zoom"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "animation_trigger",
+      "label": "t:blocks.image.settings.animation_trigger",
+      "options": [
+        {
+          "value": "scroll",
+          "label": "t:blocks.image.options.animation_trigger.scroll"
+        },
+        {
+          "value": "load",
+          "label": "t:blocks.image.options.animation_trigger.load"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "t:blocks.image.settings.animation_duration",
+      "min": 100,
+      "max": 1500,
+      "step": 50,
+      "default": 650,
+      "unit": "ms"
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "t:blocks.image.settings.animation_delay",
+      "min": 0,
+      "max": 1200,
+      "step": 50,
+      "default": 0,
+      "unit": "ms"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:blocks.image.settings.custom_class"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "t:blocks.image.settings.custom_css",
+      "info": "t:blocks.image.info.custom_css"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.image.presets.0"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1 @@
+{% if settings.made_in_britain != blank %}{{ settings.made_in_britain | image_url: width: 360 | image_tag: class: 'hm-britain-upload', widths: '180, 360', loading: 'lazy', alt: 'Made in Britain' }}{% else %}<span class="hm-britain-original" role="img" aria-label="Made in Britain" style="background-image:url({{ 'hm-home-slide-1.png' | asset_url }})"></span>{% endif %}

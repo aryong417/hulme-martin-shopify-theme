@@ -1,0 +1,24 @@
+<div class="hm-video" {{ block.shopify_attributes }}>{% if block.settings.video != blank %}{{ block.settings.video | video_tag: controls: true, image_size: '1600x', preload: 'none' }}{% elsif request.design_mode %}<p>Select a Shopify-hosted video in this block.</p>{% endif %}<div class="hm-rte">{{ block.settings.caption }}</div></div>
+{% schema %}
+{
+  "name": "Video",
+  "tag": null,
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "richtext",
+      "id": "caption",
+      "label": "Caption"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,561 @@
+{%- liquid
+ assign m_background = section.settings.background_color
+ if section.settings.background_type == 'gradient'
+   assign m_background = section.settings.background_gradient
+ endif
+-%}
+<section class="m-home-band m-home-applications{% if section.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if section.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if section.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if section.settings.entrance_animation != 'none' %} m-animate{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"{% if section.settings.anchor_id != blank %} id="{{ section.settings.anchor_id | handleize }}"{% endif %} data-m-animation="{{ section.settings.entrance_animation | replace: '_', '-' }}" data-animation-trigger="{{ section.settings.animation_trigger }}" data-shadow="{{ section.settings.shadow }}" style="--mh-background:{{ m_background }};--mh-ink:{{ section.settings.text_color }};--mh-max:{% if section.settings.inner_max_width > 0 %}{{ section.settings.inner_max_width }}px{% else %}none{% endif %};--mh-pt:{{ section.settings.padding_top }}px;--mh-pr:{{ section.settings.padding_right }}px;--mh-pb:{{ section.settings.padding_bottom }}px;--mh-pl:{{ section.settings.padding_left }}px;--mh-mt:{{ section.settings.margin_top }}px;--mh-mb:{{ section.settings.margin_bottom }}px;--m-anim-duration:{{ section.settings.animation_duration }}ms;--m-anim-delay:{{ section.settings.animation_delay }}ms;">
+<div class="m-home-band__inner">
+{% content_for 'blocks' %}
+</div>
+</section>
+{% if section.settings.advanced_css != blank %}
+<style>#shopify-section-{{ section.id }} .m-home-band { {{ section.settings.advanced_css }} }</style>
+{% endif %}
+{% schema %}
+{
+  "name": "t:sections.applications.name",
+  "tag": "div",
+  "class": "m-band-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:sections.applications.settings.anchor_id"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "t:sections.applications.settings.background_type",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:sections.applications.options.solid"
+        },
+        {
+          "value": "gradient",
+          "label": "t:sections.applications.options.gradient"
+        }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.applications.settings.background_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:sections.applications.settings.background_gradient",
+      "default": "linear-gradient(105deg, #07182C 0%, #164C79 100%)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.applications.settings.text_color",
+      "default": "#142033"
+    },
+    {
+      "type": "range",
+      "id": "inner_max_width",
+      "label": "t:sections.applications.settings.inner_max_width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1460
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.applications.settings.padding_top",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 112
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "t:sections.applications.settings.padding_right",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.applications.settings.padding_bottom",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 112
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "t:sections.applications.settings.padding_left",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:sections.applications.settings.margin_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:sections.applications.settings.margin_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "shadow",
+      "label": "t:sections.applications.settings.shadow",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.applications.options.none"
+        },
+        {
+          "value": "soft",
+          "label": "t:sections.applications.options.soft"
+        },
+        {
+          "value": "strong",
+          "label": "t:sections.applications.options.strong"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:sections.applications.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:sections.applications.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:sections.applications.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "t:sections.applications.settings.entrance_animation",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.applications.options.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:sections.applications.options.fade"
+        },
+        {
+          "value": "fade_up",
+          "label": "t:sections.applications.options.fade_up"
+        },
+        {
+          "value": "slide_left",
+          "label": "t:sections.applications.options.slide_left"
+        },
+        {
+          "value": "zoom",
+          "label": "t:sections.applications.options.zoom"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "animation_trigger",
+      "label": "t:sections.applications.settings.animation_trigger",
+      "options": [
+        {
+          "value": "load",
+          "label": "t:sections.applications.options.load"
+        },
+        {
+          "value": "scroll",
+          "label": "t:sections.applications.options.scroll"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "t:sections.applications.settings.animation_duration",
+      "min": 100,
+      "max": 1500,
+      "step": 50,
+      "unit": "ms",
+      "default": 650
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "t:sections.applications.settings.animation_delay",
+      "min": 0,
+      "max": 1200,
+      "step": 50,
+      "unit": "ms",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:sections.applications.settings.custom_class"
+    },
+    {
+      "type": "textarea",
+      "id": "advanced_css",
+      "label": "t:sections.applications.settings.custom_css"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.applications.presets.default",
+      "settings": {
+        "anchor_id": "applications"
+      },
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "layout_mode": "column",
+            "gap_desktop": 18,
+            "gap_mobile": 14,
+            "custom_class": "m-home-section-head"
+          },
+          "blocks": [
+            {
+              "type": "eyebrow",
+              "settings": {
+                "text": "SOLUTIONS BY APPLICATION",
+                "text_color": "#4F98C5",
+                "rule_color": "#4F98C5",
+                "leading_rule": true,
+                "font_size_desktop": 12,
+                "letter_spacing": 2
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading_tag": "h2",
+                "heading": "Built around your industry. <em>Not just our machines.</em>",
+                "font_size_desktop": 52,
+                "font_size_tablet": 46,
+                "font_size_mobile": 34,
+                "font_weight": "600",
+                "text_color": "#142033",
+                "line_height": 115,
+                "letter_spacing": -1,
+                "custom_class": ""
+              }
+            },
+            {
+              "type": "text",
+              "settings": {
+                "text": "<p>Every product, material and production environment has a different sealing requirement. Find a solution around yours.</p>",
+                "font_size_desktop": 16,
+                "font_size_mobile": 14,
+                "line_height": 170,
+                "font_weight": "400",
+                "text_color": "#677580",
+                "custom_class": ""
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "settings": {
+            "layout_mode": "grid",
+            "layout_tablet": "grid",
+            "layout_mobile": "grid",
+            "columns_desktop": 4,
+            "columns_tablet": 2,
+            "columns_mobile": 1,
+            "gap_desktop": 16,
+            "gap_tablet": 20,
+            "gap_mobile": 14,
+            "align_items": "stretch",
+            "custom_class": "m-home-application-grid"
+          },
+          "blocks": [
+            {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-app-card m-home-app-card--food"
+              },
+              "blocks": [
+                {
+                  "type": "eyebrow",
+                  "settings": {
+                    "text": "APPLICATIONS",
+                    "text_color": "#9BD2F3",
+                    "rule_color": "#9BD2F3",
+                    "leading_rule": true,
+                    "font_size_desktop": 12,
+                    "letter_spacing": 2
+                  }
+                },
+                {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Food & beverage",
+                    "font_size_desktop": 26,
+                    "font_size_tablet": 26,
+                    "font_size_mobile": 26,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Coffee, tea, fresh foods and flexible packaging.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#CDDDE9",
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "button",
+                  "settings": {
+                    "label": "Explore application",
+                    "button_link": "/pages/applications",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-app-card m-home-app-card--medical"
+              },
+              "blocks": [
+                {
+                  "type": "eyebrow",
+                  "settings": {
+                    "text": "APPLICATIONS",
+                    "text_color": "#9BD2F3",
+                    "rule_color": "#9BD2F3",
+                    "leading_rule": true,
+                    "font_size_desktop": 12,
+                    "letter_spacing": 2
+                  }
+                },
+                {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Healthcare & laboratories",
+                    "font_size_desktop": 26,
+                    "font_size_tablet": 26,
+                    "font_size_mobile": 26,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Specialist medical packaging, laboratory samples and research.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#CDDDE9",
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "button",
+                  "settings": {
+                    "label": "Explore application",
+                    "button_link": "/pages/applications",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-app-card m-home-app-card--electronics"
+              },
+              "blocks": [
+                {
+                  "type": "eyebrow",
+                  "settings": {
+                    "text": "APPLICATIONS",
+                    "text_color": "#9BD2F3",
+                    "rule_color": "#9BD2F3",
+                    "leading_rule": true,
+                    "font_size_desktop": 12,
+                    "letter_spacing": 2
+                  }
+                },
+                {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Electronics",
+                    "font_size_desktop": 26,
+                    "font_size_tablet": 26,
+                    "font_size_mobile": 26,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Protective packaging for sensitive components.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#CDDDE9",
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "button",
+                  "settings": {
+                    "label": "Explore application",
+                    "button_link": "/pages/applications",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-app-card m-home-app-card--industrial"
+              },
+              "blocks": [
+                {
+                  "type": "eyebrow",
+                  "settings": {
+                    "text": "APPLICATIONS",
+                    "text_color": "#9BD2F3",
+                    "rule_color": "#9BD2F3",
+                    "leading_rule": true,
+                    "font_size_desktop": 12,
+                    "letter_spacing": 2
+                  }
+                },
+                {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Industrial components",
+                    "font_size_desktop": 26,
+                    "font_size_tablet": 26,
+                    "font_size_mobile": 26,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Reliable seals for materials, powders and industrial parts.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#CDDDE9",
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "button",
+                  "settings": {
+                    "label": "Explore application",
+                    "button_link": "/pages/applications",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

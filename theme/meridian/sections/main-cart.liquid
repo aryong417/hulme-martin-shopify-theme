@@ -1,0 +1,137 @@
+{%- comment -%}MERIDIAN cart — per-section settings{%- endcomment -%}
+<div class="m-commerce m-commerce--cart{% if section.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if section.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if section.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}" {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %} style="--mc-inner:{% if section.settings.inner_width > 0 %}{{ section.settings.inner_width }}px{% else %}none{% endif %};--mc-pt:{{ section.settings.padding_top }}px;--mc-pb:{{ section.settings.padding_bottom }}px;--mc-px:{{ section.settings.padding_side }}px;--mc-bg:{{ section.settings.bg_color }};--mc-fg:{{ section.settings.text_color }};">
+<div class="m-commerce__inner">
+<header class="m-commerce__heading"><p class="m-commerce__eyebrow">{{ 'meridian.commerce.your_order' | t }}</p><h1>{{ 'cart.title' | t }}</h1></header>
+{% if cart.item_count > 0 %}
+<form action="{{ routes.cart_url }}" method="post" novalidate>
+  <div class="m-cart-page__table">
+  {% for item in cart.items %}
+    <article class="m-cart-page__row">
+      <a href="{{ item.url }}" class="m-cart-page__image">{% if item.image != blank %}{% assign mp_cart_alt = item.image.alt | default: item.product.title %}{{ item.image | image_url: width: 220 | image_tag: loading: 'lazy', widths: '110, 220', sizes: '110px', alt: mp_cart_alt }}{% endif %}</a>
+      <div><h2><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2>{% unless item.variant.title == 'Default Title' %}<small>{{ item.variant.title | escape }}</small>{% endunless %}{% for p in item.properties %}{% assign name_prefix = p.first | slice: 0 %}{% if p.last != blank and name_prefix != '_' %}<small>{{ p.first | escape }}: {{ p.last | escape }}</small>{% endif %}{% endfor %}</div>
+      <div><label for="CartQty-{{ forloop.index }}">{{ 'cart.quantity' | t }}</label><input type="number" id="CartQty-{{ forloop.index }}" name="updates[]" value="{{ item.quantity }}" min="0" step="1" inputmode="numeric"></div>
+      <div class="m-cart-page__line-price">{{ item.final_line_price | money }}<small>{{ item.final_price | money }} / {{ 'meridian.commerce.each' | t }}</small></div>
+      <a href="{{ item.url_to_remove }}" class="m-commerce__text-link">{{ 'cart.remove' | t }}</a>
+    </article>
+  {% endfor %}
+  </div>
+  <div class="m-cart-page__footer">
+    <div><label for="MeridianCartNote">{{ 'cart.note' | t }}</label><textarea id="MeridianCartNote" name="note" rows="3">{{ cart.note | escape }}</textarea></div>
+    <div><p><span>{{ 'cart.subtotal' | t }}</span> <strong>{{ cart.total_price | money }}</strong></p><small>{{ 'meridian.commerce.taxes_shipping' | t }}</small>
+      <div class="m-cart-page__actions"><button class="m-commerce__button m-commerce__button--outline" type="submit" name="update">{{ 'meridian.commerce.update_cart' | t }}</button>
+        {% unless settings.commerce_mode == 'quote' %}<button class="m-commerce__button" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>{% endunless %}
+      </div>
+    </div>
+  </div>
+</form>
+{% else %}<div class="m-commerce__empty"><p>{{ 'cart.empty' | t }}</p><a class="m-commerce__button" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }} ↗</a></div>{% endif %}
+  {% content_for 'blocks' %}
+</div></div>
+{% if section.settings.advanced_css != blank %}<style>#shopify-section-{{ section.id }} .m-commerce { {{ section.settings.advanced_css }} }</style>{% endif %}
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "tag": "section",
+  "class": "m-commerce-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:sections.main_cart.settings.anchor_id"
+    },
+    {
+      "type": "range",
+      "id": "inner_width",
+      "label": "t:sections.main_cart.settings.inner_width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "default": 1380,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.main_cart.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 88,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.main_cart.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 88,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_side",
+      "label": "t:sections.main_cart.settings.padding_side",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 44,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.main_cart.settings.bg_color",
+      "default": "#F7F7F4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.main_cart.settings.text_color",
+      "default": "#142033"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:sections.main_cart.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:sections.main_cart.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:sections.main_cart.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:sections.main_cart.settings.custom_class"
+    },
+    {
+      "type": "textarea",
+      "id": "advanced_css",
+      "label": "t:sections.main_cart.settings.custom_css"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cart page"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,6 @@
+{%- comment -%}Reusable responsive image. Pass image, alt, eager, widths, sizes, css_class.{%- endcomment -%}
+{%- if image != blank -%}
+{%- assign image_loading = 'lazy' -%}{%- if eager -%}{%- assign image_loading = 'eager' -%}{%- endif -%}
+{%- assign src_widths = widths | default: '320, 480, 640, 900, 1200, 1600, 2200' -%}{%- assign src_sizes = sizes | default: '100vw' -%}
+{{ image | image_url: width: 2200 | image_tag: loading: image_loading, widths: src_widths, sizes: src_sizes, alt: alt, class: css_class }}
+{%- endif -%}

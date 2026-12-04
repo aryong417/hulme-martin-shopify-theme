@@ -1,0 +1,207 @@
+<div class="m-builder-block m-b-file-link{% if block.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if block.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if block.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if block.settings.entrance_animation != 'none' %} m-animate{% endif %}{% if block.settings.custom_class != blank %} {{ block.settings.custom_class | escape }}{% endif %}"  data-m-animation="{{ block.settings.entrance_animation }}" data-animation-trigger="{{ block.settings.animation_trigger }}"  id="shopify-block-{{ block.id }}" style="--mb-pt:{{ block.settings.padding_top | default: 0 }}px;--mb-pr:{{ block.settings.padding_right | default: 0 }}px;--mb-pb:{{ block.settings.padding_bottom | default: 0 }}px;--mb-pl:{{ block.settings.padding_left | default: 0 }}px;--mb-mt:{{ block.settings.margin_top | default: 0 }}px;--mb-mb:{{ block.settings.margin_bottom | default: 0 }}px;--m-anim-duration:{{ block.settings.animation_duration | default: 650 }}ms;--m-anim-delay:{{ block.settings.animation_delay | default: 0 }}ms;--mb-color:{{ block.settings.text_color }};--mb-hover-color:{{ block.settings.hover_color }};" {{ block.shopify_attributes }}>{% if block.settings.file_url != blank %}<a href="{{ block.settings.file_url }}" {% if block.settings.open_new_tab %}target="_blank" rel="noopener noreferrer"{% endif %} class="m-b-file-link">{% render 'icon', name: 'arrow-right' %} {{ block.settings.label | escape }}</a>{% endif %}{%- if block.settings.custom_css != blank -%}
+  <style>#shopify-block-{{ block.id }} { {{ block.settings.custom_css }} }</style>
+{%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "t:blocks.file-link.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blocks.file-link.settings.label",
+      "default": "Download specification sheet"
+    },
+    {
+      "type": "url",
+      "id": "file_url",
+      "label": "t:blocks.file-link.settings.file_url"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_new_tab",
+      "label": "t:blocks.file-link.settings.open_new_tab",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:blocks.file-link.settings.text_color",
+      "default": "#123B5D"
+    },
+    {
+      "type": "color",
+      "id": "hover_color",
+      "label": "t:blocks.file-link.settings.hover_color",
+      "default": "#E30614"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:blocks.file-link.settings.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "t:blocks.file-link.settings.padding_right",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:blocks.file-link.settings.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "t:blocks.file-link.settings.padding_left",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:blocks.file-link.settings.margin_top",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:blocks.file-link.settings.margin_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:blocks.file-link.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:blocks.file-link.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:blocks.file-link.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "t:blocks.file-link.settings.entrance_animation",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:blocks.file-link.options.entrance_animation.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:blocks.file-link.options.entrance_animation.fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:blocks.file-link.options.entrance_animation.fade-up"
+        },
+        {
+          "value": "fade-down",
+          "label": "t:blocks.file-link.options.entrance_animation.fade-down"
+        },
+        {
+          "value": "slide-left",
+          "label": "t:blocks.file-link.options.entrance_animation.slide-left"
+        },
+        {
+          "value": "slide-right",
+          "label": "t:blocks.file-link.options.entrance_animation.slide-right"
+        },
+        {
+          "value": "zoom",
+          "label": "t:blocks.file-link.options.entrance_animation.zoom"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "animation_trigger",
+      "label": "t:blocks.file-link.settings.animation_trigger",
+      "options": [
+        {
+          "value": "scroll",
+          "label": "t:blocks.file-link.options.animation_trigger.scroll"
+        },
+        {
+          "value": "load",
+          "label": "t:blocks.file-link.options.animation_trigger.load"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "t:blocks.file-link.settings.animation_duration",
+      "min": 100,
+      "max": 1500,
+      "step": 50,
+      "default": 650,
+      "unit": "ms"
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "t:blocks.file-link.settings.animation_delay",
+      "min": 0,
+      "max": 1200,
+      "step": 50,
+      "default": 0,
+      "unit": "ms"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:blocks.file-link.settings.custom_class"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "t:blocks.file-link.settings.custom_css",
+      "info": "t:blocks.file-link.info.custom_css"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.file-link.presets.0"
+    }
+  ]
+}
+{% endschema %}

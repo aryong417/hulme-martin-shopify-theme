@@ -1,0 +1,1819 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {},
+      "blocks": {
+        "hero01": {
+          "type": "slideshow-slide",
+          "settings": {
+            "aria_label": "Precision sealing. Made to perform.",
+            "overlay_type": "none",
+            "loading_priority": "eager"
+          },
+          "blocks": {
+            "hero01n01": {
+              "type": "group",
+              "settings": {
+                "layout_mode": "grid",
+                "layout_tablet": "grid",
+                "layout_mobile": "column",
+                "columns_desktop": 2,
+                "columns_tablet": 2,
+                "columns_mobile": 1,
+                "gap_desktop": 20,
+                "gap_tablet": 12,
+                "gap_mobile": 16,
+                "align_items": "center",
+                "custom_class": "m-hero__layout"
+              },
+              "blocks": {
+                "hero01n01n01": {
+                  "type": "column",
+                  "settings": {
+                    "layout_mode": "column",
+                    "justify_content": "center",
+                    "gap_desktop": 24,
+                    "gap_mobile": 18,
+                    "custom_class": "m-hero__copy"
+                  },
+                  "blocks": {
+                    "hero01n01n01n01": {
+                      "type": "eyebrow",
+                      "settings": {
+                        "text": "BRITISH ENGINEERING · ESTABLISHED 1960",
+                        "leading_rule": true,
+                        "font_size_desktop": 10,
+                        "font_size_mobile": 10,
+                        "font_weight": "700",
+                        "letter_spacing": 2,
+                        "text_color": "#9BD2F3",
+                        "rule_color": "#9BD2F3"
+                      }
+                    },
+                    "hero01n01n01n02": {
+                      "type": "heading",
+                      "settings": {
+                        "heading_tag": "h1",
+                        "heading": "Precision sealing. <em>Made to perform.</em>",
+                        "font_size_desktop": 72,
+                        "font_size_tablet": 54,
+                        "font_size_mobile": 42,
+                        "font_weight": "600",
+                        "line_height": 110,
+                        "letter_spacing": -2,
+                        "text_color": "#FFFFFF",
+                        "custom_class": "m-hero__headline"
+                      }
+                    },
+                    "hero01n01n01n03": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>British manufacturer and supplier of premium heat sealing equipment. From our own UK-made machines to specialist packaging solutions, we'll help you find the right equipment for the job.</p>",
+                        "font_size_desktop": 16,
+                        "font_size_tablet": 14,
+                        "font_size_mobile": 14,
+                        "font_weight": "400",
+                        "line_height": 175,
+                        "text_color": "#C4D6E3",
+                        "custom_class": "m-hero__description"
+                      }
+                    },
+                    "hero01n01n01n04": {
+                      "type": "button-row",
+                      "settings": {
+                        "gap": 12,
+                        "direction_mobile": "column"
+                      },
+                      "blocks": {
+                        "hero01n01n01n04n01": {
+                          "type": "button",
+                          "settings": {
+                            "label": "Explore Heat Sealers",
+                            "button_link": "/collections/heat-sealers",
+                            "button_style": "primary",
+                            "use_custom_colors": true,
+                            "background_color": "#E30614",
+                            "text_color": "#FFFFFF",
+                            "border_color": "#E30614",
+                            "font_size_desktop": 13,
+                            "show_icon": true
+                          }
+                        },
+                        "hero01n01n01n04n02": {
+                          "type": "button",
+                          "settings": {
+                            "label": "Shop Spares & Accessories",
+                            "button_link": "/collections/spares",
+                            "button_style": "outline",
+                            "show_icon": true,
+                            "font_size_desktop": 13
+                          }
+                        }
+                      },
+                      "block_order": [
+                        "hero01n01n01n04n01",
+                        "hero01n01n01n04n02"
+                      ]
+                    },
+                    "hero01n01n01n05": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Not sure which sealer you need? <a href=\"/pages/find-your-sealer\">Find your sealer ↗</a></p>",
+                        "font_size_desktop": 12,
+                        "font_size_mobile": 12,
+                        "font_weight": "400",
+                        "text_color": "#B9D5E6",
+                        "underline_mode": "hover",
+                        "custom_class": "m-hero__support-link"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "hero01n01n01n01",
+                    "hero01n01n01n02",
+                    "hero01n01n01n03",
+                    "hero01n01n01n04",
+                    "hero01n01n01n05"
+                  ]
+                },
+                "hero01n01n02": {
+                  "type": "column",
+                  "settings": {
+                    "layout_mode": "column",
+                    "justify_content": "center",
+                    "align_items": "center",
+                    "gap_desktop": 0,
+                    "custom_class": "m-hero__visual"
+                  },
+                  "blocks": {
+                    "hero01n01n02n01": {
+                      "type": "technical-rings",
+                      "settings": {
+                        "diameter": 540,
+                        "stroke_color": "#9BD2F3",
+                        "opacity": 20,
+                        "ring_count": 2,
+                        "position_absolute": true
+                      }
+                    },
+                    "hero01n01n02n02": {
+                      "type": "image",
+                      "settings": {
+                        "object_fit": "contain",
+                        "image_ratio": "natural",
+                        "width_percent": 90,
+                        "loading_priority": "eager",
+                        "alt_text": "Concept illustration of an industrial heat sealing machine — replace with approved Hulme Martin product photograph",
+                        "custom_class": "m-hero__machine-image",
+                        "fallback_style": "machine_demo"
+                      }
+                    },
+                    "hero01n01n02n03": {
+                      "type": "badge-card",
+                      "settings": {
+                        "pin_bottom_right": true,
+                        "eyebrow": "THE BRITISH ENGINEERING STANDARD",
+                        "heading": "INDUSTRIAL HEAT SEALING EQUIPMENT",
+                        "caption": "RELIABLE · SERVICEABLE · BUILT TO LAST"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "hero01n01n02n01",
+                    "hero01n01n02n02",
+                    "hero01n01n02n03"
+                  ]
+                }
+              },
+              "block_order": [
+                "hero01n01n01",
+                "hero01n01n02"
+              ]
+            }
+          },
+          "block_order": [
+            "hero01n01"
+          ]
+        },
+        "hero02": {
+          "type": "slideshow-slide",
+          "settings": {
+            "aria_label": "A better seal. A stronger working day.",
+            "overlay_type": "none"
+          },
+          "blocks": {
+            "hero02n01": {
+              "type": "group",
+              "settings": {
+                "layout_mode": "grid",
+                "layout_tablet": "grid",
+                "layout_mobile": "column",
+                "columns_desktop": 2,
+                "columns_tablet": 2,
+                "columns_mobile": 1,
+                "gap_desktop": 20,
+                "align_items": "center",
+                "custom_class": "m-hero__layout"
+              },
+              "blocks": {
+                "hero02n01n01": {
+                  "type": "column",
+                  "settings": {
+                    "layout_mode": "column",
+                    "justify_content": "center",
+                    "gap_desktop": 22,
+                    "custom_class": "m-hero__copy"
+                  },
+                  "blocks": {
+                    "hero02n01n01n01": {
+                      "type": "eyebrow",
+                      "settings": {
+                        "text": "British engineering. Everyday reliability.",
+                        "font_size_desktop": 10,
+                        "text_color": "#9BD2F3"
+                      }
+                    },
+                    "hero02n01n01n02": {
+                      "type": "heading",
+                      "settings": {
+                        "heading_tag": "h1",
+                        "heading": "A better seal. <em>A stronger working day.</em>",
+                        "font_size_desktop": 66,
+                        "font_size_mobile": 42,
+                        "font_weight": "600",
+                        "line_height": 110,
+                        "text_color": "#FFFFFF",
+                        "custom_class": "m-hero__headline"
+                      }
+                    },
+                    "hero02n01n01n03": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>Heat sealing machines, vacuum packers and the expertise to choose well. Built around your packaging. Backed by people who know it.</p>",
+                        "font_size_desktop": 16,
+                        "font_size_mobile": 14,
+                        "font_weight": "400",
+                        "line_height": 175,
+                        "text_color": "#C4D6E3"
+                      }
+                    },
+                    "hero02n01n01n04": {
+                      "type": "button",
+                      "settings": {
+                        "label": "Request a Quote",
+                        "button_link": "/pages/request-a-quote",
+                        "show_icon": true
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "hero02n01n01n01",
+                    "hero02n01n01n02",
+                    "hero02n01n01n03",
+                    "hero02n01n01n04"
+                  ]
+                },
+                "hero02n01n02": {
+                  "type": "column",
+                  "settings": {
+                    "layout_mode": "column",
+                    "justify_content": "center",
+                    "align_items": "center",
+                    "custom_class": "m-hero__visual"
+                  },
+                  "blocks": {
+                    "hero02n01n02n01": {
+                      "type": "technical-rings",
+                      "settings": {
+                        "diameter": 540,
+                        "stroke_color": "#9BD2F3",
+                        "opacity": 20
+                      }
+                    },
+                    "hero02n01n02n02": {
+                      "type": "image",
+                      "settings": {
+                        "object_fit": "contain",
+                        "width_percent": 88,
+                        "loading_priority": "eager",
+                        "alt_text": "Illustration of a British-built sealing machine",
+                        "custom_class": "m-hero__machine-image",
+                        "fallback_style": "machine_demo"
+                      }
+                    }
+                  },
+                  "block_order": [
+                    "hero02n01n02n01",
+                    "hero02n01n02n02"
+                  ]
+                }
+              },
+              "block_order": [
+                "hero02n01n01",
+                "hero02n01n02"
+              ]
+            }
+          },
+          "block_order": [
+            "hero02n01"
+          ]
+        }
+      },
+      "block_order": [
+        "hero01",
+        "hero02"
+      ]
+    },
+    "marquee": {
+      "type": "marquee",
+      "settings": {},
+      "blocks": {
+        "marquee01": {
+          "type": "marquee-item",
+          "settings": {
+            "text": "BRITISH ENGINEERING SINCE 1960",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        },
+        "marquee02": {
+          "type": "marquee-item",
+          "settings": {
+            "text": "PRECISION HEAT SEALING",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        },
+        "marquee03": {
+          "type": "marquee-item",
+          "settings": {
+            "text": "UK MANUFACTURING",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        },
+        "marquee04": {
+          "type": "marquee-item",
+          "settings": {
+            "text": "WORLDWIDE SUPPLY",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        },
+        "marquee05": {
+          "type": "marquee-item",
+          "settings": {
+            "text": "RELIABLE · SERVICEABLE · BUILT TO LAST",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        },
+        "marquee06": {
+          "type": "marquee-item",
+          "settings": {
+            "text": "MACHINES, SPARES & EXPERTISE",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        }
+      },
+      "block_order": [
+        "marquee01",
+        "marquee02",
+        "marquee03",
+        "marquee04",
+        "marquee05",
+        "marquee06"
+      ]
+    },
+    "truststats": {
+      "type": "stats",
+      "settings": {},
+      "blocks": {
+        "truststats01": {
+          "type": "group",
+          "settings": {
+            "layout_mode": "grid",
+            "layout_tablet": "grid",
+            "layout_mobile": "grid",
+            "columns_desktop": 4,
+            "columns_tablet": 2,
+            "columns_mobile": 1,
+            "gap_desktop": 14,
+            "gap_tablet": 20,
+            "gap_mobile": 14,
+            "align_items": "stretch",
+            "custom_class": "m-home-stats__grid"
+          },
+          "blocks": {
+            "truststats01n01": {
+              "type": "stat",
+              "settings": {
+                "value": "1960",
+                "text_align": "center",
+                "value_size": 42,
+                "caption_size": 13,
+                "label": "British engineering since 1960"
+              }
+            },
+            "truststats01n02": {
+              "type": "stat",
+              "settings": {
+                "value": "UK",
+                "text_align": "center",
+                "value_size": 42,
+                "caption_size": 13,
+                "label": "Design and manufacturing heritage"
+              }
+            },
+            "truststats01n03": {
+              "type": "stat",
+              "settings": {
+                "value": "Worldwide",
+                "text_align": "center",
+                "value_size": 42,
+                "caption_size": 13,
+                "label": "Equipment supplied internationally"
+              }
+            },
+            "truststats01n04": {
+              "type": "stat",
+              "settings": {
+                "value": "Expert advice",
+                "text_align": "center",
+                "value_size": 42,
+                "caption_size": 13,
+                "label": "Quote guidance in one conversation"
+              }
+            }
+          },
+          "block_order": [
+            "truststats01n01",
+            "truststats01n02",
+            "truststats01n03",
+            "truststats01n04"
+          ]
+        }
+      },
+      "block_order": [
+        "truststats01"
+      ]
+    },
+    "categories": {
+      "type": "collection-list",
+      "settings": {
+        "anchor_id": "machines"
+      },
+      "blocks": {
+        "categories01": {
+          "type": "column",
+          "settings": {
+            "layout_mode": "column",
+            "gap_desktop": 18,
+            "gap_mobile": 14,
+            "custom_class": "m-home-section-head"
+          },
+          "blocks": {
+            "categories01n01": {
+              "type": "eyebrow",
+              "settings": {
+                "text": "EXPLORE THE RANGE",
+                "text_color": "#4F98C5",
+                "rule_color": "#4F98C5",
+                "leading_rule": true,
+                "font_size_desktop": 12,
+                "letter_spacing": 2
+              }
+            },
+            "categories01n02": {
+              "type": "heading",
+              "settings": {
+                "heading_tag": "h2",
+                "heading": "The right solution for <em>every sealing challenge.</em>",
+                "font_size_desktop": 54,
+                "font_size_tablet": 46,
+                "font_size_mobile": 34,
+                "font_weight": "600",
+                "text_color": "#142033",
+                "line_height": 115,
+                "letter_spacing": -1,
+                "custom_class": ""
+              }
+            },
+            "categories01n03": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Explore machinery, vacuum packaging, replacement parts and specialist applications.</p>",
+                "font_size_desktop": 16,
+                "font_size_mobile": 14,
+                "line_height": 170,
+                "font_weight": "400",
+                "text_color": "#677580",
+                "custom_class": ""
+              }
+            }
+          },
+          "block_order": [
+            "categories01n01",
+            "categories01n02",
+            "categories01n03"
+          ]
+        },
+        "categories02": {
+          "type": "group",
+          "settings": {
+            "layout_mode": "grid",
+            "layout_tablet": "grid",
+            "layout_mobile": "grid",
+            "columns_desktop": 4,
+            "columns_tablet": 2,
+            "columns_mobile": 1,
+            "gap_desktop": 16,
+            "gap_tablet": 20,
+            "gap_mobile": 14,
+            "align_items": "stretch",
+            "custom_class": "m-home-category-grid"
+          },
+          "blocks": {
+            "categories02n01": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-category-card"
+              },
+              "blocks": {
+                "categories02n01n01": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>01 / EXPLORE</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#4F98C5",
+                    "custom_class": ""
+                  }
+                },
+                "categories02n01n02": {
+                  "type": "image",
+                  "settings": {
+                    "fallback_style": "bench_demo",
+                    "object_fit": "contain",
+                    "image_ratio": "natural",
+                    "width_percent": 100,
+                    "alt_text": "Illustrative impulse sealing machine concept; replace with approved product photo",
+                    "custom_class": "m-home-category-card__art"
+                  }
+                },
+                "categories02n01n03": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Heat sealers",
+                    "font_size_desktop": 24,
+                    "font_size_tablet": 24,
+                    "font_size_mobile": 24,
+                    "font_weight": "600",
+                    "text_color": "#142033",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "categories02n01n04": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Explore impulse, constant heat and industrial sealing solutions.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#677580",
+                    "custom_class": ""
+                  }
+                },
+                "categories02n01n05": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Discover Heat sealers",
+                    "button_link": "/collections/heat-sealers",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              },
+              "block_order": [
+                "categories02n01n01",
+                "categories02n01n02",
+                "categories02n01n03",
+                "categories02n01n04",
+                "categories02n01n05"
+              ]
+            },
+            "categories02n02": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-category-card"
+              },
+              "blocks": {
+                "categories02n02n01": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>02 / EXPLORE</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#4F98C5",
+                    "custom_class": ""
+                  }
+                },
+                "categories02n02n02": {
+                  "type": "image",
+                  "settings": {
+                    "fallback_style": "vacuum_demo",
+                    "object_fit": "contain",
+                    "image_ratio": "natural",
+                    "width_percent": 100,
+                    "alt_text": "Illustrative vacuum packaging machine concept; replace with approved product photo",
+                    "custom_class": "m-home-category-card__art"
+                  }
+                },
+                "categories02n02n03": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Vacuum packers",
+                    "font_size_desktop": 24,
+                    "font_size_tablet": 24,
+                    "font_size_mobile": 24,
+                    "font_weight": "600",
+                    "text_color": "#142033",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "categories02n02n04": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Professional vacuum packaging machines for food and industry.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#677580",
+                    "custom_class": ""
+                  }
+                },
+                "categories02n02n05": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Discover Vacuum packers",
+                    "button_link": "/collections/vacuum-packers",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              },
+              "block_order": [
+                "categories02n02n01",
+                "categories02n02n02",
+                "categories02n02n03",
+                "categories02n02n04",
+                "categories02n02n05"
+              ]
+            },
+            "categories02n03": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-category-card",
+                "anchor_id": "spares"
+              },
+              "blocks": {
+                "categories02n03n01": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>03 / EXPLORE</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#4F98C5",
+                    "custom_class": ""
+                  }
+                },
+                "categories02n03n02": {
+                  "type": "image",
+                  "settings": {
+                    "fallback_style": "parts_demo",
+                    "object_fit": "contain",
+                    "image_ratio": "natural",
+                    "width_percent": 100,
+                    "alt_text": "Illustrative machine spare parts concept; replace with approved product photo",
+                    "custom_class": "m-home-category-card__art"
+                  }
+                },
+                "categories02n03n03": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Spares & accessories",
+                    "font_size_desktop": 24,
+                    "font_size_tablet": 24,
+                    "font_size_mobile": 24,
+                    "font_weight": "600",
+                    "text_color": "#142033",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "categories02n03n04": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Replacement parts and consumables to keep production moving.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#677580",
+                    "custom_class": ""
+                  }
+                },
+                "categories02n03n05": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Discover Spares & accessories",
+                    "button_link": "/collections/spares",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              },
+              "block_order": [
+                "categories02n03n01",
+                "categories02n03n02",
+                "categories02n03n03",
+                "categories02n03n04",
+                "categories02n03n05"
+              ]
+            },
+            "categories02n04": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-category-card"
+              },
+              "blocks": {
+                "categories02n04n01": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>04 / EXPLORE</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#4F98C5",
+                    "custom_class": ""
+                  }
+                },
+                "categories02n04n02": {
+                  "type": "image",
+                  "settings": {
+                    "fallback_style": "pouch_demo",
+                    "object_fit": "contain",
+                    "image_ratio": "natural",
+                    "width_percent": 100,
+                    "alt_text": "Illustrative pouch sealing machine concept; replace with approved product photo",
+                    "custom_class": "m-home-category-card__art"
+                  }
+                },
+                "categories02n04n03": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Applications",
+                    "font_size_desktop": 24,
+                    "font_size_tablet": 24,
+                    "font_size_mobile": 24,
+                    "font_weight": "600",
+                    "text_color": "#142033",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "categories02n04n04": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Find the right equipment for your industry and process.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#677580",
+                    "custom_class": ""
+                  }
+                },
+                "categories02n04n05": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Discover Applications",
+                    "button_link": "/pages/applications",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              },
+              "block_order": [
+                "categories02n04n01",
+                "categories02n04n02",
+                "categories02n04n03",
+                "categories02n04n04",
+                "categories02n04n05"
+              ]
+            }
+          },
+          "block_order": [
+            "categories02n01",
+            "categories02n02",
+            "categories02n03",
+            "categories02n04"
+          ]
+        }
+      },
+      "block_order": [
+        "categories01",
+        "categories02"
+      ]
+    },
+    "machines": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "heat-sealers"
+      },
+      "blocks": {
+        "machines01": {
+          "type": "column",
+          "settings": {
+            "layout_mode": "column",
+            "gap_desktop": 18,
+            "gap_mobile": 14,
+            "custom_class": "m-home-section-head"
+          },
+          "blocks": {
+            "machines01n01": {
+              "type": "eyebrow",
+              "settings": {
+                "text": "OUR EQUIPMENT",
+                "text_color": "#4F98C5",
+                "rule_color": "#4F98C5",
+                "leading_rule": true,
+                "font_size_desktop": 12,
+                "letter_spacing": 2
+              }
+            },
+            "machines01n02": {
+              "type": "heading",
+              "settings": {
+                "heading_tag": "h2",
+                "heading": "Precision machinery. <em>Proven performance.</em>",
+                "font_size_desktop": 50,
+                "font_size_tablet": 46,
+                "font_size_mobile": 34,
+                "font_weight": "600",
+                "text_color": "#142033",
+                "line_height": 115,
+                "letter_spacing": -1,
+                "custom_class": ""
+              }
+            },
+            "machines01n03": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Discover heat sealers engineered for dependable industrial use. For specialist requirements, our team can help you choose.</p>",
+                "font_size_desktop": 16,
+                "font_size_mobile": 14,
+                "line_height": 170,
+                "font_weight": "400",
+                "text_color": "#677580",
+                "custom_class": ""
+              }
+            }
+          },
+          "block_order": [
+            "machines01n01",
+            "machines01n02",
+            "machines01n03"
+          ]
+        }
+      },
+      "block_order": [
+        "machines01"
+      ]
+    },
+    "story": {
+      "type": "story-split",
+      "settings": {
+        "anchor_id": "about"
+      },
+      "blocks": {
+        "story01": {
+          "type": "group",
+          "settings": {
+            "layout_mode": "grid",
+            "layout_tablet": "grid",
+            "layout_mobile": "grid",
+            "columns_desktop": 2,
+            "columns_tablet": 2,
+            "columns_mobile": 1,
+            "gap_desktop": 56,
+            "gap_tablet": 20,
+            "gap_mobile": 14,
+            "align_items": "stretch",
+            "custom_class": "m-home-story__layout"
+          },
+          "blocks": {
+            "story01n01": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-story__visual",
+                "justify_content": "center"
+              },
+              "blocks": {
+                "story01n01n01": {
+                  "type": "image",
+                  "settings": {
+                    "fallback_style": "machine_demo",
+                    "object_fit": "contain",
+                    "alt_text": "Concept illustration of Hulme Martin industrial heat sealing machinery",
+                    "image_ratio": "natural",
+                    "width_percent": 100
+                  }
+                }
+              },
+              "block_order": [
+                "story01n01n01"
+              ]
+            },
+            "story01n02": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-story__copy",
+                "justify_content": "center"
+              },
+              "blocks": {
+                "story01n02n01": {
+                  "type": "eyebrow",
+                  "settings": {
+                    "text": "MADE IN BRITAIN. TRUSTED WORLDWIDE.",
+                    "text_color": "#4F98C5",
+                    "rule_color": "#4F98C5",
+                    "leading_rule": true,
+                    "font_size_desktop": 12,
+                    "letter_spacing": 2
+                  }
+                },
+                "story01n02n02": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Heat sealing expertise <em>since 1960.</em>",
+                    "font_size_desktop": 58,
+                    "font_size_tablet": 46,
+                    "font_size_mobile": 34,
+                    "font_weight": "600",
+                    "text_color": "#142033",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "story01n02n03": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Hulme Martin has been designing and manufacturing industrial heat sealing equipment in the UK since 1960.</p>",
+                    "font_size_desktop": 16,
+                    "font_size_mobile": 14,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#677580",
+                    "custom_class": ""
+                  }
+                },
+                "story01n02n04": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>We help businesses choose dependable machines, specialist packaging solutions and replacement components — with practical support throughout the equipment’s working life.</p>",
+                    "font_size_desktop": 16,
+                    "font_size_mobile": 14,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#677580",
+                    "custom_class": ""
+                  }
+                },
+                "story01n02n05": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Discover Hulme Martin",
+                    "button_link": "/pages/about",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              },
+              "block_order": [
+                "story01n02n01",
+                "story01n02n02",
+                "story01n02n03",
+                "story01n02n04",
+                "story01n02n05"
+              ]
+            }
+          },
+          "block_order": [
+            "story01n01",
+            "story01n02"
+          ]
+        }
+      },
+      "block_order": [
+        "story01"
+      ]
+    },
+    "applications": {
+      "type": "applications",
+      "settings": {
+        "anchor_id": "applications"
+      },
+      "blocks": {
+        "applications01": {
+          "type": "column",
+          "settings": {
+            "layout_mode": "column",
+            "gap_desktop": 18,
+            "gap_mobile": 14,
+            "custom_class": "m-home-section-head"
+          },
+          "blocks": {
+            "applications01n01": {
+              "type": "eyebrow",
+              "settings": {
+                "text": "SOLUTIONS BY APPLICATION",
+                "text_color": "#4F98C5",
+                "rule_color": "#4F98C5",
+                "leading_rule": true,
+                "font_size_desktop": 12,
+                "letter_spacing": 2
+              }
+            },
+            "applications01n02": {
+              "type": "heading",
+              "settings": {
+                "heading_tag": "h2",
+                "heading": "Built around your industry. <em>Not just our machines.</em>",
+                "font_size_desktop": 52,
+                "font_size_tablet": 46,
+                "font_size_mobile": 34,
+                "font_weight": "600",
+                "text_color": "#142033",
+                "line_height": 115,
+                "letter_spacing": -1,
+                "custom_class": ""
+              }
+            },
+            "applications01n03": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Every product, material and production environment has a different sealing requirement. Find a solution around yours.</p>",
+                "font_size_desktop": 16,
+                "font_size_mobile": 14,
+                "line_height": 170,
+                "font_weight": "400",
+                "text_color": "#677580",
+                "custom_class": ""
+              }
+            }
+          },
+          "block_order": [
+            "applications01n01",
+            "applications01n02",
+            "applications01n03"
+          ]
+        },
+        "applications02": {
+          "type": "group",
+          "settings": {
+            "layout_mode": "grid",
+            "layout_tablet": "grid",
+            "layout_mobile": "grid",
+            "columns_desktop": 4,
+            "columns_tablet": 2,
+            "columns_mobile": 1,
+            "gap_desktop": 16,
+            "gap_tablet": 20,
+            "gap_mobile": 14,
+            "align_items": "stretch",
+            "custom_class": "m-home-application-grid"
+          },
+          "blocks": {
+            "applications02n01": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-app-card m-home-app-card--food"
+              },
+              "blocks": {
+                "applications02n01n01": {
+                  "type": "eyebrow",
+                  "settings": {
+                    "text": "APPLICATIONS",
+                    "text_color": "#9BD2F3",
+                    "rule_color": "#9BD2F3",
+                    "leading_rule": true,
+                    "font_size_desktop": 12,
+                    "letter_spacing": 2
+                  }
+                },
+                "applications02n01n02": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Food & beverage",
+                    "font_size_desktop": 26,
+                    "font_size_tablet": 26,
+                    "font_size_mobile": 26,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "applications02n01n03": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Coffee, tea, fresh foods and flexible packaging.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#CDDDE9",
+                    "custom_class": ""
+                  }
+                },
+                "applications02n01n04": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Explore application",
+                    "button_link": "/pages/applications",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              },
+              "block_order": [
+                "applications02n01n01",
+                "applications02n01n02",
+                "applications02n01n03",
+                "applications02n01n04"
+              ]
+            },
+            "applications02n02": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-app-card m-home-app-card--medical"
+              },
+              "blocks": {
+                "applications02n02n01": {
+                  "type": "eyebrow",
+                  "settings": {
+                    "text": "APPLICATIONS",
+                    "text_color": "#9BD2F3",
+                    "rule_color": "#9BD2F3",
+                    "leading_rule": true,
+                    "font_size_desktop": 12,
+                    "letter_spacing": 2
+                  }
+                },
+                "applications02n02n02": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Healthcare & laboratories",
+                    "font_size_desktop": 26,
+                    "font_size_tablet": 26,
+                    "font_size_mobile": 26,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "applications02n02n03": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Specialist medical packaging, laboratory samples and research.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#CDDDE9",
+                    "custom_class": ""
+                  }
+                },
+                "applications02n02n04": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Explore application",
+                    "button_link": "/pages/applications",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              },
+              "block_order": [
+                "applications02n02n01",
+                "applications02n02n02",
+                "applications02n02n03",
+                "applications02n02n04"
+              ]
+            },
+            "applications02n03": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-app-card m-home-app-card--electronics"
+              },
+              "blocks": {
+                "applications02n03n01": {
+                  "type": "eyebrow",
+                  "settings": {
+                    "text": "APPLICATIONS",
+                    "text_color": "#9BD2F3",
+                    "rule_color": "#9BD2F3",
+                    "leading_rule": true,
+                    "font_size_desktop": 12,
+                    "letter_spacing": 2
+                  }
+                },
+                "applications02n03n02": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Electronics",
+                    "font_size_desktop": 26,
+                    "font_size_tablet": 26,
+                    "font_size_mobile": 26,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "applications02n03n03": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Protective packaging for sensitive components.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#CDDDE9",
+                    "custom_class": ""
+                  }
+                },
+                "applications02n03n04": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Explore application",
+                    "button_link": "/pages/applications",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              },
+              "block_order": [
+                "applications02n03n01",
+                "applications02n03n02",
+                "applications02n03n03",
+                "applications02n03n04"
+              ]
+            },
+            "applications02n04": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-app-card m-home-app-card--industrial"
+              },
+              "blocks": {
+                "applications02n04n01": {
+                  "type": "eyebrow",
+                  "settings": {
+                    "text": "APPLICATIONS",
+                    "text_color": "#9BD2F3",
+                    "rule_color": "#9BD2F3",
+                    "leading_rule": true,
+                    "font_size_desktop": 12,
+                    "letter_spacing": 2
+                  }
+                },
+                "applications02n04n02": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Industrial components",
+                    "font_size_desktop": 26,
+                    "font_size_tablet": 26,
+                    "font_size_mobile": 26,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "applications02n04n03": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Reliable seals for materials, powders and industrial parts.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#CDDDE9",
+                    "custom_class": ""
+                  }
+                },
+                "applications02n04n04": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Explore application",
+                    "button_link": "/pages/applications",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              },
+              "block_order": [
+                "applications02n04n01",
+                "applications02n04n02",
+                "applications02n04n03",
+                "applications02n04n04"
+              ]
+            }
+          },
+          "block_order": [
+            "applications02n01",
+            "applications02n02",
+            "applications02n03",
+            "applications02n04"
+          ]
+        }
+      },
+      "block_order": [
+        "applications01",
+        "applications02"
+      ]
+    },
+    "whyus": {
+      "type": "icon-columns",
+      "settings": {},
+      "blocks": {
+        "whyus01": {
+          "type": "column",
+          "settings": {
+            "layout_mode": "column",
+            "gap_desktop": 18,
+            "gap_mobile": 14,
+            "custom_class": "m-home-section-head"
+          },
+          "blocks": {
+            "whyus01n01": {
+              "type": "eyebrow",
+              "settings": {
+                "text": "THE HULME MARTIN DIFFERENCE",
+                "text_color": "#9BD2F3",
+                "rule_color": "#9BD2F3",
+                "leading_rule": true,
+                "font_size_desktop": 12,
+                "letter_spacing": 2
+              }
+            },
+            "whyus01n02": {
+              "type": "heading",
+              "settings": {
+                "heading_tag": "h2",
+                "heading": "Engineered for reliability. <em>Designed to last.</em>",
+                "font_size_desktop": 54,
+                "font_size_tablet": 46,
+                "font_size_mobile": 34,
+                "font_weight": "600",
+                "text_color": "#FFFFFF",
+                "line_height": 115,
+                "letter_spacing": -1,
+                "custom_class": ""
+              }
+            }
+          },
+          "block_order": [
+            "whyus01n01",
+            "whyus01n02"
+          ]
+        },
+        "whyus02": {
+          "type": "group",
+          "settings": {
+            "layout_mode": "grid",
+            "layout_tablet": "grid",
+            "layout_mobile": "grid",
+            "columns_desktop": 3,
+            "columns_tablet": 3,
+            "columns_mobile": 1,
+            "gap_desktop": 18,
+            "gap_tablet": 20,
+            "gap_mobile": 14,
+            "align_items": "stretch",
+            "custom_class": "m-home-benefit-grid"
+          },
+          "blocks": {
+            "whyus02n01": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-benefit-card"
+              },
+              "blocks": {
+                "whyus02n01n01": {
+                  "type": "icon",
+                  "settings": {
+                    "icon_name": "check",
+                    "icon_size": 30,
+                    "icon_color": "#4F98C5"
+                  }
+                },
+                "whyus02n01n02": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Built for industrial use",
+                    "font_size_desktop": 24,
+                    "font_size_tablet": 24,
+                    "font_size_mobile": 24,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "whyus02n01n03": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Reliable equipment for demanding production environments.</p>",
+                    "font_size_desktop": 14,
+                    "font_size_mobile": 14,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#C7DAE8",
+                    "custom_class": ""
+                  }
+                }
+              },
+              "block_order": [
+                "whyus02n01n01",
+                "whyus02n01n02",
+                "whyus02n01n03"
+              ]
+            },
+            "whyus02n02": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-benefit-card"
+              },
+              "blocks": {
+                "whyus02n02n01": {
+                  "type": "icon",
+                  "settings": {
+                    "icon_name": "plus",
+                    "icon_size": 30,
+                    "icon_color": "#4F98C5"
+                  }
+                },
+                "whyus02n02n02": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "Serviceable by design",
+                    "font_size_desktop": 24,
+                    "font_size_tablet": 24,
+                    "font_size_mobile": 24,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "whyus02n02n03": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Replaceable components help reduce unnecessary downtime.</p>",
+                    "font_size_desktop": 14,
+                    "font_size_mobile": 14,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#C7DAE8",
+                    "custom_class": ""
+                  }
+                }
+              },
+              "block_order": [
+                "whyus02n02n01",
+                "whyus02n02n02",
+                "whyus02n02n03"
+              ]
+            },
+            "whyus02n03": {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-home-benefit-card"
+              },
+              "blocks": {
+                "whyus02n03n01": {
+                  "type": "icon",
+                  "settings": {
+                    "icon_name": "phone",
+                    "icon_size": 30,
+                    "icon_color": "#4F98C5"
+                  }
+                },
+                "whyus02n03n02": {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h2",
+                    "heading": "People who know the machinery",
+                    "font_size_desktop": 24,
+                    "font_size_tablet": 24,
+                    "font_size_mobile": 24,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                "whyus02n03n03": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Practical specialist support, from the first enquiry onward.</p>",
+                    "font_size_desktop": 14,
+                    "font_size_mobile": 14,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#C7DAE8",
+                    "custom_class": ""
+                  }
+                }
+              },
+              "block_order": [
+                "whyus02n03n01",
+                "whyus02n03n02",
+                "whyus02n03n03"
+              ]
+            }
+          },
+          "block_order": [
+            "whyus02n01",
+            "whyus02n02",
+            "whyus02n03"
+          ]
+        }
+      },
+      "block_order": [
+        "whyus01",
+        "whyus02"
+      ]
+    },
+    "quote": {
+      "type": "quote-band",
+      "settings": {},
+      "blocks": {
+        "quote01": {
+          "type": "column",
+          "settings": {
+            "layout_mode": "column",
+            "gap_desktop": 18,
+            "gap_mobile": 14,
+            "custom_class": "m-home-quote__content"
+          },
+          "blocks": {
+            "quote01n01": {
+              "type": "eyebrow",
+              "settings": {
+                "text": "LET’S GET THE RIGHT RESULT",
+                "text_color": "#9BD2F3",
+                "rule_color": "#9BD2F3",
+                "leading_rule": true,
+                "font_size_desktop": 12,
+                "letter_spacing": 2
+              }
+            },
+            "quote01n02": {
+              "type": "heading",
+              "settings": {
+                "heading_tag": "h2",
+                "heading": "Need help with a sealing application?",
+                "font_size_desktop": 60,
+                "font_size_tablet": 46,
+                "font_size_mobile": 34,
+                "font_weight": "600",
+                "text_color": "#FFFFFF",
+                "line_height": 115,
+                "letter_spacing": -1,
+                "custom_class": ""
+              }
+            },
+            "quote01n03": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Tell us what you need to seal. Our team can help you choose the right machine, spare part or next step.</p>",
+                "font_size_desktop": 16,
+                "font_size_mobile": 14,
+                "line_height": 170,
+                "font_weight": "400",
+                "text_color": "#C6D9E6",
+                "custom_class": ""
+              }
+            },
+            "quote01n04": {
+              "type": "button-row",
+              "settings": {
+                "gap": 14,
+                "direction_mobile": "column"
+              },
+              "blocks": {
+                "quote01n04n01": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Request a Quote",
+                    "button_link": "/pages/request-a-quote",
+                    "button_style": "primary",
+                    "show_icon": true
+                  }
+                },
+                "quote01n04n02": {
+                  "type": "button",
+                  "settings": {
+                    "label": "Contact our team",
+                    "button_link": "/pages/contact",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              },
+              "block_order": [
+                "quote01n04n01",
+                "quote01n04n02"
+              ]
+            }
+          },
+          "block_order": [
+            "quote01n01",
+            "quote01n02",
+            "quote01n03",
+            "quote01n04"
+          ]
+        }
+      },
+      "block_order": [
+        "quote01"
+      ]
+    },
+    "journal": {
+      "type": "blog-posts",
+      "settings": {},
+      "blocks": {
+        "journal01": {
+          "type": "column",
+          "settings": {
+            "layout_mode": "column",
+            "gap_desktop": 18,
+            "gap_mobile": 14,
+            "custom_class": "m-home-section-head"
+          },
+          "blocks": {
+            "journal01n01": {
+              "type": "eyebrow",
+              "settings": {
+                "text": "INSIGHTS & EXPERTISE",
+                "text_color": "#4F98C5",
+                "rule_color": "#4F98C5",
+                "leading_rule": true,
+                "font_size_desktop": 12,
+                "letter_spacing": 2
+              }
+            },
+            "journal01n02": {
+              "type": "heading",
+              "settings": {
+                "heading_tag": "h2",
+                "heading": "Guidance from the workshop.",
+                "font_size_desktop": 52,
+                "font_size_tablet": 46,
+                "font_size_mobile": 34,
+                "font_weight": "600",
+                "text_color": "#142033",
+                "line_height": 115,
+                "letter_spacing": -1,
+                "custom_class": ""
+              }
+            },
+            "journal01n03": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Advice, product knowledge and practical guidance for industrial sealing.</p>",
+                "font_size_desktop": 16,
+                "font_size_mobile": 14,
+                "line_height": 170,
+                "font_weight": "400",
+                "text_color": "#677580",
+                "custom_class": ""
+              }
+            }
+          },
+          "block_order": [
+            "journal01n01",
+            "journal01n02",
+            "journal01n03"
+          ]
+        }
+      },
+      "block_order": [
+        "journal01"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "truststats",
+    "categories",
+    "machines",
+    "story",
+    "applications",
+    "whyus",
+    "quote",
+    "journal"
+  ]
+}

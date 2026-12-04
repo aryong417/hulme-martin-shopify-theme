@@ -1,0 +1,19 @@
+{%- comment -%}Global B2B quote mode is authoritative; section may also hide prices.{%- endcomment -%}
+{%- assign m_quote_label = quote_label -%}
+{%- if m_quote_label == blank -%}{%- assign m_quote_label = 'meridian.products.request_quote' | t -%}{%- endif -%}
+{%- if product != blank -%}
+  {%- assign m_hide = false -%}
+  {%- assign m_mode = commerce_override | default: 'inherit' -%}
+  {%- if m_mode == 'inherit' -%}{%- assign m_mode = settings.commerce_mode | default: 'both' -%}{%- endif -%}
+  {%- if m_mode == 'quote' or quote_only or show_price == false -%}{%- assign m_hide = true -%}{%- endif -%}
+  {%- if m_hide -%}<span class="m-product-price m-price-quote">{{ m_quote_label | escape }}</span>
+  {%- else -%}
+    {%- assign v = product.selected_or_first_available_variant -%}
+    <span class="m-product-price">
+    {%- if from_label and product.price_varies -%}<span class="m-price-prefix">{{ 'meridian.products.from' | t }} </span>{%- endif -%}
+    {%- if show_compare_at and v.compare_at_price > v.price -%}<s class="m-price-compare">{{ v.compare_at_price | money }}</s>{%- endif -%}
+    <span class="m-price-current">{{ v.price | money }}</span>
+    {%- if show_unit_price and v.unit_price_measurement -%}<small class="m-price-unit">{{ v.unit_price | money }} / {{ v.unit_price_measurement.reference_unit }}</small>{%- endif -%}
+    </span>
+  {%- endif -%}
+{%- endif -%}

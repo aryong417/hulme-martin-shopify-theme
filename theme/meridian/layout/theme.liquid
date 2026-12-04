@@ -1,0 +1,81 @@
+<!doctype html>
+<html class="m-no-js" lang="{{ request.locale.iso_code | escape }}"{% if request.design_mode %} data-meridian-editor="true"{% endif %} data-meridian-motion="{{ settings.enable_animations }}" data-meridian-smooth-scroll="{{ settings.enable_smooth_scroll }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="{{ settings.navy_950 | default: '#071422' }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 96, height: 96 }}" sizes="96x96">
+    {%- endif -%}
+    <title>
+      {{ page_title | escape }}
+      {%- if current_tags -%} — {{ current_tags | join: ', ' | escape }}{%- endif -%}
+      {%- if current_page != 1 -%} — {{ 'general.page' | t }} {{ current_page }}{%- endif -%}
+      {%- unless page_title contains shop.name -%} — {{ shop.name | escape }}{%- endunless -%}
+    </title>
+    {%- if page_description != blank -%}
+      <meta name="description" content="{{ page_description | strip_html | escape }}">
+    {%- endif -%}
+    <meta property="og:site_name" content="{{ shop.name | escape }}">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:type" content="{% if request.page_type == 'product' %}product{% else %}website{% endif %}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    {%- if page_description != blank -%}
+      <meta property="og:description" content="{{ page_description | strip_html | escape }}">
+    {%- endif -%}
+    {%- if settings.social_share_image != blank -%}
+      <meta property="og:image" content="{{ settings.social_share_image | image_url: width: 1200 }}">
+      <meta name="twitter:card" content="summary_large_image">
+    {%- else -%}
+      <meta name="twitter:card" content="summary">
+    {%- endif -%}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {% render 'css-variables' %}
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    <script type="application/json" id="MeridianStrings">
+      {
+        "search_for": {{ 'general.search_for' | t: terms: '__QUERY__' | json }},
+        "product": {{ 'general.product' | t | json }},
+        "no_suggestions": {{ 'general.no_suggestions' | t | json }},
+        "collection": {{ 'general.collection' | t | json }},
+        "page": {{ 'general.page' | t | json }},
+        "article": {{ 'general.article' | t | json }},
+        "cart_disabled": {{ 'cart.cart_disabled' | t | json }},
+        "cart_line_quantity": {{ 'cart.line_quantity' | t: quantity: '__COUNT__' | json }},
+        "remove": {{ 'cart.remove' | t | json }},
+        "cart_empty": {{ 'cart.empty' | t | json }},
+        "add_to_cart": {{ 'cart.add_to_cart' | t | json }},
+        "sold_out": {{ 'products.sold_out' | t | json }},
+        "in_stock": {{ 'meridian.commerce.in_stock' | t | json }},
+        "free_shipping_done": {{ 'meridian.commerce.free_shipping_done' | t | json }},
+        "free_shipping_remaining": {{ 'meridian.commerce.free_shipping_remaining' | t: amount: '__AMOUNT__' | json }}
+      }
+    </script>
+    {{ content_for_header }}
+  </head>
+  <body
+    class="m-body template-{{ request.page_type | handle }}"
+    data-meridian-root="{{ routes.root_url | escape }}"
+    data-meridian-commerce-mode="{{ settings.commerce_mode | default: 'both' }}"
+    data-meridian-cart-mode="{{ settings.cart_mode | default: 'drawer' }}"
+    data-meridian-currency="{{ cart.currency.iso_code | escape }}"
+    data-meridian-animation-threshold="{{ settings.animation_threshold | default: 10 }}"
+    data-meridian-animation-once="{{ settings.animation_once }}"
+  >
+    <a class="m-skip" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+    {%- if settings.enable_page_progress -%}<div class="m-scroll-progress" data-meridian-scroll-progress aria-hidden="true"></div>{%- endif -%}
+    {% sections 'header-group' %}
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% sections 'footer-group' %}
+    {% section 'cart-drawer' %}
+    {%- if settings.enable_custom_js and settings.custom_js != blank -%}
+      <script>
+        /* Merchant-authored JavaScript, enabled explicitly in Theme settings. */
+        {{ settings.custom_js }}
+      </script>
+    {%- endif -%}
+  </body>
+</html>

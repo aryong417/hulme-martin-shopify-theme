@@ -1,0 +1,8 @@
+{%- comment -%}Reusable CTA. block argument is a theme block; other sections may use compatible settings.{%- endcomment -%}
+{%- assign bs = block.settings -%}
+{%- assign button_destination = bs.button_link | default: '#' -%}
+<a href="{{ button_destination }}" class="m-b-button-link m-b-button-link--{{ bs.button_style }}{% if bs.full_width %} m-b-button-full{% endif %}{% if bs.use_custom_colors %} m-b-button-custom{% endif %}"{% if bs.open_new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}{% if bs.font_source == 'custom' %} style="font-family:'{{ bs.custom_font.family | escape }}',{{ bs.custom_font.fallback_families }}"{% endif %}>
+{%- if bs.show_icon and bs.icon_position == 'left' and bs.icon_source != 'none' -%}<span class="m-b-button-icon" aria-hidden="true">{%- if bs.icon_source == 'custom' and bs.custom_icon != blank -%}{{ bs.custom_icon | image_url: width: 60 | image_tag: alt: '' }}{%- else -%}{% render 'icon', name: bs.icon_source %}{%- endif -%}</span>{%- endif -%}
+<span>{{ bs.label | escape }}</span>
+{%- if bs.show_icon and bs.icon_position == 'right' and bs.icon_source != 'none' -%}<span class="m-b-button-icon" aria-hidden="true">{%- if bs.icon_source == 'custom' and bs.custom_icon != blank -%}{{ bs.custom_icon | image_url: width: 60 | image_tag: alt: '' }}{%- else -%}{% render 'icon', name: bs.icon_source %}{%- endif -%}</span>{%- endif -%}
+</a>

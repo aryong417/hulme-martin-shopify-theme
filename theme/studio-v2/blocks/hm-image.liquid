@@ -1,0 +1,122 @@
+<figure class="hm-block-image" style="aspect-ratio:{{ block.settings.ratio }}" {{ block.shopify_attributes }}>{% render 'hm-image', image: block.settings.image, mobile_image: block.settings.mobile_image, fallback: block.settings.bundled_image, fit: block.settings.image_fit, alt: block.settings.image_alt, loading: 'lazy', sizes: '100vw' %}{% if block.settings.caption != blank %}<figcaption>{{ block.settings.caption | escape }}</figcaption>{% endif %}</figure>
+{% schema %}
+{
+  "name": "Image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "bundled_image",
+      "label": "Bundled image",
+      "options": [
+        {
+          "value": "none",
+          "label": "No bundled image"
+        },
+        {
+          "value": "hm-3000-cd.webp",
+          "label": "HM 3000 CD"
+        },
+        {
+          "value": "hm-1000p.webp",
+          "label": "HM 1000P"
+        },
+        {
+          "value": "hm-6500-dl.webp",
+          "label": "HM 6500 DL"
+        },
+        {
+          "value": "hm-305-ctd-large.webp",
+          "label": "HM 305 CTD"
+        },
+        {
+          "value": "boxer-42.webp",
+          "label": "Henkelman Boxer 42"
+        },
+        {
+          "value": "jumbo-35.webp",
+          "label": "Henkelman Jumbo 35"
+        },
+        {
+          "value": "hm-hero-photo.webp",
+          "label": "HM machinery photograph"
+        },
+        {
+          "value": "hm-detail-photo.png",
+          "label": "HM machine detail"
+        },
+        {
+          "value": "hm-support-photo.webp",
+          "label": "HM support photograph"
+        },
+        {
+          "value": "vacuum-application.jpg",
+          "label": "Vacuum packaging application"
+        }
+      ],
+      "default": "hm-detail-photo.png"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Fill / crop"
+        },
+        {
+          "value": "contain",
+          "label": "Fit entire image"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Image shape",
+      "options": [
+        {
+          "value": "1.5",
+          "label": "Landscape"
+        },
+        {
+          "value": "1",
+          "label": "Square"
+        },
+        {
+          "value": "0.75",
+          "label": "Portrait"
+        }
+      ],
+      "default": "1.5"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image"
+    }
+  ]
+}
+{% endschema %}

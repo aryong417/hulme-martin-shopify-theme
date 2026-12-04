@@ -1,0 +1,35 @@
+{% render 'cart-drawer', section: section %}
+{% schema %}
+{
+  "name": "t:sections.cart_drawer.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_note",
+      "label": "t:sections.cart_drawer.settings.enable_note",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_free_shipping",
+      "label": "t:sections.cart_drawer.settings.enable_free_shipping",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "free_shipping_threshold",
+      "label": "t:sections.cart_drawer.settings.free_shipping_threshold",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "t:sections.cart_drawer.settings.background",
+      "default": "#FFFFFF"
+    }
+  ]
+}
+{% endschema %}

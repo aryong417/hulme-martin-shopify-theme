@@ -1,0 +1,4 @@
+{% assign alt_text = alt | default: image.alt | default: 'Hulme Martin equipment' %}
+<picture class="hm-picture" style="--fit:{{ fit | default: 'cover' }}">
+{% if mobile_image != blank %}<source media="(max-width: 749px)" srcset="{{ mobile_image | image_url: width: 900 }}">{% endif %}
+{% if image != blank %}{{ image | image_url: width: 2000 | image_tag: widths: '360, 600, 900, 1200, 1600, 2000', sizes: sizes, loading: loading, alt: alt_text }}{% elsif fallback != blank and fallback != 'none' %}<img src="{{ fallback | asset_url }}" alt="{{ alt_text | escape }}" width="1200" height="900" loading="{{ loading | default: 'lazy' }}">{% endif %}</picture>

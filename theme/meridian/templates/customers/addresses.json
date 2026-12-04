@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 88,
+        "padding_bottom": 88,
+        "inner_width": 1120,
+        "padding_side": 24,
+        "show_page_content": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

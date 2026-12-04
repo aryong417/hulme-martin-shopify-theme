@@ -1,0 +1,3844 @@
+{
+  "settings_schema": {
+    "brand": {
+      "name": "Brand",
+      "settings": {
+        "brand_name": {
+          "label": "Brand name",
+          "info": "Leave blank to use your Shopify store name."
+        },
+        "brand_tagline": {
+          "label": "Brand tagline"
+        },
+        "logo": {
+          "label": "Main logo"
+        },
+        "logo_mobile": {
+          "label": "Mobile logo"
+        },
+        "logo_scroll": {
+          "label": "Logo after scrolling"
+        },
+        "favicon": {
+          "label": "Favicon"
+        },
+        "social_share_image": {
+          "label": "Social sharing image"
+        }
+      },
+      "options": {},
+      "headers": {}
+    },
+    "colors": {
+      "name": "Colours and colour schemes",
+      "settings": {
+        "page_background": {
+          "label": "Page background"
+        },
+        "body_text_color": {
+          "label": "Body text"
+        },
+        "link_color": {
+          "label": "Default links"
+        },
+        "accent_color": {
+          "label": "Primary accent red"
+        },
+        "accent_secondary": {
+          "label": "Secondary sky blue"
+        },
+        "hero_heading_accent": {
+          "label": "Highlighted hero text"
+        },
+        "navy_950": {
+          "label": "Darkest navy"
+        },
+        "navy_900": {
+          "label": "Deep navy"
+        },
+        "announcement_color": {
+          "label": "Announcement navy"
+        },
+        "marquee_rule": {
+          "label": "Marquee rule"
+        },
+        "marquee_plus": {
+          "label": "Marquee separator"
+        },
+        "hero_gradient": {
+          "label": "Default hero gradient"
+        }
+      },
+      "options": {},
+      "headers": {},
+      "scheme": {
+        "background": "Background",
+        "background_gradient": "Background gradient",
+        "text": "Text",
+        "button": "Primary button",
+        "button_label": "Primary button text",
+        "secondary_button_label": "Secondary button text",
+        "shadow": "Shadow"
+      }
+    },
+    "typography": {
+      "name": "Typography",
+      "settings": {
+        "body_font": {
+          "label": "Body font"
+        },
+        "heading_font": {
+          "label": "Heading font"
+        },
+        "base_font_size": {
+          "label": "Body font size"
+        },
+        "heading_scale": {
+          "label": "Heading size scale"
+        },
+        "body_line_height": {
+          "label": "Body line height × 100"
+        },
+        "heading_line_height": {
+          "label": "Heading line height × 100"
+        }
+      },
+      "options": {},
+      "headers": {}
+    },
+    "buttons": {
+      "name": "Buttons",
+      "settings": {
+        "primary_button_bg": {
+          "label": "Primary background"
+        },
+        "primary_button_text": {
+          "label": "Primary text"
+        },
+        "primary_button_hover": {
+          "label": "Primary hover background"
+        },
+        "secondary_button_bg": {
+          "label": "Secondary background"
+        },
+        "secondary_button_text": {
+          "label": "Secondary text"
+        },
+        "secondary_button_border": {
+          "label": "Secondary border"
+        },
+        "secondary_button_hover": {
+          "label": "Secondary hover background"
+        },
+        "button_radius": {
+          "label": "Button corner radius"
+        },
+        "button_padding_x": {
+          "label": "Button horizontal padding"
+        },
+        "button_padding_y": {
+          "label": "Button vertical padding"
+        },
+        "button_hover_lift": {
+          "label": "Hover lift distance"
+        }
+      },
+      "options": {},
+      "headers": {}
+    },
+    "layout": {
+      "name": "Layout",
+      "settings": {
+        "page_max_width": {
+          "label": "Default inner maximum width (0 = full bleed)"
+        },
+        "page_gutter_desktop": {
+          "label": "Desktop side padding"
+        },
+        "page_gutter_tablet": {
+          "label": "Tablet side padding"
+        },
+        "page_gutter_mobile": {
+          "label": "Mobile side padding"
+        },
+        "grid_gap": {
+          "label": "Default column gap"
+        },
+        "section_spacing": {
+          "label": "Default section vertical padding"
+        },
+        "enable_smooth_scroll": {
+          "label": "Smooth anchor scrolling"
+        }
+      },
+      "options": {},
+      "headers": {}
+    },
+    "header": {
+      "name": "Header defaults",
+      "settings": {
+        "show_announcement": {
+          "label": "Enable announcement area"
+        },
+        "header_overlay_home": {
+          "label": "Overlay hero on homepage"
+        },
+        "header_sticky": {
+          "label": "Keep header visible on scroll"
+        },
+        "header_rest_bg": {
+          "label": "Background at page top"
+        },
+        "header_scrolled_bg": {
+          "label": "Background after scroll"
+        },
+        "header_rest_text": {
+          "label": "Text at page top"
+        },
+        "header_scrolled_text": {
+          "label": "Text after scroll"
+        },
+        "header_rest_icon": {
+          "label": "Icons at page top"
+        },
+        "header_scrolled_icon": {
+          "label": "Icons after scroll"
+        },
+        "header_scrolled_hover": {
+          "label": "Navigation hover after scroll"
+        },
+        "header_scrolled_button_bg": {
+          "label": "Button background after scroll"
+        },
+        "header_scrolled_button_text": {
+          "label": "Button text after scroll"
+        },
+        "header_scrolled_button_border": {
+          "label": "Button border after scroll"
+        },
+        "header_rest_opacity": {
+          "label": "Background opacity at page top"
+        },
+        "header_blur": {
+          "label": "Backdrop blur"
+        },
+        "header_height": {
+          "label": "Header minimum height"
+        },
+        "header_scrolled_height": {
+          "label": "Height after scroll"
+        },
+        "header_logo_scroll_mode": {
+          "label": "Logo after scroll"
+        },
+        "header_logo_shrink": {
+          "label": "Logo size after scroll"
+        }
+      },
+      "options": {
+        "header_logo_scroll_mode": {
+          "none": "No change",
+          "shrink": "Shrink",
+          "swap": "Use scroll logo"
+        }
+      },
+      "headers": {}
+    },
+    "search": {
+      "name": "Search",
+      "settings": {
+        "search_overlay_color": {
+          "label": "Search overlay colour"
+        },
+        "search_overlay_opacity": {
+          "label": "Overlay opacity"
+        },
+        "search_panel_layout": {
+          "label": "Search panel layout"
+        },
+        "search_panel_width": {
+          "label": "Maximum search panel width"
+        },
+        "search_panel_bg": {
+          "label": "Search panel background"
+        },
+        "search_input_color": {
+          "label": "Search input text"
+        },
+        "search_placeholder_color": {
+          "label": "Search placeholder"
+        },
+        "search_suggestion_hover": {
+          "label": "Suggestion hover background"
+        },
+        "search_result_limit": {
+          "label": "Maximum suggestions"
+        }
+      },
+      "options": {
+        "search_panel_layout": {
+          "card": "Centered card",
+          "bar": "Full-width bar"
+        }
+      },
+      "headers": {}
+    },
+    "commerce": {
+      "name": "Products and commerce",
+      "settings": {
+        "commerce_mode": {
+          "label": "Shopping mode"
+        },
+        "quote_page_url": {
+          "label": "Request a quote page"
+        },
+        "show_product_sku": {
+          "label": "Show product SKU"
+        },
+        "show_compare_price": {
+          "label": "Show compare-at price"
+        },
+        "card_image_ratio": {
+          "label": "Product card image ratio"
+        },
+        "enable_quick_add": {
+          "label": "Enable quick add to cart"
+        }
+      },
+      "options": {
+        "commerce_mode": {
+          "cart": "Add to cart",
+          "quote": "Request a quote",
+          "both": "Both options"
+        },
+        "card_image_ratio": {
+          "square": "Square",
+          "portrait": "Portrait",
+          "landscape": "Landscape",
+          "natural": "Original image"
+        }
+      },
+      "headers": {}
+    },
+    "cart": {
+      "name": "Cart",
+      "settings": {
+        "cart_mode": {
+          "label": "Cart presentation"
+        },
+        "show_free_shipping_bar": {
+          "label": "Show free-shipping progress"
+        },
+        "free_shipping_threshold": {
+          "label": "Free-shipping threshold (store currency)"
+        },
+        "show_cart_note": {
+          "label": "Allow an order note"
+        }
+      },
+      "options": {
+        "cart_mode": {
+          "drawer": "Cart drawer",
+          "page": "Cart page",
+          "both": "Both"
+        }
+      },
+      "headers": {}
+    },
+    "animations": {
+      "name": "Animations",
+      "settings": {
+        "enable_animations": {
+          "label": "Enable entrance animations"
+        },
+        "default_animation": {
+          "label": "Default entrance"
+        },
+        "animation_duration": {
+          "label": "Entrance duration"
+        },
+        "animation_delay": {
+          "label": "Default entrance delay"
+        },
+        "animation_threshold": {
+          "label": "Scroll reveal threshold"
+        },
+        "animation_once": {
+          "label": "Play entrance only once"
+        },
+        "enable_page_progress": {
+          "label": "Show page scroll progress"
+        }
+      },
+      "options": {
+        "default_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide from left",
+          "slide-right": "Slide from right",
+          "zoom": "Zoom"
+        }
+      },
+      "headers": {}
+    },
+    "social": {
+      "name": "Social accounts",
+      "settings": {
+        "social_instagram": {
+          "label": "Instagram"
+        },
+        "social_facebook": {
+          "label": "Facebook"
+        },
+        "social_linkedin": {
+          "label": "LinkedIn"
+        },
+        "social_youtube": {
+          "label": "YouTube"
+        },
+        "social_x": {
+          "label": "X / Twitter"
+        },
+        "social_pinterest": {
+          "label": "Pinterest"
+        }
+      },
+      "options": {},
+      "headers": {}
+    },
+    "advanced": {
+      "name": "Advanced",
+      "settings": {
+        "enable_custom_js": {
+          "label": "Enable merchant JavaScript",
+          "info": "Off by default. Advanced code can break the storefront and requires separate Theme Store security review."
+        },
+        "custom_js": {
+          "label": "Merchant JavaScript (advanced)",
+          "info": "Only trusted code. Do not include <script> tags. This runs only when the switch above is enabled."
+        }
+      },
+      "options": {},
+      "headers": {},
+      "paragraphs": {
+        "css": "Use Shopify’s built-in Custom CSS panel for global styling; individual MERIDIAN content blocks will also have scoped overrides."
+      }
+    }
+  },
+  "blocks": {
+    "group": {
+      "name": "Group",
+      "settings": {
+        "layout_mode": "Desktop arrangement",
+        "layout_tablet": "Tablet arrangement",
+        "layout_mobile": "Mobile arrangement",
+        "columns_desktop": "Grid columns desktop",
+        "columns_tablet": "Grid columns tablet",
+        "columns_mobile": "Grid columns mobile",
+        "gap_desktop": "Gap desktop",
+        "gap_tablet": "Gap tablet",
+        "gap_mobile": "Gap mobile",
+        "justify_content": "Horizontal alignment",
+        "align_items": "Vertical alignment",
+        "width_mode": "Width",
+        "custom_width": "Custom width",
+        "max_width": "Maximum width (0 = none)",
+        "background_type": "Background",
+        "background_color": "Background colour",
+        "gradient": "Background gradient",
+        "background_image": "Background image",
+        "background_fit": "Image fit",
+        "overlay_type": "Overlay",
+        "overlay_color": "Overlay colour",
+        "overlay_gradient": "Overlay gradient",
+        "overlay_opacity": "Overlay opacity",
+        "border_color": "Border colour",
+        "border_width": "Border width",
+        "border_radius": "Border radius",
+        "shadow": "Shadow",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "layout_mode": {
+          "row": "Horizontal",
+          "column": "Vertical",
+          "grid": "Grid"
+        },
+        "layout_tablet": {
+          "row": "Horizontal",
+          "column": "Vertical",
+          "grid": "Grid"
+        },
+        "layout_mobile": {
+          "row": "Horizontal",
+          "column": "Vertical",
+          "grid": "Grid"
+        },
+        "justify_content": {
+          "start": "Start",
+          "center": "Center",
+          "end": "End",
+          "space-between": "Space between"
+        },
+        "align_items": {
+          "start": "Top",
+          "center": "Middle",
+          "end": "Bottom",
+          "stretch": "Stretch"
+        },
+        "width_mode": {
+          "fill": "Fill",
+          "custom": "Custom"
+        },
+        "background_type": {
+          "none": "None",
+          "solid": "Solid",
+          "gradient": "Gradient",
+          "image": "Image"
+        },
+        "background_fit": {
+          "cover": "Cover",
+          "contain": "Contain",
+          "auto": "Natural"
+        },
+        "overlay_type": {
+          "none": "None",
+          "solid": "Solid",
+          "gradient": "Gradient"
+        },
+        "shadow": {
+          "none": "None",
+          "soft": "Soft",
+          "strong": "Strong"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Group",
+        "1": "2-column row",
+        "2": "Button row"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "column": {
+      "name": "Column",
+      "settings": {
+        "layout_mode": "Content direction",
+        "layout_mobile": "Mobile arrangement",
+        "justify_content": "Horizontal alignment",
+        "align_items": "Vertical alignment",
+        "gap_desktop": "Gap desktop",
+        "gap_mobile": "Gap mobile",
+        "grid_columns": "Grid columns",
+        "width_percent": "Width %",
+        "text_align": "Text alignment",
+        "background_type": "Background",
+        "background_color": "Background colour",
+        "gradient": "Gradient",
+        "background_image": "Image",
+        "image_fit": "Image fit",
+        "radius": "Radius",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS",
+        "anchor_id": "Link anchor ID",
+        "anchor_id_info": "Example: spares makes this column addressable as #spares."
+      },
+      "options": {
+        "layout_mode": {
+          "column": "Vertical",
+          "row": "Horizontal",
+          "grid": "Grid"
+        },
+        "layout_mobile": {
+          "column": "Vertical",
+          "row": "Horizontal",
+          "grid": "Grid"
+        },
+        "justify_content": {
+          "start": "Start",
+          "center": "Center",
+          "end": "End",
+          "space-between": "Space between"
+        },
+        "align_items": {
+          "start": "Top",
+          "center": "Middle",
+          "end": "Bottom",
+          "stretch": "Stretch"
+        },
+        "text_align": {
+          "left": "Left",
+          "center": "Center",
+          "right": "Right"
+        },
+        "background_type": {
+          "none": "None",
+          "solid": "Solid",
+          "gradient": "Gradient",
+          "image": "Image"
+        },
+        "image_fit": {
+          "cover": "Cover",
+          "contain": "Contain"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Column"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "heading": {
+      "name": "Heading",
+      "settings": {
+        "heading_tag": "HTML tag",
+        "heading": "Heading",
+        "link_url": "Link",
+        "font_source": "Font source",
+        "custom_font": "Custom font",
+        "font_size_desktop": "Font size desktop",
+        "font_size_tablet": "Font size tablet",
+        "font_size_mobile": "Font size mobile",
+        "font_weight": "Font weight",
+        "line_height": "Line height",
+        "letter_spacing": "Letter spacing",
+        "text_transform": "Text transform",
+        "text_color": "Text colour",
+        "text_align": "Text alignment",
+        "underline_mode": "Underline",
+        "underline_thickness": "Underline thickness",
+        "underline_offset": "Underline offset",
+        "underline_color": "Underline colour",
+        "hover_text_color": "Hover text colour",
+        "hover_underline_color": "Hover underline colour",
+        "hover_motion": "Hover motion",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "heading_tag": {
+          "h1": "H1",
+          "h2": "H2",
+          "h3": "H3",
+          "h4": "H4",
+          "h5": "H5",
+          "h6": "H6",
+          "p": "Paragraph"
+        },
+        "font_source": {
+          "inherit": "Inherit theme",
+          "custom": "Custom font"
+        },
+        "font_weight": {
+          "300": "300",
+          "400": "400",
+          "500": "500",
+          "600": "600",
+          "700": "700",
+          "800": "800"
+        },
+        "text_transform": {
+          "none": "None",
+          "uppercase": "Uppercase",
+          "lowercase": "Lowercase",
+          "capitalize": "Capitalize"
+        },
+        "text_align": {
+          "left": "Left",
+          "center": "Center",
+          "right": "Right"
+        },
+        "underline_mode": {
+          "none": "None",
+          "always": "Always",
+          "hover": "On hover"
+        },
+        "hover_motion": {
+          "none": "None",
+          "color": "Colour",
+          "grow": "Underline grows from left",
+          "fade": "Fade"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Heading"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "text": {
+      "name": "Text",
+      "settings": {
+        "text": "Text",
+        "link_url": "Make entire text a link",
+        "font_source": "Font source",
+        "custom_font": "Custom font",
+        "font_size_desktop": "Font size desktop",
+        "font_size_tablet": "Font size tablet",
+        "font_size_mobile": "Font size mobile",
+        "font_weight": "Font weight",
+        "line_height": "Line height",
+        "letter_spacing": "Letter spacing",
+        "text_transform": "Text transform",
+        "text_color": "Text colour",
+        "text_align": "Text alignment",
+        "underline_mode": "Underline",
+        "underline_thickness": "Underline thickness",
+        "underline_offset": "Underline offset",
+        "underline_color": "Underline colour",
+        "hover_text_color": "Hover text colour",
+        "hover_underline_color": "Hover underline colour",
+        "hover_motion": "Hover motion",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "font_source": {
+          "inherit": "Inherit theme",
+          "custom": "Custom font"
+        },
+        "font_weight": {
+          "300": "300",
+          "400": "400",
+          "500": "500",
+          "600": "600",
+          "700": "700",
+          "800": "800"
+        },
+        "text_transform": {
+          "none": "None",
+          "uppercase": "Uppercase",
+          "lowercase": "Lowercase",
+          "capitalize": "Capitalize"
+        },
+        "text_align": {
+          "left": "Left",
+          "center": "Center",
+          "right": "Right"
+        },
+        "underline_mode": {
+          "none": "None",
+          "always": "Always",
+          "hover": "On hover"
+        },
+        "hover_motion": {
+          "none": "None",
+          "color": "Colour",
+          "grow": "Underline grows from left",
+          "fade": "Fade"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Text"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "eyebrow": {
+      "name": "Eyebrow",
+      "settings": {
+        "text": "Eyebrow",
+        "leading_rule": "Show leading line",
+        "rule_width": "Line width",
+        "rule_color": "Line colour",
+        "font_source": "Font source",
+        "custom_font": "Custom font",
+        "font_size_desktop": "Font size desktop",
+        "font_size_tablet": "Font size tablet",
+        "font_size_mobile": "Font size mobile",
+        "font_weight": "Font weight",
+        "line_height": "Line height",
+        "letter_spacing": "Letter spacing",
+        "text_transform": "Text transform",
+        "text_color": "Text colour",
+        "text_align": "Text alignment",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "font_source": {
+          "inherit": "Inherit theme",
+          "custom": "Custom font"
+        },
+        "font_weight": {
+          "300": "300",
+          "400": "400",
+          "500": "500",
+          "600": "600",
+          "700": "700",
+          "800": "800"
+        },
+        "text_transform": {
+          "none": "None",
+          "uppercase": "Uppercase",
+          "lowercase": "Lowercase",
+          "capitalize": "Capitalize"
+        },
+        "text_align": {
+          "left": "Left",
+          "center": "Center",
+          "right": "Right"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Eyebrow"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "spacer": {
+      "name": "Spacer",
+      "settings": {
+        "height_desktop": "Desktop height",
+        "height_tablet": "Tablet height",
+        "height_mobile": "Mobile height",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile"
+      },
+      "options": {},
+      "presets": {
+        "0": "Spacer"
+      }
+    },
+    "divider": {
+      "name": "Divider",
+      "settings": {
+        "orientation": "Direction",
+        "border_width": "Thickness",
+        "border_color": "Colour",
+        "length": "Length",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "orientation": {
+          "horizontal": "Horizontal",
+          "vertical": "Vertical"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Divider"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "image": {
+      "name": "Image",
+      "settings": {
+        "image": "Image",
+        "mobile_image": "Mobile image (optional)",
+        "alt_text": "Alternative text",
+        "object_fit": "Image fit",
+        "object_position_x": "Focal point X",
+        "object_position_y": "Focal point Y",
+        "image_ratio": "Aspect ratio",
+        "width_percent": "Width",
+        "max_width": "Maximum width (0 = none)",
+        "loading_priority": "Load priority",
+        "link_url": "Click-through link",
+        "border_radius": "Corner radius",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS",
+        "fallback_style": "Concept preview when no image is selected"
+      },
+      "options": {
+        "object_fit": {
+          "cover": "Cover",
+          "contain": "Contain",
+          "fill": "Fill",
+          "none": "Natural pixels",
+          "scale-down": "Scale down"
+        },
+        "image_ratio": {
+          "natural": "Original ratio",
+          "square": "Square",
+          "landscape": "Landscape 4:3",
+          "wide": "Wide 16:9",
+          "portrait": "Portrait 3:4"
+        },
+        "loading_priority": {
+          "lazy": "Lazy",
+          "eager": "Eager (hero)"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        },
+        "fallback_style": {
+          "none": "None",
+          "machine_demo": "Heat sealer illustration",
+          "bench_demo": "Bench sealer concept",
+          "vacuum_demo": "Vacuum packer concept",
+          "pouch_demo": "Pouch sealer concept",
+          "parts_demo": "Replacement parts concept"
+        }
+      },
+      "presets": {
+        "0": "Image"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "video": {
+      "name": "Video",
+      "settings": {
+        "video_source": "Source",
+        "video": "Shopify video",
+        "external_video": "YouTube or Vimeo URL",
+        "poster": "Cover image",
+        "autoplay": "Autoplay muted and looped",
+        "loop_video": "Loop video",
+        "show_controls": "Show controls",
+        "object_fit": "Fit",
+        "min_height": "Minimum height",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "video_source": {
+          "shopify": "Shopify video",
+          "external": "YouTube / Vimeo"
+        },
+        "object_fit": {
+          "cover": "Cover",
+          "contain": "Contain"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Video"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "slideshow-slide": {
+      "name": "Slideshow Slide",
+      "settings": {
+        "background_image": "Slide image",
+        "background_video": "Slide background video",
+        "media_fit": "Image and video fit",
+        "focal_x": "Focal point X",
+        "focal_y": "Focal point Y",
+        "overlay_type": "Overlay",
+        "overlay_color": "Overlay colour",
+        "overlay_gradient": "Overlay gradient",
+        "overlay_opacity": "Overlay opacity",
+        "aria_label": "Slide accessible label",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS",
+        "external_video": "YouTube or Vimeo slide video",
+        "loading_priority": "Image loading priority"
+      },
+      "options": {
+        "media_fit": {
+          "cover": "Cover",
+          "contain": "Contain"
+        },
+        "overlay_type": {
+          "none": "None",
+          "solid": "Solid",
+          "gradient": "Gradient"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        },
+        "loading_priority": {
+          "eager": "Eager (first slide)",
+          "lazy": "Lazy"
+        }
+      },
+      "presets": {
+        "0": "Slideshow slide"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "technical-rings": {
+      "name": "Technical Rings",
+      "settings": {
+        "diameter": "Diameter",
+        "stroke_width": "Ring stroke",
+        "stroke_color": "Ring colour",
+        "opacity": "Ring opacity",
+        "ring_count": "Number of rings",
+        "x_position": "Position X",
+        "y_position": "Position Y",
+        "position_absolute": "Position behind column content",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Technical Rings"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "button": {
+      "name": "Button",
+      "settings": {
+        "show_button": "Show button",
+        "label": "Button label",
+        "button_link": "Button link",
+        "open_new_tab": "Open in new tab",
+        "show_icon": "Show icon",
+        "icon_source": "Icon",
+        "custom_icon": "Custom icon",
+        "icon_position": "Icon position",
+        "icon_gap": "Icon gap",
+        "full_width": "Full-width button",
+        "use_custom_colors": "Override global button colours",
+        "button_style": "Global button style",
+        "background_color": "Background",
+        "text_color": "Text",
+        "border_color": "Border",
+        "border_width": "Border width",
+        "border_radius": "Corner radius",
+        "padding_x": "Horizontal padding",
+        "padding_y": "Vertical padding",
+        "hover_background": "Hover background",
+        "hover_text": "Hover text",
+        "hover_border": "Hover border",
+        "hover_icon_nudge": "Hover icon shift",
+        "hover_lift": "Hover lift",
+        "transition_duration": "Transition duration",
+        "font_source": "Font source",
+        "custom_font": "Custom font",
+        "font_size_desktop": "Font size desktop",
+        "font_size_mobile": "Font size mobile",
+        "font_weight": "Font weight",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "icon_source": {
+          "arrow-right": "Arrow right",
+          "chevron": "Chevron",
+          "none": "None",
+          "custom": "Custom upload"
+        },
+        "icon_position": {
+          "left": "Left",
+          "right": "Right"
+        },
+        "button_style": {
+          "primary": "Primary red",
+          "secondary": "Secondary light",
+          "outline": "Outline"
+        },
+        "font_source": {
+          "inherit": "Inherit",
+          "custom": "Custom font"
+        },
+        "font_weight": {
+          "400": "400",
+          "500": "500",
+          "600": "600",
+          "700": "700",
+          "800": "800"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Button"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "button-row": {
+      "name": "Button Row",
+      "settings": {
+        "align_horizontal": "Alignment",
+        "direction_mobile": "Mobile arrangement",
+        "gap": "Button spacing",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "align_horizontal": {
+          "start": "Left",
+          "center": "Centre",
+          "end": "Right",
+          "space-between": "Space between"
+        },
+        "direction_mobile": {
+          "row": "Side by side",
+          "column": "Stacked"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Button row"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "icon": {
+      "name": "Icon",
+      "settings": {
+        "icon_name": "Icon",
+        "custom_icon": "Custom SVG or PNG",
+        "icon_size": "Icon size",
+        "icon_color": "Icon colour",
+        "hover_color": "Hover colour",
+        "link_url": "Optional link",
+        "aria_label": "Accessible label",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "icon_name": {
+          "arrow-right": "Arrow",
+          "search": "Search",
+          "account": "Account",
+          "cart": "Cart",
+          "plus": "Plus",
+          "phone": "Phone",
+          "check": "Check",
+          "chevron": "Chevron",
+          "menu": "Menu",
+          "close": "Close"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Icon"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "badge-card": {
+      "name": "Badge Card",
+      "settings": {
+        "eyebrow": "Small label",
+        "heading": "Title",
+        "caption": "Caption",
+        "background_color": "Background",
+        "text_color": "Text",
+        "accent_color": "Accent line",
+        "opacity": "Background opacity",
+        "blur": "Background blur",
+        "border_radius": "Corner radius",
+        "pin_bottom_right": "Pin to right bottom of parent",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Badge Card"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "logo": {
+      "name": "Logo",
+      "settings": {
+        "logo_image": "Logo image",
+        "mobile_logo": "Mobile logo",
+        "brand_name": "Fallback brand",
+        "brand_tagline": "Fallback tagline",
+        "link_url": "Logo link",
+        "logo_width": "Desktop logo width",
+        "logo_width_mobile": "Mobile logo width",
+        "text_color": "Text colour",
+        "alt_text": "Logo alternative text",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Logo"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "menu": {
+      "name": "Menu",
+      "settings": {
+        "menu": "Menu",
+        "alignment": "Alignment",
+        "menu_gap": "Item spacing",
+        "dropdown_background": "Dropdown background",
+        "dropdown_text": "Dropdown text",
+        "hover_row_background": "Hover row background",
+        "dropdown_padding": "Dropdown padding",
+        "dropdown_radius": "Dropdown radius",
+        "dropdown_min_width": "Dropdown min width",
+        "font_source": "Font source",
+        "custom_font": "Custom font",
+        "font_size_desktop": "Font size desktop",
+        "font_size_tablet": "Font size tablet",
+        "font_size_mobile": "Font size mobile",
+        "font_weight": "Font weight",
+        "line_height": "Line height",
+        "letter_spacing": "Letter spacing",
+        "text_transform": "Text transform",
+        "text_color": "Text colour",
+        "text_align": "Text alignment",
+        "underline_mode": "Underline",
+        "underline_thickness": "Underline thickness",
+        "underline_offset": "Underline offset",
+        "underline_color": "Underline colour",
+        "hover_text_color": "Hover text colour",
+        "hover_underline_color": "Hover underline colour",
+        "hover_motion": "Hover motion",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS",
+        "fallback_mode": "Fallback links when menu is empty"
+      },
+      "options": {
+        "alignment": {
+          "start": "Left",
+          "center": "Center",
+          "end": "Right"
+        },
+        "font_source": {
+          "inherit": "Inherit theme",
+          "custom": "Custom font"
+        },
+        "font_weight": {
+          "300": "300",
+          "400": "400",
+          "500": "500",
+          "600": "600",
+          "700": "700",
+          "800": "800"
+        },
+        "text_transform": {
+          "none": "None",
+          "uppercase": "Uppercase",
+          "lowercase": "Lowercase",
+          "capitalize": "Capitalize"
+        },
+        "text_align": {
+          "left": "Left",
+          "center": "Center",
+          "right": "Right"
+        },
+        "underline_mode": {
+          "none": "None",
+          "always": "Always",
+          "hover": "On hover"
+        },
+        "hover_motion": {
+          "none": "None",
+          "color": "Colour",
+          "grow": "Underline grows from left",
+          "fade": "Fade"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        },
+        "fallback_mode": {
+          "main": "Main menu",
+          "equipment": "Equipment categories",
+          "company": "Company and support",
+          "none": "Show no fallback links"
+        }
+      },
+      "presets": {
+        "0": "Menu"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "search-trigger": {
+      "name": "Search Trigger",
+      "settings": {
+        "show_icon": "Show icon",
+        "custom_icon": "Custom icon SVG or PNG",
+        "icon_size": "Icon size",
+        "icon_color": "Icon colour",
+        "hover_color": "Hover colour",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Search Trigger"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "account-trigger": {
+      "name": "Account Trigger",
+      "settings": {
+        "show_icon": "Show icon",
+        "custom_icon": "Custom icon SVG or PNG",
+        "icon_size": "Icon size",
+        "icon_color": "Icon colour",
+        "hover_color": "Hover colour",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Account Trigger"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "cart-trigger": {
+      "name": "Cart Trigger",
+      "settings": {
+        "show_icon": "Show icon",
+        "custom_icon": "Custom icon SVG or PNG",
+        "icon_size": "Icon size",
+        "icon_color": "Icon colour",
+        "hover_color": "Hover colour",
+        "show_count": "Show cart count",
+        "badge_color": "Badge colour",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Cart Trigger"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "price": {
+      "name": "Price",
+      "settings": {
+        "product": "Product (or closest)",
+        "show_price": "Display price",
+        "show_compare_at": "Display compare-at",
+        "show_unit_price": "Display unit price",
+        "from_label": "Prefix with From",
+        "quote_only": "Quote only",
+        "quote_label": "Quote label",
+        "price_color": "Price colour",
+        "font_size": "Price size",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Price"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "product-card": {
+      "name": "Product Card",
+      "settings": {
+        "product": "Product",
+        "show_image": "Show image",
+        "show_price": "Show price",
+        "show_spec": "Show short specification",
+        "show_vendor": "Show vendor",
+        "commerce_override": "Commerce mode",
+        "quote_label": "Quote label",
+        "image_height": "Image height",
+        "image_fit": "Image fit",
+        "card_background": "Card background",
+        "card_color": "Card text",
+        "border_radius": "Corner radius",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "commerce_override": {
+          "inherit": "Use global",
+          "cart": "Shop only",
+          "quote": "Quote only",
+          "both": "Shop and quote"
+        },
+        "image_fit": {
+          "cover": "Cover",
+          "contain": "Contain"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Product Card"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "featured-product": {
+      "name": "Featured Product",
+      "settings": {
+        "product": "Featured product",
+        "show_price": "Show price",
+        "show_description": "Show description",
+        "show_buy_button": "Show add-to-cart",
+        "show_quote_button": "Show quote button",
+        "quote_link": "Quote link",
+        "image_side": "Image position",
+        "image_width": "Image column width",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "image_side": {
+          "left": "Left",
+          "right": "Right"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Featured Product"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "collection-list": {
+      "name": "Collection List",
+      "settings": {
+        "collections": "Collections",
+        "columns_desktop": "Desktop columns",
+        "columns_tablet": "Tablet columns",
+        "columns_mobile": "Mobile columns",
+        "show_image": "Show collection image",
+        "show_count": "Show product count",
+        "card_background": "Card background",
+        "card_text": "Card text",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Collection List"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "marquee-item": {
+      "name": "Marquee Item",
+      "settings": {
+        "text": "Marquee text",
+        "text_color": "Text colour",
+        "font_size": "Font size",
+        "font_weight": "Font weight",
+        "show_separator": "Show plus separator",
+        "separator_color": "Separator colour",
+        "separator_size": "Separator size",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "font_weight": {
+          "400": "400",
+          "500": "500",
+          "600": "600",
+          "700": "700",
+          "800": "800"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Marquee Item"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "stat": {
+      "name": "Stat",
+      "settings": {
+        "value": "Value",
+        "label": "Caption",
+        "value_color": "Value colour",
+        "label_color": "Caption colour",
+        "value_size": "Value size",
+        "caption_size": "Caption size",
+        "text_align": "Alignment",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "text_align": {
+          "left": "Left",
+          "center": "Center",
+          "right": "Right"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Stat"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "testimonial": {
+      "name": "Testimonial",
+      "settings": {
+        "quote": "Testimonial",
+        "author": "Author",
+        "role": "Role / company",
+        "portrait": "Portrait",
+        "stars": "Star rating",
+        "background_color": "Background",
+        "text_color": "Text",
+        "radius": "Corner radius",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Testimonial"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "accordion-item": {
+      "name": "Accordion Item",
+      "settings": {
+        "heading": "Question",
+        "answer": "Answer",
+        "open_by_default": "Open by default",
+        "border_color": "Divider colour",
+        "text_color": "Text colour",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Accordion Item"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "file-link": {
+      "name": "File Link",
+      "settings": {
+        "label": "Download label",
+        "file_url": "File URL from Content → Files",
+        "open_new_tab": "Open in new tab",
+        "text_color": "Link colour",
+        "hover_color": "Hover colour",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "File Link"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "contact-form": {
+      "name": "Contact Form",
+      "settings": {
+        "heading": "Heading",
+        "show_phone": "Include phone field",
+        "show_company": "Include company field",
+        "button_label": "Submit label",
+        "button_background": "Button background",
+        "button_text": "Button text",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Contact Form"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "newsletter-form": {
+      "name": "Newsletter Form",
+      "settings": {
+        "heading": "Heading",
+        "placeholder": "Email placeholder",
+        "button_label": "Subscribe button",
+        "button_background": "Button background",
+        "button_text": "Button text",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Newsletter Form"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "custom-liquid": {
+      "name": "Custom Liquid",
+      "settings": {
+        "custom_liquid": "Custom Liquid",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Custom Liquid"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    },
+    "custom-html": {
+      "name": "Custom Html",
+      "settings": {
+        "html_content": "Custom HTML",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "scroll": "When scrolled into view",
+          "load": "On page load"
+        }
+      },
+      "presets": {
+        "0": "Custom Html"
+      },
+      "info": {
+        "custom_css": "Write CSS declarations, e.g. border: 2px solid red; or nested selectors."
+      }
+    }
+  },
+  "block_options": {},
+  "sections": {
+    "announcement_bar": {
+      "name": "Announcement Bar",
+      "settings": {
+        "enabled": "Show announcement bar",
+        "direction_desktop": "Desktop direction",
+        "direction_mobile": "Mobile direction",
+        "columns_desktop": "Desktop columns",
+        "columns_mobile": "Mobile columns",
+        "mobile_overflow": "Mobile overflow",
+        "gap": "Item gap",
+        "height": "Minimum height",
+        "inner_width": "Inner maximum width (0 = full)",
+        "padding_x": "Horizontal padding",
+        "padding_y": "Vertical padding",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "background": "Background",
+        "text_color": "Text colour",
+        "border_color": "Bottom border colour",
+        "border_width": "Bottom border thickness",
+        "font_size": "Fallback font size",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "anchor_id": "Anchor ID",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "direction_desktop": {
+          "row": "Horizontal",
+          "column": "Vertical",
+          "grid": "Grid"
+        },
+        "direction_mobile": {
+          "row": "Horizontal",
+          "column": "Vertical",
+          "grid": "Grid"
+        },
+        "mobile_overflow": {
+          "wrap": "Wrap",
+          "scroll": "Horizontal scroll"
+        }
+      },
+      "headers": {
+        "header_0": "Layout",
+        "header_14": "Appearance",
+        "header_20": "Visibility"
+      },
+      "presets": {
+        "0": "Announcement bar"
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "enabled": "Show header",
+        "sticky_enabled": "Sticky header",
+        "overlay_home": "Overlay the homepage hero",
+        "layout_direction": "Header arrangement",
+        "height": "Desktop height",
+        "scrolled_height": "Scrolled height",
+        "mobile_height": "Mobile height",
+        "max_width": "Inner max width (0 = full)",
+        "pad_x": "Desktop horizontal padding",
+        "pad_x_tablet": "Tablet horizontal padding",
+        "pad_x_mobile": "Mobile horizontal padding",
+        "pad_y": "Vertical padding",
+        "margin_top": "Top margin",
+        "margin_bottom": "Bottom margin",
+        "rest_background": "Background",
+        "rest_opacity": "Rest background opacity",
+        "rest_blur": "Rest backdrop blur",
+        "rest_text": "Text",
+        "rest_hover": "Navigation hover",
+        "rest_icon": "Icon colour",
+        "rest_icon_hover": "Icon hover",
+        "scroll_background": "Solid background",
+        "scroll_text": "Text",
+        "scroll_hover": "Navigation hover",
+        "scroll_icon": "Icons",
+        "scroll_icon_hover": "Icon hover",
+        "scroll_button_bg": "Button background",
+        "scroll_button_text": "Button text",
+        "scroll_button_border": "Button border",
+        "logo": "Custom logo",
+        "logo_mobile": "Mobile logo",
+        "logo_scroll": "Logo on scroll",
+        "brand_name": "Fallback brand name",
+        "brand_tagline": "Fallback tagline",
+        "logo_alt": "Logo alternative text",
+        "logo_width": "Logo width",
+        "logo_width_mobile": "Mobile logo width",
+        "logo_scroll_mode": "On-scroll logo action",
+        "logo_shrink": "Shrink amount",
+        "logo_align": "Logo alignment",
+        "menu": "Desktop and mobile menu",
+        "nav_align": "Navigation alignment",
+        "nav_gap": "Menu item gap",
+        "nav_font_size": "Desktop nav font size",
+        "nav_font_size_tablet": "Tablet nav font size",
+        "nav_font_weight": "Navigation font weight",
+        "nav_font": "Navigation font",
+        "nav_letter_spacing": "Navigation letter spacing",
+        "nav_transform": "Navigation text transform",
+        "nav_hover_motion": "Hover animation",
+        "nav_underline_width": "Underline thickness",
+        "nav_underline_offset": "Underline distance",
+        "nav_underline_color": "Underline colour",
+        "nav_motion_speed": "Hover duration",
+        "dropdown_bg": "Panel background",
+        "dropdown_text": "Panel text",
+        "dropdown_hover": "Hovered row background",
+        "dropdown_padding": "Panel padding",
+        "dropdown_width": "Panel minimum width",
+        "dropdown_radius": "Panel radius",
+        "dropdown_shadow": "Panel shadow",
+        "dropdown_item_gap": "Row gap",
+        "dropdown_font_size": "Dropdown font size",
+        "dropdown_font_weight": "Dropdown font weight",
+        "dropdown_promo": "Dropdown promo image (optional)",
+        "dropdown_promo_title": "Promo title",
+        "dropdown_promo_url": "Promo link",
+        "dropdown_motion": "Dropdown animation duration",
+        "show_quote": "Show quote button",
+        "quote_label": "Quote label",
+        "quote_url": "Quote destination",
+        "quote_arrow": "Show arrow",
+        "quote_icon": "Custom icon upload",
+        "quote_icon_gap": "Arrow/icon gap",
+        "quote_bg": "Button background",
+        "quote_text": "Button text",
+        "quote_border": "Button border",
+        "quote_hover_bg": "Hover background",
+        "quote_hover_text": "Hover text",
+        "quote_padding_x": "Button horizontal padding",
+        "quote_padding_y": "Button vertical padding",
+        "quote_radius": "Button radius",
+        "quote_font_size": "Button font size",
+        "quote_weight": "Button font weight",
+        "quote_on_mobile": "Show quote inside mobile drawer",
+        "show_search": "Show search icon",
+        "show_account": "Show account icon",
+        "show_cart": "Show cart icon",
+        "show_cart_count": "Show cart count",
+        "icon_size": "Icon size",
+        "icon_gap": "Action icon gap",
+        "search_icon": "Custom search icon",
+        "account_icon": "Custom account icon",
+        "cart_icon": "Custom cart icon",
+        "drawer_bg": "Drawer background",
+        "drawer_text": "Drawer text",
+        "drawer_width": "Drawer width",
+        "drawer_align": "Drawer side",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "anchor_id": "Anchor ID",
+        "custom_class": "Extra CSS class",
+        "custom_css": "Scoped custom CSS"
+      },
+      "options": {
+        "layout_direction": {
+          "row": "Horizontal",
+          "column": "Vertical"
+        },
+        "logo_scroll_mode": {
+          "none": "No change",
+          "shrink": "Shrink",
+          "swap": "Swap image"
+        },
+        "logo_align": {
+          "start": "Left",
+          "center": "Centre",
+          "end": "Right"
+        },
+        "nav_align": {
+          "start": "Left",
+          "center": "Centre",
+          "end": "Right"
+        },
+        "nav_font_weight": {
+          "400": "Regular",
+          "500": "Medium",
+          "600": "Semibold",
+          "700": "Bold",
+          "800": "Extra bold"
+        },
+        "nav_font": {
+          "body": "Body font",
+          "heading": "Heading font"
+        },
+        "nav_transform": {
+          "none": "Original",
+          "uppercase": "Uppercase",
+          "capitalize": "Capitalize"
+        },
+        "nav_hover_motion": {
+          "grow": "Growing underline",
+          "color": "Colour only",
+          "fade": "Fade"
+        },
+        "dropdown_shadow": {
+          "none": "None",
+          "soft": "Soft",
+          "strong": "Strong"
+        },
+        "drawer_align": {
+          "right": "Right",
+          "left": "Left"
+        }
+      },
+      "headers": {
+        "header_0": "Layout",
+        "header_15": "Resting appearance",
+        "header_23": "Scrolled appearance",
+        "header_32": "Branding",
+        "header_44": "Navigation",
+        "header_59": "Dropdown styling",
+        "header_74": "Quote button",
+        "header_92": "Icons",
+        "header_102": "Mobile navigation",
+        "header_107": "Visibility & advanced"
+      },
+      "presets": {
+        "0": "Hulme Martin header"
+      }
+    },
+    "predictive_search": {
+      "name": "Predictive Search",
+      "settings": {},
+      "options": {},
+      "headers": {
+        "header_0": "Information",
+        "header_1": "Provides the same predictive-search overlay used in the header. Add at most one search overlay per page."
+      },
+      "presets": {}
+    },
+    "hero": {
+      "name": "Hero",
+      "settings": {
+        "height_unit": "Hero height unit",
+        "height_vh": "Height in viewport units",
+        "height_percent": "Height in viewport percent",
+        "height_px": "Height in pixels",
+        "min_height": "Minimum desktop height",
+        "mobile_min_height": "Minimum mobile height",
+        "inner_max_width": "Inner content max width (0=full)",
+        "content_padding_top": "Top padding",
+        "content_padding_right": "Right padding",
+        "content_padding_bottom": "Bottom padding",
+        "content_padding_left": "Left padding",
+        "background_type": "Background type",
+        "background_gradient": "Gradient (linear or radial)",
+        "background_color": "Solid background colour",
+        "background_image": "Background image",
+        "background_video": "Shopify background video",
+        "background_external_video": "External video",
+        "background_fit": "Image or video fit",
+        "background_position_x": "Focal point X",
+        "background_position_y": "Focal point Y",
+        "overlay_type": "Overlay type",
+        "overlay_color": "Solid overlay colour",
+        "overlay_gradient": "Overlay gradient",
+        "overlay_opacity": "Overlay opacity",
+        "autoplay": "Autoplay slideshow",
+        "slide_interval": "Time per slide",
+        "show_slide_controls": "Show previous/next controls",
+        "show_slide_pagination": "Show slide dots",
+        "custom_class": "Additional CSS class",
+        "anchor_id": "Anchor ID for navigation",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animate when",
+        "animation_duration": "Entrance duration",
+        "animation_delay": "Entrance delay",
+        "custom_css": "Custom scoped CSS (declarations)",
+        "padding_top_tablet": "Tablet top padding",
+        "padding_right_tablet": "Tablet right padding",
+        "padding_bottom_tablet": "Tablet bottom padding",
+        "padding_left_tablet": "Tablet left padding",
+        "padding_top_mobile": "Mobile top padding",
+        "padding_right_mobile": "Mobile right padding",
+        "padding_bottom_mobile": "Mobile bottom padding",
+        "padding_left_mobile": "Mobile left padding"
+      },
+      "options": {
+        "height_unit": {
+          "vh": "Viewport height (vh)",
+          "percent": "Percentage of viewport (%)",
+          "px": "Pixels (px)"
+        },
+        "background_type": {
+          "gradient": "Gradient",
+          "solid": "Solid colour",
+          "image": "Image",
+          "video": "Shopify video",
+          "external": "YouTube or Vimeo video",
+          "slideshow": "Slideshow slides"
+        },
+        "background_fit": {
+          "cover": "Cover",
+          "contain": "Contain",
+          "fill": "Fill"
+        },
+        "overlay_type": {
+          "none": "None",
+          "solid": "Solid",
+          "gradient": "Gradient"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "load": "On page load",
+          "scroll": "On scroll"
+        }
+      },
+      "headers": {
+        "header_0": "Size and layout",
+        "header_1": "Background",
+        "header_2": "Background overlay",
+        "header_3": "Slides",
+        "header_4": "Responsive and animation"
+      },
+      "presets": {
+        "default": "Hero — Precision sealing",
+        "simple": "Hero — Empty layout"
+      }
+    },
+    "marquee": {
+      "name": "Animated marquee",
+      "settings": {
+        "background_type": "Background type",
+        "background_color": "Background colour",
+        "background_gradient": "Background gradient",
+        "text_color": "Text colour",
+        "separator_color": "Plus symbol colour",
+        "rule_color": "Top and bottom rule",
+        "rule_thickness": "Rule thickness",
+        "inner_padding_y": "Vertical padding",
+        "inner_padding_x": "Horizontal padding",
+        "speed": "Seconds per full loop",
+        "direction": "Scroll direction",
+        "pause_on_hover": "Pause motion on hover",
+        "item_gap": "Space between items",
+        "font_size_desktop": "Default desktop font size",
+        "font_size_mobile": "Default mobile font size",
+        "margin_top": "Top margin",
+        "margin_bottom": "Bottom margin",
+        "custom_class": "Additional CSS class",
+        "anchor_id": "Anchor ID for navigation",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_css": "Custom scoped CSS (declarations)"
+      },
+      "options": {
+        "background_type": {
+          "solid": "Solid colour",
+          "gradient": "Gradient"
+        },
+        "direction": {
+          "left": "Left",
+          "right": "Right"
+        }
+      },
+      "headers": {
+        "header_0": "Marquee appearance",
+        "header_1": "Motion",
+        "header_2": "Responsive and editor controls"
+      },
+      "presets": {
+        "default": "Marquee — British engineering"
+      }
+    },
+    "custom_section": {
+      "name": "Empty section",
+      "settings": {
+        "layout_mode": "Display mode",
+        "columns_desktop": "Grid columns — desktop",
+        "columns_tablet": "Grid columns — tablet",
+        "columns_mobile": "Grid columns — mobile",
+        "gap_desktop": "Item gap — desktop",
+        "gap_mobile": "Item gap — mobile",
+        "horizontal_align": "Horizontal alignment",
+        "vertical_align": "Vertical alignment",
+        "inner_max_width": "Inner width (0=full)",
+        "min_height": "Minimum section height",
+        "padding_top": "Top padding",
+        "padding_right": "Right padding",
+        "padding_bottom": "Bottom padding",
+        "padding_left": "Left padding",
+        "margin_top": "Top margin",
+        "margin_bottom": "Bottom margin",
+        "background_type": "Background type",
+        "background_color": "Solid background",
+        "background_gradient": "Gradient background",
+        "background_image": "Background image",
+        "background_video": "Background video",
+        "background_fit": "Background image fit",
+        "overlay_type": "Overlay type",
+        "overlay_color": "Overlay colour",
+        "overlay_gradient": "Overlay gradient",
+        "overlay_opacity": "Overlay opacity",
+        "custom_class": "Additional CSS class",
+        "anchor_id": "Anchor ID for navigation",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animate when",
+        "animation_duration": "Entrance duration",
+        "animation_delay": "Entrance delay",
+        "custom_css": "Custom scoped CSS (declarations)",
+        "layout_tablet": "Tablet layout",
+        "layout_mobile": "Mobile layout",
+        "background_focal_x": "Background focal point X",
+        "background_focal_y": "Background focal point Y"
+      },
+      "options": {
+        "layout_mode": {
+          "row": "Horizontal (row)",
+          "column": "Vertical (column)",
+          "grid": "Grid"
+        },
+        "horizontal_align": {
+          "start": "Start",
+          "center": "Center",
+          "end": "End",
+          "space-between": "Space between"
+        },
+        "vertical_align": {
+          "start": "Start",
+          "center": "Center",
+          "end": "End",
+          "stretch": "Stretch"
+        },
+        "background_type": {
+          "none": "Transparent",
+          "solid": "Solid",
+          "gradient": "Gradient",
+          "image": "Image",
+          "video": "Video"
+        },
+        "background_fit": {
+          "cover": "Cover",
+          "contain": "Contain",
+          "fill": "Fill"
+        },
+        "overlay_type": {
+          "none": "None",
+          "solid": "Solid",
+          "gradient": "Gradient"
+        },
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "fade-down": "Fade down",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right",
+          "zoom": "Zoom"
+        },
+        "animation_trigger": {
+          "load": "On page load",
+          "scroll": "On scroll"
+        },
+        "layout_tablet": {
+          "row": "Horizontal (row)",
+          "column": "Vertical (column)",
+          "grid": "Grid"
+        },
+        "layout_mobile": {
+          "row": "Horizontal (row)",
+          "column": "Vertical (column)",
+          "grid": "Grid"
+        }
+      },
+      "headers": {
+        "header_0": "Layout",
+        "header_1": "Spacing",
+        "header_2": "Background",
+        "header_3": "Responsive and animation"
+      },
+      "presets": {
+        "empty": "Empty section"
+      }
+    },
+    "stats": {
+      "name": "Trust statistics",
+      "settings": {
+        "anchor_id": "Anchor ID",
+        "background_type": "Background type",
+        "background_color": "Background colour",
+        "background_gradient": "Background gradient",
+        "text_color": "Text colour",
+        "inner_max_width": "Inner maximum width (0 = full width)",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "shadow": "Shadow",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Custom CSS class",
+        "custom_css": "Custom CSS declarations (scoped to this section)"
+      },
+      "options": {
+        "solid": "Solid",
+        "gradient": "Gradient",
+        "none": "None",
+        "soft": "Soft",
+        "strong": "Strong",
+        "fade": "Fade",
+        "fade_up": "Fade Up",
+        "slide_left": "Slide Left",
+        "zoom": "Zoom",
+        "load": "Load",
+        "scroll": "Scroll"
+      },
+      "presets": {
+        "default": "Trust statistics"
+      }
+    },
+    "collection-list": {
+      "name": "Category grid",
+      "settings": {
+        "anchor_id": "Anchor ID",
+        "background_type": "Background type",
+        "background_color": "Background colour",
+        "background_gradient": "Background gradient",
+        "text_color": "Text colour",
+        "inner_max_width": "Inner maximum width (0 = full width)",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "shadow": "Shadow",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Custom CSS class",
+        "custom_css": "Custom CSS declarations (scoped to this section)",
+        "collections": "Override category cards with Shopify collections",
+        "show_collection_count": "Show products count",
+        "columns_desktop": "Category columns desktop",
+        "columns_mobile": "Category columns mobile"
+      },
+      "options": {
+        "solid": "Solid",
+        "gradient": "Gradient",
+        "none": "None",
+        "soft": "Soft",
+        "strong": "Strong",
+        "fade": "Fade",
+        "fade_up": "Fade Up",
+        "slide_left": "Slide Left",
+        "zoom": "Zoom",
+        "load": "Load",
+        "scroll": "Scroll"
+      },
+      "presets": {
+        "default": "Category grid"
+      }
+    },
+    "featured-collection": {
+      "name": "Featured machines",
+      "settings": {
+        "anchor_id": "Anchor ID",
+        "background_type": "Background type",
+        "background_color": "Background colour",
+        "background_gradient": "Background gradient",
+        "text_color": "Text colour",
+        "inner_max_width": "Inner maximum width (0 = full width)",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "shadow": "Shadow",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Custom CSS class",
+        "custom_css": "Custom CSS declarations (scoped to this section)",
+        "collection": "Collection to display",
+        "product_limit": "Maximum products",
+        "columns_desktop": "Product columns desktop",
+        "columns_mobile": "Product columns mobile",
+        "show_vendor": "Show brand or vendor",
+        "show_short_spec": "Show custom.short_spec",
+        "show_prices": "Show prices when permitted",
+        "commerce_override": "Commerce mode",
+        "quote_label": "Quote link label",
+        "hide_empty": "Hide when no products are assigned"
+      },
+      "options": {
+        "solid": "Solid",
+        "gradient": "Gradient",
+        "none": "None",
+        "soft": "Soft",
+        "strong": "Strong",
+        "fade": "Fade",
+        "fade_up": "Fade Up",
+        "slide_left": "Slide Left",
+        "zoom": "Zoom",
+        "load": "Load",
+        "scroll": "Scroll",
+        "inherit": "Inherit",
+        "cart": "Cart",
+        "quote": "Quote",
+        "both": "Both"
+      },
+      "presets": {
+        "default": "Featured machines"
+      }
+    },
+    "story-split": {
+      "name": "Story split",
+      "settings": {
+        "anchor_id": "Anchor ID",
+        "background_type": "Background type",
+        "background_color": "Background colour",
+        "background_gradient": "Background gradient",
+        "text_color": "Text colour",
+        "inner_max_width": "Inner maximum width (0 = full width)",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "shadow": "Shadow",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Custom CSS class",
+        "custom_css": "Custom CSS declarations (scoped to this section)",
+        "reverse_desktop": "Reverse columns on desktop"
+      },
+      "options": {
+        "solid": "Solid",
+        "gradient": "Gradient",
+        "none": "None",
+        "soft": "Soft",
+        "strong": "Strong",
+        "fade": "Fade",
+        "fade_up": "Fade Up",
+        "slide_left": "Slide Left",
+        "zoom": "Zoom",
+        "load": "Load",
+        "scroll": "Scroll"
+      },
+      "presets": {
+        "default": "Story split"
+      }
+    },
+    "applications": {
+      "name": "Applications",
+      "settings": {
+        "anchor_id": "Anchor ID",
+        "background_type": "Background type",
+        "background_color": "Background colour",
+        "background_gradient": "Background gradient",
+        "text_color": "Text colour",
+        "inner_max_width": "Inner maximum width (0 = full width)",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "shadow": "Shadow",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Custom CSS class",
+        "custom_css": "Custom CSS declarations (scoped to this section)"
+      },
+      "options": {
+        "solid": "Solid",
+        "gradient": "Gradient",
+        "none": "None",
+        "soft": "Soft",
+        "strong": "Strong",
+        "fade": "Fade",
+        "fade_up": "Fade Up",
+        "slide_left": "Slide Left",
+        "zoom": "Zoom",
+        "load": "Load",
+        "scroll": "Scroll"
+      },
+      "presets": {
+        "default": "Applications"
+      }
+    },
+    "icon-columns": {
+      "name": "Why this manufacturer",
+      "settings": {
+        "anchor_id": "Anchor ID",
+        "background_type": "Background type",
+        "background_color": "Background colour",
+        "background_gradient": "Background gradient",
+        "text_color": "Text colour",
+        "inner_max_width": "Inner maximum width (0 = full width)",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "shadow": "Shadow",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Custom CSS class",
+        "custom_css": "Custom CSS declarations (scoped to this section)"
+      },
+      "options": {
+        "solid": "Solid",
+        "gradient": "Gradient",
+        "none": "None",
+        "soft": "Soft",
+        "strong": "Strong",
+        "fade": "Fade",
+        "fade_up": "Fade Up",
+        "slide_left": "Slide Left",
+        "zoom": "Zoom",
+        "load": "Load",
+        "scroll": "Scroll"
+      },
+      "presets": {
+        "default": "Why this manufacturer"
+      }
+    },
+    "quote-band": {
+      "name": "Quote band",
+      "settings": {
+        "anchor_id": "Anchor ID",
+        "background_type": "Background type",
+        "background_color": "Background colour",
+        "background_gradient": "Background gradient",
+        "text_color": "Text colour",
+        "inner_max_width": "Inner maximum width (0 = full width)",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "shadow": "Shadow",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Custom CSS class",
+        "custom_css": "Custom CSS declarations (scoped to this section)"
+      },
+      "options": {
+        "solid": "Solid",
+        "gradient": "Gradient",
+        "none": "None",
+        "soft": "Soft",
+        "strong": "Strong",
+        "fade": "Fade",
+        "fade_up": "Fade Up",
+        "slide_left": "Slide Left",
+        "zoom": "Zoom",
+        "load": "Load",
+        "scroll": "Scroll"
+      },
+      "presets": {
+        "default": "Quote band"
+      }
+    },
+    "blog-posts": {
+      "name": "Journal",
+      "settings": {
+        "anchor_id": "Anchor ID",
+        "background_type": "Background type",
+        "background_color": "Background colour",
+        "background_gradient": "Background gradient",
+        "text_color": "Text colour",
+        "inner_max_width": "Inner maximum width (0 = full width)",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "shadow": "Shadow",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Custom CSS class",
+        "custom_css": "Custom CSS declarations (scoped to this section)",
+        "blog": "Blog source",
+        "article_limit": "Articles to display",
+        "columns_desktop": "Columns desktop",
+        "show_date": "Show publish date",
+        "hide_empty": "Hide journal when no articles exist"
+      },
+      "options": {
+        "solid": "Solid",
+        "gradient": "Gradient",
+        "none": "None",
+        "soft": "Soft",
+        "strong": "Strong",
+        "fade": "Fade",
+        "fade_up": "Fade Up",
+        "slide_left": "Slide Left",
+        "zoom": "Zoom",
+        "load": "Load",
+        "scroll": "Scroll"
+      },
+      "presets": {
+        "default": "Journal"
+      }
+    },
+    "footer": {
+      "name": "Premium footer",
+      "settings": {
+        "anchor_id": "Anchor ID",
+        "background_type": "Background type",
+        "background_color": "Background colour",
+        "background_gradient": "Background gradient",
+        "text_color": "Text colour",
+        "inner_max_width": "Inner maximum width (0 = full width)",
+        "padding_top": "Padding top",
+        "padding_right": "Padding right",
+        "padding_bottom": "Padding bottom",
+        "padding_left": "Padding left",
+        "margin_top": "Margin top",
+        "margin_bottom": "Margin bottom",
+        "shadow": "Shadow",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animation trigger",
+        "animation_duration": "Animation duration",
+        "animation_delay": "Animation delay",
+        "custom_class": "Custom CSS class",
+        "custom_css": "Custom CSS declarations (scoped to this section)",
+        "show_newsletter": "Enable newsletter row",
+        "show_payment_icons": "Show payment icons",
+        "show_policy_links": "Show policy links",
+        "show_social_links": "Show social links",
+        "contact_phone": "Contact telephone",
+        "contact_email": "Contact email",
+        "contact_address": "Company address",
+        "copyright_name": "Copyright company name",
+        "newsletter_heading": "Newsletter heading"
+      },
+      "options": {
+        "solid": "Solid",
+        "gradient": "Gradient",
+        "none": "None",
+        "soft": "Soft",
+        "strong": "Strong",
+        "fade": "Fade",
+        "fade_up": "Fade Up",
+        "slide_left": "Slide Left",
+        "zoom": "Zoom",
+        "load": "Load",
+        "scroll": "Scroll"
+      },
+      "presets": {
+        "default": "Premium footer"
+      }
+    },
+    "main_product": {
+      "settings": {
+        "show_vendor": "Show vendor",
+        "show_sku": "Show SKU",
+        "show_price": "Show price",
+        "show_description": "Show description",
+        "show_quantity": "Show quantity",
+        "show_thumbnails": "Show image thumbnails",
+        "show_availability": "Show availability",
+        "commerce_mode": "Commerce mode",
+        "quote_label": "Quote button label",
+        "quote_link": "Quote page URL",
+        "fallback_specs": "Specifications fallback (when metafield blank)",
+        "spec_sheet_url": "Specifications PDF link fallback",
+        "related_collection": "Related products collection",
+        "related_limit": "Related products limit",
+        "anchor_id": "Anchor ID",
+        "inner_width": "Inner width (0 = full bleed)",
+        "padding_top": "Top padding",
+        "padding_bottom": "Bottom padding",
+        "padding_side": "Side padding",
+        "bg_color": "Background colour",
+        "text_color": "Text colour",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_class": "Custom class",
+        "custom_css": "Custom section CSS (declarations)"
+      },
+      "options": {
+        "commerce_mode": {
+          "inherit": "Use global",
+          "cart": "Cart only",
+          "quote": "Quote only",
+          "both": "Cart and quote"
+        }
+      },
+      "headers": {
+        "header_0": "Product information"
+      },
+      "name": "Product details"
+    },
+    "main_collection": {
+      "settings": {
+        "show_description": "Show collection description",
+        "show_filters": "Enable Shopify filters",
+        "show_sort": "Show sorting",
+        "show_prices": "Display product prices",
+        "show_specs": "Show short product specs",
+        "commerce_mode": "Commerce mode",
+        "page_size": "Products per page",
+        "columns_desktop": "Desktop columns",
+        "columns_tablet": "Tablet columns",
+        "columns_mobile": "Mobile columns",
+        "anchor_id": "Anchor ID",
+        "inner_width": "Inner width (0 = full bleed)",
+        "padding_top": "Top padding",
+        "padding_bottom": "Bottom padding",
+        "padding_side": "Side padding",
+        "bg_color": "Background colour",
+        "text_color": "Text colour",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_class": "Custom class",
+        "custom_css": "Custom section CSS (declarations)"
+      },
+      "options": {
+        "commerce_mode": {
+          "inherit": "Use global",
+          "cart": "Cart only",
+          "quote": "Quote only",
+          "both": "Cart and quote"
+        },
+        "page_size": {
+          "12": "12",
+          "24": "24",
+          "36": "36",
+          "48": "48"
+        }
+      },
+      "headers": {},
+      "name": "Collection catalogue"
+    },
+    "main_search": {
+      "settings": {
+        "page_size": "Results per page",
+        "columns_desktop": "Desktop columns",
+        "columns_tablet": "Tablet columns",
+        "columns_mobile": "Mobile columns",
+        "anchor_id": "Anchor ID",
+        "inner_width": "Inner width (0 = full bleed)",
+        "padding_top": "Top padding",
+        "padding_bottom": "Bottom padding",
+        "padding_side": "Side padding",
+        "bg_color": "Background colour",
+        "text_color": "Text colour",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_class": "Custom class",
+        "custom_css": "Custom section CSS (declarations)"
+      },
+      "options": {
+        "page_size": {
+          "12": "12",
+          "24": "24",
+          "36": "36",
+          "48": "48"
+        }
+      },
+      "headers": {},
+      "name": "Search results"
+    },
+    "main_cart": {
+      "settings": {
+        "anchor_id": "Anchor ID",
+        "inner_width": "Inner width (0 = full bleed)",
+        "padding_top": "Top padding",
+        "padding_bottom": "Bottom padding",
+        "padding_side": "Side padding",
+        "bg_color": "Background colour",
+        "text_color": "Text colour",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_class": "Custom class",
+        "custom_css": "Custom section CSS (declarations)"
+      },
+      "options": {},
+      "headers": {},
+      "name": "Cart page"
+    },
+    "cart_drawer": {
+      "settings": {
+        "enable_note": "Allow customer order notes",
+        "enable_free_shipping": "Show free-shipping progress",
+        "free_shipping_threshold": "Free-shipping threshold in store currency",
+        "background": "Drawer background"
+      },
+      "options": {},
+      "headers": {},
+      "name": "Cart drawer"
+    },
+    "main_page": {
+      "name": "Pages and accounts",
+      "settings": {
+        "eyebrow": "Page eyebrow",
+        "show_page_content": "Show page content",
+        "anchor_id": "Anchor ID",
+        "inner_width": "Content max width",
+        "padding_top": "Padding top",
+        "padding_bottom": "Padding bottom",
+        "padding_side": "Horizontal padding",
+        "bg_color": "Background colour",
+        "text_color": "Text colour",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_class": "Additional CSS class",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animate on",
+        "custom_css": "Additional CSS declarations (scoped to this section)",
+        "padding_top_tablet": "Tablet top padding",
+        "padding_bottom_tablet": "Tablet bottom padding",
+        "padding_side_tablet": "Tablet horizontal padding",
+        "padding_top_mobile": "Mobile top padding",
+        "padding_bottom_mobile": "Mobile bottom padding",
+        "padding_side_mobile": "Mobile horizontal padding",
+        "margin_top": "Outer top margin",
+        "margin_bottom": "Outer bottom margin"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right"
+        },
+        "animation_trigger": {
+          "load": "Page load",
+          "scroll": "Scroll into view"
+        }
+      },
+      "presets": {
+        "0": "Page content"
+      }
+    },
+    "main_blog": {
+      "name": "Journal page",
+      "settings": {
+        "eyebrow": "Eyebrow",
+        "show_tags": "Show tag navigation",
+        "page_size": "Articles per page",
+        "columns": "Desktop columns",
+        "anchor_id": "Anchor ID",
+        "inner_width": "Content max width",
+        "padding_top": "Padding top",
+        "padding_bottom": "Padding bottom",
+        "padding_side": "Horizontal padding",
+        "bg_color": "Background colour",
+        "text_color": "Text colour",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_class": "Additional CSS class",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animate on",
+        "custom_css": "Additional CSS declarations (scoped to this section)",
+        "padding_top_tablet": "Tablet top padding",
+        "padding_bottom_tablet": "Tablet bottom padding",
+        "padding_side_tablet": "Tablet horizontal padding",
+        "padding_top_mobile": "Mobile top padding",
+        "padding_bottom_mobile": "Mobile bottom padding",
+        "padding_side_mobile": "Mobile horizontal padding",
+        "margin_top": "Outer top margin",
+        "margin_bottom": "Outer bottom margin"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right"
+        },
+        "animation_trigger": {
+          "load": "Page load",
+          "scroll": "Scroll into view"
+        }
+      },
+      "presets": {
+        "0": "Journal"
+      }
+    },
+    "main_article": {
+      "name": "Journal article",
+      "settings": {
+        "show_author": "Show author",
+        "show_tags": "Show article tags",
+        "show_comments": "Enable article comments section",
+        "anchor_id": "Anchor ID",
+        "inner_width": "Content max width",
+        "padding_top": "Padding top",
+        "padding_bottom": "Padding bottom",
+        "padding_side": "Horizontal padding",
+        "bg_color": "Background colour",
+        "text_color": "Text colour",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_class": "Additional CSS class",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animate on",
+        "custom_css": "Additional CSS declarations (scoped to this section)",
+        "padding_top_tablet": "Tablet top padding",
+        "padding_bottom_tablet": "Tablet bottom padding",
+        "padding_side_tablet": "Tablet horizontal padding",
+        "padding_top_mobile": "Mobile top padding",
+        "padding_bottom_mobile": "Mobile bottom padding",
+        "padding_side_mobile": "Mobile horizontal padding",
+        "margin_top": "Outer top margin",
+        "margin_bottom": "Outer bottom margin"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right"
+        },
+        "animation_trigger": {
+          "load": "Page load",
+          "scroll": "Scroll into view"
+        }
+      },
+      "presets": {
+        "0": "Article"
+      }
+    },
+    "main_404": {
+      "name": "404 page",
+      "settings": {
+        "heading": "Heading",
+        "message": "Message",
+        "anchor_id": "Anchor ID",
+        "inner_width": "Content max width",
+        "padding_top": "Padding top",
+        "padding_bottom": "Padding bottom",
+        "padding_side": "Horizontal padding",
+        "bg_color": "Background colour",
+        "text_color": "Text colour",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_class": "Additional CSS class",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animate on",
+        "custom_css": "Additional CSS declarations (scoped to this section)",
+        "padding_top_tablet": "Tablet top padding",
+        "padding_bottom_tablet": "Tablet bottom padding",
+        "padding_side_tablet": "Tablet horizontal padding",
+        "padding_top_mobile": "Mobile top padding",
+        "padding_bottom_mobile": "Mobile bottom padding",
+        "padding_side_mobile": "Mobile horizontal padding",
+        "margin_top": "Outer top margin",
+        "margin_bottom": "Outer bottom margin"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right"
+        },
+        "animation_trigger": {
+          "load": "Page load",
+          "scroll": "Scroll into view"
+        }
+      },
+      "presets": {
+        "0": "Page not found"
+      }
+    },
+    "main_list_collections": {
+      "name": "All collections",
+      "settings": {
+        "eyebrow": "Eyebrow",
+        "page_size": "Collections per page",
+        "columns": "Desktop columns",
+        "anchor_id": "Anchor ID",
+        "inner_width": "Content max width",
+        "padding_top": "Padding top",
+        "padding_bottom": "Padding bottom",
+        "padding_side": "Horizontal padding",
+        "bg_color": "Background colour",
+        "text_color": "Text colour",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_class": "Additional CSS class",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animate on",
+        "custom_css": "Additional CSS declarations (scoped to this section)",
+        "padding_top_tablet": "Tablet top padding",
+        "padding_bottom_tablet": "Tablet bottom padding",
+        "padding_side_tablet": "Tablet horizontal padding",
+        "padding_top_mobile": "Mobile top padding",
+        "padding_bottom_mobile": "Mobile bottom padding",
+        "padding_side_mobile": "Mobile horizontal padding",
+        "margin_top": "Outer top margin",
+        "margin_bottom": "Outer bottom margin"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right"
+        },
+        "animation_trigger": {
+          "load": "Page load",
+          "scroll": "Scroll into view"
+        }
+      },
+      "presets": {
+        "0": "All collections"
+      }
+    },
+    "contact_form": {
+      "name": "Enquiry form",
+      "settings": {
+        "eyebrow": "Eyebrow",
+        "heading": "Heading",
+        "intro": "Introduction",
+        "phone": "Telephone",
+        "info": "Additional contact information",
+        "form_heading": "Form heading",
+        "machine_placeholder": "Machine input placeholder",
+        "submit_label": "Submit button text",
+        "anchor_id": "Anchor ID",
+        "inner_width": "Content max width",
+        "padding_top": "Padding top",
+        "padding_bottom": "Padding bottom",
+        "padding_side": "Horizontal padding",
+        "bg_color": "Background colour",
+        "text_color": "Text colour",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_class": "Additional CSS class",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animate on",
+        "custom_css": "Additional CSS declarations (scoped to this section)",
+        "padding_top_tablet": "Tablet top padding",
+        "padding_bottom_tablet": "Tablet bottom padding",
+        "padding_side_tablet": "Tablet horizontal padding",
+        "padding_top_mobile": "Mobile top padding",
+        "padding_bottom_mobile": "Mobile bottom padding",
+        "padding_side_mobile": "Mobile horizontal padding",
+        "margin_top": "Outer top margin",
+        "margin_bottom": "Outer bottom margin"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right"
+        },
+        "animation_trigger": {
+          "load": "Page load",
+          "scroll": "Scroll into view"
+        }
+      },
+      "presets": {
+        "0": "Enquiry form"
+      }
+    },
+    "main_password": {
+      "name": "Password page",
+      "settings": {
+        "eyebrow": "Eyebrow",
+        "heading": "Heading",
+        "subheading": "Supporting text",
+        "show_newsletter": "Show email sign-up",
+        "newsletter_heading": "Email signup heading",
+        "anchor_id": "Anchor ID",
+        "inner_width": "Content max width",
+        "padding_top": "Padding top",
+        "padding_bottom": "Padding bottom",
+        "padding_side": "Horizontal padding",
+        "bg_color": "Background colour",
+        "text_color": "Text colour",
+        "hide_on_desktop": "Hide on desktop",
+        "hide_on_tablet": "Hide on tablet",
+        "hide_on_mobile": "Hide on mobile",
+        "custom_class": "Additional CSS class",
+        "entrance_animation": "Entrance animation",
+        "animation_trigger": "Animate on",
+        "custom_css": "Additional CSS declarations (scoped to this section)",
+        "padding_top_tablet": "Tablet top padding",
+        "padding_bottom_tablet": "Tablet bottom padding",
+        "padding_side_tablet": "Tablet horizontal padding",
+        "padding_top_mobile": "Mobile top padding",
+        "padding_bottom_mobile": "Mobile bottom padding",
+        "padding_side_mobile": "Mobile horizontal padding",
+        "margin_top": "Outer top margin",
+        "margin_bottom": "Outer bottom margin"
+      },
+      "options": {
+        "entrance_animation": {
+          "none": "None",
+          "fade": "Fade",
+          "fade-up": "Fade up",
+          "slide-left": "Slide left",
+          "slide-right": "Slide right"
+        },
+        "animation_trigger": {
+          "load": "Page load",
+          "scroll": "Scroll into view"
+        }
+      },
+      "presets": {
+        "0": "Password page"
+      }
+    }
+  }
+}

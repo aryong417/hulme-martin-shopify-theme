@@ -1,0 +1,8 @@
+<section class="page-header"><div class="wrap"><h1>{{ 'interface.search_hulme_martin' | t }}</h1><form action="{{ routes.search_url }}" method="get" class="actions"><label class="form-field" style="flex:1">{{ 'interface.search_products_and_pages' | t }}<input type="search" name="q" value="{{ search.terms | escape }}" required></label><button class="btn" type="submit">{{ 'interface.search' | t }}</button></form></div></section><section class="section wrap">{% if search.performed %}{% paginate search.results by 24 %}<p>{{ search.results_count }} results</p><div class="product-grid">{% for item in search.results %}{% if item.object_type == 'product' %}{% render 'hm-product-card', p: item %}{% else %}<article class="support-card"><h3><a href="{{ item.url }}">{{ item.title | escape }}</a></h3><p>{{ item.content | strip_html | truncatewords: 30 }}</p><a class="text-link" href="{{ item.url }}">{{ 'interface.read_more' | t }}</a></article>{% endif %}{% endfor %}</div>{{ paginate | default_pagination }}{% endpaginate %}{% endif %}</section>
+
+{% schema %}
+{
+  "name": "HM — Search",
+  "settings": []
+}
+{% endschema %}

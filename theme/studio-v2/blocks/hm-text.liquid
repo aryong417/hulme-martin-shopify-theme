@@ -1,0 +1,30 @@
+<div class="hm-rte" style="font-size:{{ block.settings.size }}px" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+{% schema %}
+{
+  "name": "Text",
+  "tag": null,
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Tell your story. Add product information, application advice or an introduction to your services.</p>"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "label": "Text size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 17
+    }
+  ],
+  "presets": [
+    {
+      "name": "Text"
+    }
+  ]
+}
+{% endschema %}

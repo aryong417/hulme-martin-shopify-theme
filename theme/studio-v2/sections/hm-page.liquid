@@ -1,0 +1,85 @@
+<section id="{% if section.settings.anchor != blank %}{{ section.settings.anchor | handleize }}{% else %}hm-{{ section.id }}{% endif %}" class="hm-section color-{{ section.settings.color_scheme }}{% if section.settings.border_top %} hm-divider{% endif %}" style="--pt:{{ section.settings.padding_top }}px;--pb:{{ section.settings.padding_bottom }}px;--mp:{{ section.settings.mobile_padding }}px"><div class="hm-container hm-width-{{ section.settings.width }}">{% if section.settings.show_title %}<h1>{{ page.title | escape }}</h1>{% endif %}<div class="hm-rte">{{ page.content }}</div></div></section>
+{% schema %}
+{
+  "name": "HM — Page content",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show page title",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout & appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Content width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "wide",
+          "label": "Wide / centred"
+        },
+        {
+          "value": "reading",
+          "label": "Reading width"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile vertical space",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "Top divider",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section anchor (no spaces)"
+    }
+  ]
+}
+{% endschema %}

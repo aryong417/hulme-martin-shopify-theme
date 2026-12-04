@@ -1,0 +1,130 @@
+<section id="{% if section.settings.anchor != blank %}{{ section.settings.anchor | handleize }}{% else %}hm-{{ section.id }}{% endif %}" class="hm-section color-{{ section.settings.color_scheme }}{% if section.settings.border_top %} hm-divider{% endif %}" style="--pt:{{ section.settings.padding_top }}px;--pb:{{ section.settings.padding_bottom }}px;--mp:{{ section.settings.mobile_padding }}px"><div class="hm-container hm-width-{{ section.settings.width }}">{% if section.settings.eyebrow != blank %}<p class="hm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}{% if section.settings.heading != blank %}<h2 class="hm-title">{{ section.settings.heading }}</h2>{% endif %}<div class="hm-card-grid" style="--columns:{{ section.settings.columns }};--mobile-columns:1;--card-ratio:1.5">{% assign selected_blog = section.settings.blog | default: blog %}{% for article in selected_blog.articles limit: section.settings.limit %}<article class="hm-image-card">{% if article.image != blank %}<a class="hm-card-media" href="{{ article.url }}" style="display:block">{% render 'hm-image', image: article.image, fit: 'cover', alt: article.title, loading: 'lazy', sizes: '(min-width: 990px) 33vw, 100vw' %}</a>{% endif %}<div class="hm-card-copy">{% if section.settings.show_date %}<p class="hm-eyebrow">{{ article.published_at | date: '%d %B %Y' }}</p>{% endif %}<h3><a href="{{ article.url }}">{{ article.title | escape }}</a></h3><div class="hm-rte">{{ article.excerpt_or_content | strip_html | truncatewords: 35 }}</div><a class="hm-text-link" href="{{ article.url }}">{{ section.settings.read_label | escape }} ↗</a></div></article>{% endfor %}</div></div></section>
+{% schema %}
+{
+  "name": "HM — Articles",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "News & practical advice."
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Article count",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show publication date",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "read_label",
+      "label": "Read link",
+      "default": "Read article"
+    },
+    {
+      "type": "header",
+      "content": "Layout & appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Content width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "wide",
+          "label": "Wide / centred"
+        },
+        {
+          "value": "reading",
+          "label": "Reading width"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile vertical space",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "Top divider",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section anchor (no spaces)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "HM — Articles"
+    }
+  ]
+}
+{% endschema %}

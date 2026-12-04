@@ -1,0 +1,164 @@
+{
+  "current": {
+    "logo_width": 90,
+    "phone": "01483 476767",
+    "phone_link": "+441483476767",
+    "email": "info@hulmemartin.co.uk",
+    "address": "<p>Hulme Martin Heat Sealers Ltd<br>Unit 12, Blackbrook Business Park<br>Fareham, Hampshire PO15 5DR</p>",
+    "navy": "#123B5D",
+    "blue": "#1B327B",
+    "engineering": "#4F98C5",
+    "red": "#E30614",
+    "graphite": "#2B3137",
+    "steel": "#DCEAF2",
+    "white": "#F7F7F4",
+    "heading_font": "assistant_n7",
+    "body_font": "assistant_n4",
+    "body_size": 17,
+    "heading_scale": 100,
+    "heading_tracking": -2,
+    "body_line_height": 165,
+    "gutter": 48,
+    "wide_width": 1400,
+    "button_radius": 0,
+    "card_radius": 0,
+    "motion": true,
+    "show_comparison": true,
+    "show_enquiry_list": true,
+    "machine_url": "/collections/machines",
+    "spares_url": "/collections/spares",
+    "finder_url": "/pages/find-the-right-sealer",
+    "contact_url": "/pages/contact",
+    "support_url": "/pages/support",
+    "about_url": "/pages/about",
+    "henkelman_url": "/pages/henkelman",
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#FFFFFF",
+          "text": "#123B5D",
+          "muted": "#4D5E6B",
+          "accent": "#26729E",
+          "button": "#123B5D",
+          "button_label": "#FFFFFF",
+          "border": "#D8E0E6"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#102F4A",
+          "text": "#FFFFFF",
+          "muted": "#D2DFE8",
+          "accent": "#8AC4E4",
+          "button": "#E30614",
+          "button_label": "#FFFFFF",
+          "border": "#36566F"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#173E5E",
+          "text": "#FFFFFF",
+          "muted": "#D7E4EE",
+          "accent": "#8AC4E4",
+          "button": "#FFFFFF",
+          "button_label": "#123B5D",
+          "border": "#41637C"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#F5F5F1",
+          "text": "#123B5D",
+          "muted": "#4D5E6B",
+          "accent": "#26729E",
+          "button": "#123B5D",
+          "button_label": "#FFFFFF",
+          "border": "#D8E0E6"
+        }
+      }
+    }
+  },
+  "presets": {
+    "Hulme Martin": {
+      "logo_width": 90,
+      "phone": "01483 476767",
+      "phone_link": "+441483476767",
+      "email": "info@hulmemartin.co.uk",
+      "address": "<p>Hulme Martin Heat Sealers Ltd<br>Unit 12, Blackbrook Business Park<br>Fareham, Hampshire PO15 5DR</p>",
+      "navy": "#123B5D",
+      "blue": "#1B327B",
+      "engineering": "#4F98C5",
+      "red": "#E30614",
+      "graphite": "#2B3137",
+      "steel": "#DCEAF2",
+      "white": "#F7F7F4",
+      "heading_font": "assistant_n7",
+      "body_font": "assistant_n4",
+      "body_size": 17,
+      "heading_scale": 100,
+      "heading_tracking": -2,
+      "body_line_height": 165,
+      "gutter": 48,
+      "wide_width": 1400,
+      "button_radius": 0,
+      "card_radius": 0,
+      "motion": true,
+      "show_comparison": true,
+      "show_enquiry_list": true,
+      "machine_url": "/collections/machines",
+      "spares_url": "/collections/spares",
+      "finder_url": "/pages/find-the-right-sealer",
+      "contact_url": "/pages/contact",
+      "support_url": "/pages/support",
+      "about_url": "/pages/about",
+      "henkelman_url": "/pages/henkelman",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FFFFFF",
+            "text": "#123B5D",
+            "muted": "#4D5E6B",
+            "accent": "#26729E",
+            "button": "#123B5D",
+            "button_label": "#FFFFFF",
+            "border": "#D8E0E6"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#102F4A",
+            "text": "#FFFFFF",
+            "muted": "#D2DFE8",
+            "accent": "#8AC4E4",
+            "button": "#E30614",
+            "button_label": "#FFFFFF",
+            "border": "#36566F"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#173E5E",
+            "text": "#FFFFFF",
+            "muted": "#D7E4EE",
+            "accent": "#8AC4E4",
+            "button": "#FFFFFF",
+            "button_label": "#123B5D",
+            "border": "#41637C"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#F5F5F1",
+            "text": "#123B5D",
+            "muted": "#4D5E6B",
+            "accent": "#26729E",
+            "button": "#123B5D",
+            "button_label": "#FFFFFF",
+            "border": "#D8E0E6"
+          }
+        }
+      }
+    }
+  }
+}

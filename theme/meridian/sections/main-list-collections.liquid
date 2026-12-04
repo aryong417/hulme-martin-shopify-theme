@@ -1,0 +1,260 @@
+<div class="m-util m-util--collections{% if section.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if section.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if section.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}{% if section.settings.entrance_animation != 'none' %} m-animate{% endif %}" {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %} data-m-animation="{{ section.settings.entrance_animation }}" data-animation-trigger="{{ section.settings.animation_trigger }}" style="--mu-max:{% if section.settings.inner_width > 0 %}{{ section.settings.inner_width }}px{% else %}none{% endif %};--mu-top:{{ section.settings.padding_top }}px;--mu-bottom:{{ section.settings.padding_bottom }}px;--mu-side:{{ section.settings.padding_side }}px;--mu-tt:{{ section.settings.padding_top_tablet }}px;--mu-tb:{{ section.settings.padding_bottom_tablet }}px;--mu-ts:{{ section.settings.padding_side_tablet }}px;--mu-mt:{{ section.settings.padding_top_mobile }}px;--mu-mb:{{ section.settings.padding_bottom_mobile }}px;--mu-ms:{{ section.settings.padding_side_mobile }}px;--mu-outer-top:{{ section.settings.margin_top }}px;--mu-outer-bottom:{{ section.settings.margin_bottom }}px;--mu-bg:{{ section.settings.bg_color }};--mu-color:{{ section.settings.text_color }};">
+<div class="m-util__inner"><header class="m-util__heading"><p class="m-util__eyebrow">{{ section.settings.eyebrow | escape }}</p><h1>{{ 'meridian.utility.all_collections' | t }}</h1></header>
+{% paginate collections by section.settings.page_size %}<div class="m-util__grid m-util__grid--collections" style="--mu-cols:{{ section.settings.columns }}">
+{% for category in collections %}{% if category.handle != 'all' %}<a class="m-util__collection-card" href="{{ category.url }}"><div class="m-util__collection-image">{% if category.featured_image != blank %}{% assign category_alt = category.featured_image.alt | default: category.title %}{{ category.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(max-width:749px) 95vw, 33vw', alt: category_alt }}{% else %}{{ 'collection-1' | placeholder_svg_tag }}{% endif %}</div><div class="m-util__collection-label"><h2>{{ category.title | escape }}</h2><span aria-hidden="true">↗</span></div></a>{% endif %}{% else %}<p>{{ 'meridian.utility.no_collections' | t }}</p>{% endfor %}</div>
+{% if paginate.pages > 1 %}<nav class="m-util__pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{% endif %}{% endpaginate %}
+{% content_for 'blocks' %}</div></div>
+{% if section.settings.advanced_css != blank %}<style>#shopify-section-{{ section.id }} .m-util { {{ section.settings.advanced_css }} }</style>{% endif %}
+{% schema %}{
+  "name": "t:sections.main_list_collections.name",
+  "tag": "section",
+  "class": "m-utility-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:sections.main_list_collections.settings.eyebrow",
+      "default": "Browse equipment"
+    },
+    {
+      "type": "range",
+      "id": "page_size",
+      "label": "t:sections.main_list_collections.settings.page_size",
+      "min": 3,
+      "max": 48,
+      "step": 3,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.main_list_collections.settings.columns",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:sections.main_list_collections.settings.anchor_id"
+    },
+    {
+      "type": "range",
+      "id": "inner_width",
+      "label": "t:sections.main_list_collections.settings.inner_width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1380
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.main_list_collections.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.main_list_collections.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_side",
+      "label": "t:sections.main_list_collections.settings.padding_side",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.main_list_collections.settings.bg_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.main_list_collections.settings.text_color",
+      "default": "#142033"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:sections.main_list_collections.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:sections.main_list_collections.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:sections.main_list_collections.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:sections.main_list_collections.settings.custom_class"
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "t:sections.main_list_collections.settings.entrance_animation",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.main_list_collections.options.entrance_animation.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:sections.main_list_collections.options.entrance_animation.fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:sections.main_list_collections.options.entrance_animation.fade-up"
+        },
+        {
+          "value": "slide-left",
+          "label": "t:sections.main_list_collections.options.entrance_animation.slide-left"
+        },
+        {
+          "value": "slide-right",
+          "label": "t:sections.main_list_collections.options.entrance_animation.slide-right"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "animation_trigger",
+      "label": "t:sections.main_list_collections.settings.animation_trigger",
+      "options": [
+        {
+          "value": "load",
+          "label": "t:sections.main_list_collections.options.animation_trigger.load"
+        },
+        {
+          "value": "scroll",
+          "label": "t:sections.main_list_collections.options.animation_trigger.scroll"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "textarea",
+      "id": "advanced_css",
+      "label": "t:sections.main_list_collections.settings.custom_css"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_tablet",
+      "label": "t:sections.main_list_collections.settings.padding_top_tablet",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 68,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_tablet",
+      "label": "t:sections.main_list_collections.settings.padding_bottom_tablet",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 68,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_side_tablet",
+      "label": "t:sections.main_list_collections.settings.padding_side_tablet",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "t:sections.main_list_collections.settings.padding_top_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "t:sections.main_list_collections.settings.padding_bottom_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 56,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_side_mobile",
+      "label": "t:sections.main_list_collections.settings.padding_side_mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:sections.main_list_collections.settings.margin_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:sections.main_list_collections.settings.margin_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main_list_collections.presets.0"
+    }
+  ]
+}{% endschema %}

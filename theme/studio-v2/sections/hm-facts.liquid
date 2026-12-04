@@ -1,0 +1,127 @@
+<section id="{% if section.settings.anchor != blank %}{{ section.settings.anchor | handleize }}{% else %}hm-{{ section.id }}{% endif %}" class="hm-section color-{{ section.settings.color_scheme }}{% if section.settings.border_top %} hm-divider{% endif %}" style="--pt:{{ section.settings.padding_top }}px;--pb:{{ section.settings.padding_bottom }}px;--mp:{{ section.settings.mobile_padding }}px"><div class="hm-container hm-width-{{ section.settings.width }}"><div class="hm-facts">{% for block in section.blocks %}<div class="hm-fact" {{ block.shopify_attributes }}>{% if block.settings.show_mark %}{% render 'hm-britain-mark' %}{% endif %}<strong>{{ block.settings.heading | escape }}</strong><span>{{ block.settings.text | escape }}</span></div>{% endfor %}</div></div></section>
+{% schema %}
+{
+  "name": "HM — Facts & credentials",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout & appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Content width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "wide",
+          "label": "Wide / centred"
+        },
+        {
+          "value": "reading",
+          "label": "Reading width"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile vertical space",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "Top divider",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section anchor (no spaces)"
+    }
+  ],
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "British manufacturing"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Heat sealing expertise since 1960"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_mark",
+          "label": "Show approved Made in Britain mark",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HM — Facts & credentials",
+      "blocks": [
+        {
+          "type": "fact",
+          "settings": {
+            "heading": "British manufacturing",
+            "text": "Heat sealing expertise since 1960"
+          }
+        },
+        {
+          "type": "fact",
+          "settings": {
+            "heading": "Technical support",
+            "text": "Advice for your application"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

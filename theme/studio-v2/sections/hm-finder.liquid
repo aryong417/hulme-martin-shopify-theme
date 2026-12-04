@@ -1,0 +1,330 @@
+<section id="{% if section.settings.anchor != blank %}{{ section.settings.anchor | handleize }}{% else %}hm-{{ section.id }}{% endif %}" class="hm-section color-{{ section.settings.color_scheme }}{% if section.settings.border_top %} hm-divider{% endif %}" style="--pt:{{ section.settings.padding_top }}px;--pb:{{ section.settings.padding_bottom }}px;--mp:{{ section.settings.mobile_padding }}px"><div class="hm-container hm-width-{{ section.settings.width }}"><div class="finder-layout"><aside class="finder-sidebar"><h3>{{ section.settings.heading | escape }}</h3><ol class="step-nav"><li class="current">{{ section.settings.application_title | escape }}</li><li>{{ section.settings.material_title | escape }}</li><li>{{ section.settings.size_title | escape }}</li><li>{{ section.settings.workflow_title | escape }}</li></ol><p class="note">{{ section.settings.note | escape }}</p></aside><div class="finder-panel" data-finder><noscript><p>{{ 'interface.please_enable_javascript_to_use_the_guide_or_contact_our_team_wit' | t }}</p></noscript></div></div><script type="application/json" data-finder-config>[{"key":"application","title":{{ section.settings.application_title | json | replace: "<", "\u003c" }},"intro":{{ section.settings.application_intro | json | replace: "<", "\u003c" }},"choices":[["food",{{ section.settings.application_0_label | json | replace: "<", "\u003c" }},{{ section.settings.application_0_desc | json | replace: "<", "\u003c" }}],["industrial",{{ section.settings.application_1_label | json | replace: "<", "\u003c" }},{{ section.settings.application_1_desc | json | replace: "<", "\u003c" }}],["retail",{{ section.settings.application_2_label | json | replace: "<", "\u003c" }},{{ section.settings.application_2_desc | json | replace: "<", "\u003c" }}],["specialist",{{ section.settings.application_3_label | json | replace: "<", "\u003c" }},{{ section.settings.application_3_desc | json | replace: "<", "\u003c" }}]]},{"key":"material","title":{{ section.settings.material_title | json | replace: "<", "\u003c" }},"intro":{{ section.settings.material_intro | json | replace: "<", "\u003c" }},"choices":[["polythene",{{ section.settings.material_0_label | json | replace: "<", "\u003c" }},{{ section.settings.material_0_desc | json | replace: "<", "\u003c" }}],["laminate",{{ section.settings.material_1_label | json | replace: "<", "\u003c" }},{{ section.settings.material_1_desc | json | replace: "<", "\u003c" }}],["vacuum",{{ section.settings.material_2_label | json | replace: "<", "\u003c" }},{{ section.settings.material_2_desc | json | replace: "<", "\u003c" }}],["unknown",{{ section.settings.material_3_label | json | replace: "<", "\u003c" }},{{ section.settings.material_3_desc | json | replace: "<", "\u003c" }}]]},{"key":"size","title":{{ section.settings.size_title | json | replace: "<", "\u003c" }},"intro":{{ section.settings.size_intro | json | replace: "<", "\u003c" }},"choices":[["250",{{ section.settings.size_0_label | json | replace: "<", "\u003c" }},{{ section.settings.size_0_desc | json | replace: "<", "\u003c" }}],["400",{{ section.settings.size_1_label | json | replace: "<", "\u003c" }},{{ section.settings.size_1_desc | json | replace: "<", "\u003c" }}],["600",{{ section.settings.size_2_label | json | replace: "<", "\u003c" }},{{ section.settings.size_2_desc | json | replace: "<", "\u003c" }}],["large",{{ section.settings.size_3_label | json | replace: "<", "\u003c" }},{{ section.settings.size_3_desc | json | replace: "<", "\u003c" }}]]},{"key":"workflow","title":{{ section.settings.workflow_title | json | replace: "<", "\u003c" }},"intro":{{ section.settings.workflow_intro | json | replace: "<", "\u003c" }},"choices":[["bench",{{ section.settings.workflow_0_label | json | replace: "<", "\u003c" }},{{ section.settings.workflow_0_desc | json | replace: "<", "\u003c" }}],["regular",{{ section.settings.workflow_1_label | json | replace: "<", "\u003c" }},{{ section.settings.workflow_1_desc | json | replace: "<", "\u003c" }}],["bulky",{{ section.settings.workflow_2_label | json | replace: "<", "\u003c" }},{{ section.settings.workflow_2_desc | json | replace: "<", "\u003c" }}],["technical",{{ section.settings.workflow_3_label | json | replace: "<", "\u003c" }},{{ section.settings.workflow_3_desc | json | replace: "<", "\u003c" }}]]}]</script></div></section>
+{% schema %}
+{
+  "name": "HM — Sealer finder",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Sidebar heading",
+      "default": "Your packaging, step by step."
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Guidance note",
+      "default": "This guide suggests a machine family. Our team will confirm material compatibility, configuration and any sample testing needed."
+    },
+    {
+      "type": "header",
+      "content": "Question wording"
+    },
+    {
+      "type": "text",
+      "id": "application_title",
+      "label": "Application question",
+      "default": "What are you packing?"
+    },
+    {
+      "type": "text",
+      "id": "application_intro",
+      "label": "Application explanation",
+      "default": "Start with the type of work you do."
+    },
+    {
+      "type": "text",
+      "id": "application_0_label",
+      "label": "Application option 1",
+      "default": "Food & beverage"
+    },
+    {
+      "type": "text",
+      "id": "application_0_desc",
+      "label": "Application detail 1",
+      "default": "Ingredients, prepared products, coffee or other food packaging."
+    },
+    {
+      "type": "text",
+      "id": "application_1_label",
+      "label": "Application option 2",
+      "default": "Industrial products"
+    },
+    {
+      "type": "text",
+      "id": "application_1_desc",
+      "label": "Application detail 2",
+      "default": "Components, spare parts, materials or warehouse goods."
+    },
+    {
+      "type": "text",
+      "id": "application_2_label",
+      "label": "Application option 3",
+      "default": "Retail & small business"
+    },
+    {
+      "type": "text",
+      "id": "application_2_desc",
+      "label": "Application detail 3",
+      "default": "Everyday packaging for products you make or sell."
+    },
+    {
+      "type": "text",
+      "id": "application_3_label",
+      "label": "Application option 4",
+      "default": "A specialist application"
+    },
+    {
+      "type": "text",
+      "id": "application_3_desc",
+      "label": "Application detail 4",
+      "default": "An unusual material, laboratory work or a job that needs advice."
+    },
+    {
+      "type": "text",
+      "id": "material_title",
+      "label": "Material question",
+      "default": "What does your packaging need?"
+    },
+    {
+      "type": "text",
+      "id": "material_intro",
+      "label": "Material explanation",
+      "default": "Choose the closest match. It is fine if you do not yet know the material."
+    },
+    {
+      "type": "text",
+      "id": "material_0_label",
+      "label": "Material option 1",
+      "default": "Seal polythene film"
+    },
+    {
+      "type": "text",
+      "id": "material_0_desc",
+      "label": "Material detail 1",
+      "default": "Bags or layflat tubing, without removing the air."
+    },
+    {
+      "type": "text",
+      "id": "material_1_label",
+      "label": "Material option 2",
+      "default": "Seal a coated or laminated pack"
+    },
+    {
+      "type": "text",
+      "id": "material_1_desc",
+      "label": "Material detail 2",
+      "default": "Foil laminates, coated paper or similar packaging."
+    },
+    {
+      "type": "text",
+      "id": "material_2_label",
+      "label": "Material option 3",
+      "default": "Remove air, then seal"
+    },
+    {
+      "type": "text",
+      "id": "material_2_desc",
+      "label": "Material detail 3",
+      "default": "Explore a chamber vacuum packing solution."
+    },
+    {
+      "type": "text",
+      "id": "material_3_label",
+      "label": "Material option 4",
+      "default": "I’m not sure yet"
+    },
+    {
+      "type": "text",
+      "id": "material_3_desc",
+      "label": "Material detail 4",
+      "default": "Let the technical team help identify the best route."
+    },
+    {
+      "type": "text",
+      "id": "size_title",
+      "label": "Size question",
+      "default": "How wide is the opening to seal?"
+    },
+    {
+      "type": "text",
+      "id": "size_intro",
+      "label": "Size explanation",
+      "default": "Measure the bag opening flat. Tell us about unusually thick gussets separately."
+    },
+    {
+      "type": "text",
+      "id": "size_0_label",
+      "label": "Size option 1",
+      "default": "Up to 250 mm"
+    },
+    {
+      "type": "text",
+      "id": "size_0_desc",
+      "label": "Size detail 1",
+      "default": "Smaller packs and narrow bag openings."
+    },
+    {
+      "type": "text",
+      "id": "size_1_label",
+      "label": "Size option 2",
+      "default": "251–400 mm"
+    },
+    {
+      "type": "text",
+      "id": "size_1_desc",
+      "label": "Size detail 2",
+      "default": "Medium-width packs."
+    },
+    {
+      "type": "text",
+      "id": "size_2_label",
+      "label": "Size option 3",
+      "default": "401–600 mm"
+    },
+    {
+      "type": "text",
+      "id": "size_2_desc",
+      "label": "Size detail 3",
+      "default": "Larger bags and wider openings."
+    },
+    {
+      "type": "text",
+      "id": "size_3_label",
+      "label": "Size option 4",
+      "default": "Over 600 mm / not sure"
+    },
+    {
+      "type": "text",
+      "id": "size_3_desc",
+      "label": "Size detail 4",
+      "default": "A wider pack or a size to confirm together."
+    },
+    {
+      "type": "text",
+      "id": "workflow_title",
+      "label": "Workflow question",
+      "default": "What does your working day look like?"
+    },
+    {
+      "type": "text",
+      "id": "workflow_intro",
+      "label": "Workflow explanation",
+      "default": "This helps the team understand the handling and pace of the job."
+    },
+    {
+      "type": "text",
+      "id": "workflow_0_label",
+      "label": "Workflow option 1",
+      "default": "Smaller batches at a bench"
+    },
+    {
+      "type": "text",
+      "id": "workflow_0_desc",
+      "label": "Workflow detail 1",
+      "default": "Manual operation may suit the way you work."
+    },
+    {
+      "type": "text",
+      "id": "workflow_1_label",
+      "label": "Workflow option 2",
+      "default": "Frequent, repeated packing"
+    },
+    {
+      "type": "text",
+      "id": "workflow_1_desc",
+      "label": "Workflow detail 2",
+      "default": "You need to position packs efficiently throughout the day."
+    },
+    {
+      "type": "text",
+      "id": "workflow_2_label",
+      "label": "Workflow option 3",
+      "default": "Bulky or awkward products"
+    },
+    {
+      "type": "text",
+      "id": "workflow_2_desc",
+      "label": "Workflow detail 3",
+      "default": "Bringing the jaws to the pack may be more practical."
+    },
+    {
+      "type": "text",
+      "id": "workflow_3_label",
+      "label": "Workflow option 4",
+      "default": "Specialist or demanding use"
+    },
+    {
+      "type": "text",
+      "id": "workflow_3_desc",
+      "label": "Workflow detail 4",
+      "default": "The process needs a closer technical discussion."
+    },
+    {
+      "type": "header",
+      "content": "Layout & appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Content width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "wide",
+          "label": "Wide / centred"
+        },
+        {
+          "value": "reading",
+          "label": "Reading width"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile vertical space",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "limit": 1,
+  "presets": [
+    {
+      "name": "HM — Sealer finder"
+    }
+  ]
+}
+{% endschema %}

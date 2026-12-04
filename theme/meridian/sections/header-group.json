@@ -1,0 +1,78 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "meridianannouncement": {
+      "type": "announcement-bar",
+      "settings": {
+        "enabled": true,
+        "height": 35,
+        "background": "#0C2942"
+      },
+      "blocks": {
+        "announceheritage": {
+          "type": "text",
+          "settings": {
+            "text": "<p>British heat sealing expertise since 1960</p>",
+            "font_size_desktop": 12,
+            "font_size_mobile": 12,
+            "text_color": "#FFFFFF",
+            "font_weight": "500"
+          }
+        },
+        "announcephone": {
+          "type": "text",
+          "settings": {
+            "text": "<p><a href=\"tel:+441483476787\">Call +44 (0)1483 476787</a></p>",
+            "font_size_desktop": 12,
+            "font_size_mobile": 12,
+            "text_color": "#FFFFFF",
+            "font_weight": "500"
+          }
+        },
+        "announceseparator": {
+          "type": "divider",
+          "settings": {
+            "orientation": "vertical",
+            "border_color": "#607C91",
+            "length": 50
+          }
+        },
+        "announcesupply": {
+          "type": "text",
+          "settings": {
+            "text": "<p>UK manufacturing &amp; worldwide supply</p>",
+            "font_size_desktop": 12,
+            "font_size_mobile": 12,
+            "text_color": "#FFFFFF",
+            "font_weight": "500"
+          }
+        }
+      },
+      "block_order": [
+        "announceheritage",
+        "announcephone",
+        "announceseparator",
+        "announcesupply"
+      ]
+    },
+    "meridianheader": {
+      "type": "header",
+      "settings": {
+        "logo_width": 260,
+        "quote_label": "REQUEST A QUOTE",
+        "rest_background": "#0A2235",
+        "rest_opacity": 90,
+        "rest_blur": 12,
+        "scroll_background": "#071422",
+        "menu": "main-menu"
+      },
+      "blocks": {},
+      "block_order": []
+    }
+  },
+  "order": [
+    "meridianannouncement",
+    "meridianheader"
+  ]
+}

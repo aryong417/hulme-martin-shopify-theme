@@ -1,0 +1,132 @@
+{
+  "sections": {
+    "s1": {
+      "type": "hm-hero",
+      "settings": {
+        "heading": "British expertise.<br>Built into every conversation.",
+        "text": "<p>Hulme Martin has been part of Britain’s heat sealing industry since 1960. Today, our focus remains practical: helping businesses choose suitable equipment and keep it working.</p>",
+        "eyebrow": "About Hulme Martin",
+        "bundled_image": "hm-hero-photo.webp",
+        "height": 520,
+        "heading_size": 60,
+        "button_label": "Talk to our team",
+        "button_link": "/pages/contact"
+      }
+    },
+    "s2": {
+      "type": "hm-image-text",
+      "settings": {
+        "heading": "Understanding the seal.<br>Understanding the job.",
+        "text": "<p>The right heat sealer starts with an understanding of the packaging. A material that looks simple can still need a particular combination of heat, pressure and cooling time. A production task that seems straightforward can depend on how the operator positions and supports the pack.</p><p>That’s why our conversation starts with what you need to achieve. We bring machine knowledge, application advice and sample testing together to help you reach a considered choice.</p>",
+        "eyebrow": "A specialist approach",
+        "bundled_image": "hm-detail-photo.png",
+        "button_label": "Tell us about your application",
+        "button_link": "/pages/contact"
+      }
+    },
+    "s3": {
+      "type": "hm-facts",
+      "settings": {
+        "padding_top": 40,
+        "padding_bottom": 40
+      },
+      "blocks": {
+        "b1": {
+          "type": "fact",
+          "settings": {
+            "heading": "Since 1960",
+            "text": "A history of British heat sealing"
+          }
+        },
+        "b2": {
+          "type": "fact",
+          "settings": {
+            "heading": "Fareham, Hampshire",
+            "text": "Our base for equipment and support"
+          }
+        },
+        "b3": {
+          "type": "fact",
+          "settings": {
+            "heading": "British manufacturing",
+            "text": "Hulme Martin heat sealers",
+            "show_mark": true
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "s4": {
+      "type": "hm-image-cards",
+      "settings": {
+        "heading": "A relationship that continues<br>after the machine arrives.",
+        "eyebrow": "From our base in Fareham",
+        "text": "<p>Buying equipment is one step. Being able to maintain it, identify replacement parts and ask a useful question is what helps it stay part of your business.</p>"
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "heading": "Machines that fit the task.",
+            "text": "<p>Explore HM impulse and constant heat equipment alongside selected vacuum packing solutions. We help you understand the choices before you commit.</p>",
+            "bundled_image": "hm-3000-cd.webp",
+            "link_label": "Explore the range",
+            "link": "/collections/machines",
+            "eyebrow": ""
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "heading": "Advice that starts with you.",
+            "text": "<p>Bring us the material, the pack and the intended workflow. Discuss a sample test or demonstration when you need to see how a machine will perform.</p>",
+            "bundled_image": "hm-305-ctd-large.webp",
+            "link_label": "Discuss your application",
+            "link": "/pages/contact",
+            "eyebrow": ""
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "heading": "Support for the longer term.",
+            "text": "<p>Ask about replacement components, service and support for your current equipment. Machine identification helps us find the right next step.</p>",
+            "bundled_image": "hm-detail-photo.png",
+            "link_label": "Get technical support",
+            "link": "/pages/support",
+            "eyebrow": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "s5": {
+      "type": "hm-image-text",
+      "settings": {
+        "heading": "More possibilities.<br>The same practical approach.",
+        "text": "<p>Our expanding focus on food and packaging includes Henkelman chamber vacuum machines, supplied through Windsor Food Machinery. It gives customers another route to discuss when vacuum packing is better suited to the product.</p><p>Whether you need a first machine, a different sealing method or support for equipment already in use, the goal stays simple: a useful conversation and a clear way forward.</p>",
+        "eyebrow": "Looking ahead",
+        "bundled_image": "vacuum-application.jpg",
+        "color_scheme": "scheme-2",
+        "image_position": "right",
+        "button_label": "Explore the machine range",
+        "button_link": "/collections/machines"
+      }
+    }
+  },
+  "order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+  ]
+}

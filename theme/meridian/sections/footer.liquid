@@ -1,0 +1,507 @@
+{%- liquid
+ assign m_background = section.settings.background_color
+ if section.settings.background_type == 'gradient'
+   assign m_background = section.settings.background_gradient
+ endif
+-%}
+<section class="m-home-band m-footer{% if section.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if section.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if section.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if section.settings.entrance_animation != 'none' %} m-animate{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"{% if section.settings.anchor_id != blank %} id="{{ section.settings.anchor_id | handleize }}"{% endif %} data-m-animation="{{ section.settings.entrance_animation | replace: '_', '-' }}" data-animation-trigger="{{ section.settings.animation_trigger }}" data-shadow="{{ section.settings.shadow }}" style="--mh-background:{{ m_background }};--mh-ink:{{ section.settings.text_color }};--mh-max:{% if section.settings.inner_max_width > 0 %}{{ section.settings.inner_max_width }}px{% else %}none{% endif %};--mh-pt:{{ section.settings.padding_top }}px;--mh-pr:{{ section.settings.padding_right }}px;--mh-pb:{{ section.settings.padding_bottom }}px;--mh-pl:{{ section.settings.padding_left }}px;--mh-mt:{{ section.settings.margin_top }}px;--mh-mb:{{ section.settings.margin_bottom }}px;--m-anim-duration:{{ section.settings.animation_duration }}ms;--m-anim-delay:{{ section.settings.animation_delay }}ms;">
+<div class="m-home-band__inner">
+{% content_for 'blocks' %}
+<div class="m-footer__contact-details">
+{% if section.settings.contact_phone != blank %}<a href="tel:{{ section.settings.contact_phone | remove: ' ' | remove: '(' | remove: ')' }}">{{ section.settings.contact_phone | escape }}</a>{% endif %}
+{% if section.settings.contact_email != blank %}<a href="mailto:{{ section.settings.contact_email | escape }}">{{ section.settings.contact_email | escape }}</a>{% endif %}
+{{ section.settings.contact_address }}
+</div>
+{% if section.settings.show_newsletter %}
+  <div class="m-footer__newsletter"><h3>{{ section.settings.newsletter_heading | escape }}</h3>
+    {% form 'customer', class: 'm-footer__newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="m-visually-hidden" for="m-footer-newsletter-{{ section.id }}">{{ 'meridian.forms.email' | t }}</label>
+      <input id="m-footer-newsletter-{{ section.id }}" type="email" name="contact[email]" placeholder="{{ 'meridian.forms.email' | t }}" required autocomplete="email" value="{{ form.email | escape }}">
+      <button type="submit">{{ 'meridian.newsletter.subscribe' | t }} <span aria-hidden="true">↗</span></button>
+      {% if form.posted_successfully? %}<p role="status">{{ 'meridian.newsletter.success' | t }}</p>{% endif %}
+      {% if form.errors %}<div role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+    {% endform %}
+  </div>
+{% endif %}
+</div>
+<div class="m-footer__bottom">
+  <small>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | escape }}. {{ 'meridian.homepage.footer_legal' | t }}</small>
+  {% if section.settings.show_policy_links %}<nav aria-label="{{ 'meridian.homepage.footer_policies' | t }}">
+    {% for m_policy in shop.policies %}{% if m_policy.url != blank %}<a href="{{ m_policy.url }}">{{ m_policy.title | escape }}</a>{% endif %}{% endfor %}
+  </nav>{% endif %}
+  {% if section.settings.show_social_links %}<div class="m-footer__social">
+    {% if settings.social_facebook != blank %}<a href="{{ settings.social_facebook }}" rel="noopener">Facebook</a>{% endif %}
+    {% if settings.social_instagram != blank %}<a href="{{ settings.social_instagram }}" rel="noopener">Instagram</a>{% endif %}
+    {% if settings.social_linkedin != blank %}<a href="{{ settings.social_linkedin }}" rel="noopener">LinkedIn</a>{% endif %}
+  </div>{% endif %}
+  {% if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 %}<div class="m-footer__payments" aria-label="{{ 'meridian.homepage.payment_methods' | t }}">{% for m_payment in shop.enabled_payment_types %}{{ m_payment | payment_type_svg_tag: class: 'm-footer__payment-icon' }}{% endfor %}</div>{% endif %}
+</div></section>
+{% if section.settings.advanced_css != blank %}
+<style>#shopify-section-{{ section.id }} .m-home-band { {{ section.settings.advanced_css }} }</style>
+{% endif %}
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "tag": "div",
+  "class": "m-band-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:sections.footer.settings.anchor_id"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "t:sections.footer.settings.background_type",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:sections.footer.options.solid"
+        },
+        {
+          "value": "gradient",
+          "label": "t:sections.footer.options.gradient"
+        }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.footer.settings.background_color",
+      "default": "#081F32"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:sections.footer.settings.background_gradient",
+      "default": "linear-gradient(105deg, #07182C 0%, #164C79 100%)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.footer.settings.text_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "inner_max_width",
+      "label": "t:sections.footer.settings.inner_max_width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1460
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.footer.settings.padding_top",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 76
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "t:sections.footer.settings.padding_right",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.footer.settings.padding_bottom",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "t:sections.footer.settings.padding_left",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:sections.footer.settings.margin_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:sections.footer.settings.margin_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "shadow",
+      "label": "t:sections.footer.settings.shadow",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.footer.options.none"
+        },
+        {
+          "value": "soft",
+          "label": "t:sections.footer.options.soft"
+        },
+        {
+          "value": "strong",
+          "label": "t:sections.footer.options.strong"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:sections.footer.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:sections.footer.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:sections.footer.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "t:sections.footer.settings.entrance_animation",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.footer.options.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:sections.footer.options.fade"
+        },
+        {
+          "value": "fade_up",
+          "label": "t:sections.footer.options.fade_up"
+        },
+        {
+          "value": "slide_left",
+          "label": "t:sections.footer.options.slide_left"
+        },
+        {
+          "value": "zoom",
+          "label": "t:sections.footer.options.zoom"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "animation_trigger",
+      "label": "t:sections.footer.settings.animation_trigger",
+      "options": [
+        {
+          "value": "load",
+          "label": "t:sections.footer.options.load"
+        },
+        {
+          "value": "scroll",
+          "label": "t:sections.footer.options.scroll"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "t:sections.footer.settings.animation_duration",
+      "min": 100,
+      "max": 1500,
+      "step": 50,
+      "unit": "ms",
+      "default": 650
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "t:sections.footer.settings.animation_delay",
+      "min": 0,
+      "max": 1200,
+      "step": 50,
+      "unit": "ms",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:sections.footer.settings.custom_class"
+    },
+    {
+      "type": "textarea",
+      "id": "advanced_css",
+      "label": "t:sections.footer.settings.custom_css"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "t:sections.footer.settings.show_newsletter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:sections.footer.settings.show_payment_icons",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policy_links",
+      "label": "t:sections.footer.settings.show_policy_links",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_links",
+      "label": "t:sections.footer.settings.show_social_links",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "t:sections.footer.settings.contact_phone",
+      "default": "+44 (0)1483 476787"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "t:sections.footer.settings.contact_email"
+    },
+    {
+      "type": "richtext",
+      "id": "contact_address",
+      "label": "t:sections.footer.settings.contact_address",
+      "default": "<p>United Kingdom</p>"
+    },
+    {
+      "type": "text",
+      "id": "copyright_name",
+      "label": "t:sections.footer.settings.copyright_name",
+      "default": "Hulme Martin"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "t:sections.footer.settings.newsletter_heading",
+      "default": "Product knowledge and updates"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.footer.presets.default",
+      "settings": {},
+      "blocks": [
+        {
+          "type": "group",
+          "settings": {
+            "layout_mode": "grid",
+            "layout_tablet": "grid",
+            "layout_mobile": "grid",
+            "columns_desktop": 4,
+            "columns_tablet": 2,
+            "columns_mobile": 1,
+            "gap_desktop": 34,
+            "gap_tablet": 20,
+            "gap_mobile": 14,
+            "align_items": "stretch",
+            "custom_class": "m-footer__grid"
+          },
+          "blocks": [
+            {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-footer__brand"
+              },
+              "blocks": [
+                {
+                  "type": "logo",
+                  "settings": {
+                    "logo_width": 210,
+                    "brand_name": "HULME MARTIN",
+                    "brand_tagline": "HEAT SEALING EQUIPMENT"
+                  }
+                },
+                {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>British engineering, dependable equipment and real technical support. Since 1960.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#BBCDD9",
+                    "custom_class": ""
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-footer__links"
+              },
+              "blocks": [
+                {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h3",
+                    "heading": "Equipment",
+                    "font_size_desktop": 16,
+                    "font_size_tablet": 16,
+                    "font_size_mobile": 16,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "menu",
+                  "settings": {
+                    "menu": "footer",
+                    "font_size_desktop": 12,
+                    "text_color": "#BBCDD9",
+                    "fallback_mode": "equipment"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-footer__links"
+              },
+              "blocks": [
+                {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h3",
+                    "heading": "Explore",
+                    "font_size_desktop": 16,
+                    "font_size_tablet": 16,
+                    "font_size_mobile": 16,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "menu",
+                  "settings": {
+                    "menu": "footer-company",
+                    "font_size_desktop": 12,
+                    "text_color": "#BBCDD9",
+                    "fallback_mode": "company"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "settings": {
+                "layout_mode": "column",
+                "gap_desktop": 18,
+                "gap_mobile": 14,
+                "custom_class": "m-footer__contact"
+              },
+              "blocks": [
+                {
+                  "type": "heading",
+                  "settings": {
+                    "heading_tag": "h3",
+                    "heading": "Contact",
+                    "font_size_desktop": 16,
+                    "font_size_tablet": 16,
+                    "font_size_mobile": 16,
+                    "font_weight": "600",
+                    "text_color": "#FFFFFF",
+                    "line_height": 115,
+                    "letter_spacing": -1,
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>For quotations, spare parts and technical questions, our team is here to help.</p>",
+                    "font_size_desktop": 12,
+                    "font_size_mobile": 12,
+                    "line_height": 170,
+                    "font_weight": "400",
+                    "text_color": "#BBCDD9",
+                    "custom_class": ""
+                  }
+                },
+                {
+                  "type": "button",
+                  "settings": {
+                    "label": "Request a Quote",
+                    "button_link": "/pages/request-a-quote",
+                    "button_style": "outline",
+                    "show_icon": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+{
+  "sections": {
+    "s1": {
+      "type": "hm-hero",
+      "settings": {
+        "heading": "A better setup around your sealer.",
+        "text": "<p class=\"lead muted\">Small changes to the packing station can make handling material more practical. Explore stands, film rollers and ancillary equipment with advice on suitability for your machine.</p>",
+        "eyebrow": "Accessories",
+        "bundled_image": "hm-1000p.webp",
+        "height": 520,
+        "heading_size": 60,
+        "button_label": "Discuss your requirements",
+        "button_link": "/pages/contact?type=accessories"
+      }
+    },
+    "s2": {
+      "type": "hm-image-cards",
+      "settings": {
+        "heading": "Explore your options.",
+        "columns": 3
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "heading": "Machine stands",
+            "text": "<p>Discuss a stand to support your compatible machine and organise the working area around the sealing task. Tell us your model and preferred operating position.</p>",
+            "bundled_image": "hm-detail-photo.png",
+            "link_label": "Explore / enquire",
+            "link": "/pages/contact?type=accessories",
+            "eyebrow": ""
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "heading": "Layflat film rollers",
+            "text": "<p>Make it easier to present film to the machine when producing bags from layflat tubing. Roller arrangements depend on the model and material. Confirm roll width, roll weight and machine configuration.</p>",
+            "bundled_image": "hm-detail-photo.png",
+            "link_label": "Explore / enquire",
+            "link": "/pages/contact?type=accessories",
+            "eyebrow": ""
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "heading": "Refurbishment components",
+            "text": "<p>Bring worn sealing jaws back into working order with the correctly matched replacement components. Share your model, serial number and photos.</p>",
+            "bundled_image": "hm-detail-photo.png",
+            "link_label": "Explore / enquire",
+            "link": "/pages/contact?type=accessories",
+            "eyebrow": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "s3": {
+      "type": "hm-image-text",
+      "settings": {
+        "heading": "Tell us how your packing station works.",
+        "text": "<p>Before choosing accessories, think about how the operator brings material to the machine, how the pack is supported during sealing and where completed packs go next. An accessory should make that sequence more comfortable and consistent.</p><p>Share your available bench space, the dimensions of your packaging and your existing machine details. We’ll help you discuss a suitable arrangement and confirm the components required.</p>",
+        "eyebrow": "Hulme Martin",
+        "bundled_image": "hm-detail-photo.png",
+        "image_position": "right",
+        "color_scheme": "scheme-2",
+        "button_label": "Discuss your requirements",
+        "button_link": "/pages/contact?type=accessories"
+      }
+    }
+  },
+  "order": [
+    "s1",
+    "s2",
+    "s3"
+  ]
+}

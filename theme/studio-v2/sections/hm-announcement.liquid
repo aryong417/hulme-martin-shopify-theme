@@ -1,0 +1,42 @@
+<div class="hm-announcement color-{{ section.settings.color_scheme }}"><span>{{ section.settings.text | escape }}</span>{% if section.settings.show_phone %}<a href="tel:{{ settings.phone_link | escape }}">{{ section.settings.phone_label | escape }} {{ settings.phone | escape }}</a>{% endif %}</div>
+{% schema %}
+{
+  "name": "HM — Announcement",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Message",
+      "default": "British heat sealing expertise since 1960"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_phone",
+      "label": "Show telephone",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Telephone label",
+      "default": "Speak to a specialist:"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-3"
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "presets": [
+    {
+      "name": "HM — Announcement"
+    }
+  ]
+}
+{% endschema %}

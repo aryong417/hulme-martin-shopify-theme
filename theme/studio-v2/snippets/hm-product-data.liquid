@@ -1,0 +1,13 @@
+<script>window.HM_PRODUCTS = [
+{% assign finder_collection = settings.machine_collection | default: collections['machines'] %}
+{% for p in finder_collection.products limit: 250 %}{% unless forloop.first %},{% endunless %}{
+"id":{{ p.handle | json }},
+"name":{{ p.title | json | replace: '<', '\u003c' }},
+"type":{{ p.type | json | replace: '<', '\u003c' }},
+"url":{{ p.url | json | replace: '<', '\u003c' }},
+"group":{{ p.metafields.custom.sealing_method.value | default: 'other' | json | replace: '<', '\u003c' }},
+"length":{{ p.metafields.custom.seal_length_mm.value | default: 0 | json }},
+"operation":{{ p.metafields.custom.operation.value | default: 'Discuss with team' | json | replace: '<', '\u003c' }},
+"specifications":{"Weight":{{ p.metafields.custom.weight.value | default: 'Confirm with team' | json | replace: '<', '\u003c' }}}
+}{% endfor %}
+];</script>

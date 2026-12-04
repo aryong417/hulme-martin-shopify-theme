@@ -1,0 +1,62 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "s1": {
+      "type": "hm-cta",
+      "settings": {
+        "heading": "Let’s find your next great seal.",
+        "text": "<p>Tell us what you’re packing. We’ll help you choose the right equipment.</p>",
+        "button_label": "Talk to a sealing specialist",
+        "button_link": "/pages/contact",
+        "color_scheme": "scheme-3",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "s2": {
+      "type": "hm-footer",
+      "settings": {},
+      "blocks": {
+        "b1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Find your equipment",
+            "label_1": "All machines",
+            "link_1": "/collections/machines",
+            "label_2": "Henkelman vacuum packers",
+            "link_2": "/pages/henkelman",
+            "label_3": "Find the right sealer",
+            "link_3": "/pages/find-the-right-sealer",
+            "label_4": "Accessories",
+            "link_4": "/pages/accessories"
+          }
+        },
+        "b2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Keep things moving",
+            "label_1": "Spares & consumables",
+            "link_1": "/collections/spares",
+            "label_2": "Technical support",
+            "link_2": "/pages/support",
+            "label_3": "Product literature",
+            "link_3": "/pages/support#downloads",
+            "label_4": "About Hulme Martin",
+            "link_4": "/pages/about",
+            "label_5": "Contact us",
+            "link_5": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    }
+  },
+  "order": [
+    "s1",
+    "s2"
+  ]
+}

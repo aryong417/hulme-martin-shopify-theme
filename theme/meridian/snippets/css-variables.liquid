@@ -1,0 +1,79 @@
+{%- comment -%}
+  MERIDIAN global tokens. Fonts are supplied by Shopify's font picker,
+  never by external stylesheets. Sections can override the tokens locally.
+{%- endcomment -%}
+{%- liquid
+  assign m_body_font = settings.body_font
+  assign m_heading_font = settings.heading_font
+  assign m_body_bold = m_body_font | font_modify: 'weight', '700'
+  assign m_heading_bold = m_heading_font | font_modify: 'weight', '700'
+-%}
+<style>
+  {{ m_body_font | font_face: font_display: 'swap' }}
+  {{ m_heading_font | font_face: font_display: 'swap' }}
+  {%- if m_body_bold != blank -%}{{ m_body_bold | font_face: font_display: 'swap' }}{%- endif -%}
+  {%- if m_heading_bold != blank -%}{{ m_heading_bold | font_face: font_display: 'swap' }}{%- endif -%}
+  :root {
+    {%- if m_body_font.system? -%}
+      --m-font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    {%- else -%}
+      --m-font-body: "{{ m_body_font.family | escape }}", {{ m_body_font.fallback_families }};
+    {%- endif -%}
+    {%- if m_heading_font.system? -%}
+      --m-font-heading: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    {%- else -%}
+      --m-font-heading: "{{ m_heading_font.family | escape }}", {{ m_heading_font.fallback_families }};
+    {%- endif -%}
+    --m-font-body-weight: {{ m_body_font.weight | default: 400 }};
+    --m-font-heading-weight: 700;
+    --m-font-base: {{ settings.base_font_size | default: 16 }}px;
+    --m-heading-scale: {{ settings.heading_scale | default: 100 | divided_by: 100.0 }};
+    --m-body-leading: {{ settings.body_line_height | default: 175 | divided_by: 100.0 }};
+    --m-heading-leading: {{ settings.heading_line_height | default: 112 | divided_by: 100.0 }};
+    --m-paper: {{ settings.page_background | default: '#F7F7F4' }};
+    --m-ink: {{ settings.body_text_color | default: '#142033' }};
+    --m-link: {{ settings.link_color | default: '#123B5D' }};
+    --m-accent: {{ settings.accent_color | default: '#E30614' }};
+    --m-sky: {{ settings.accent_secondary | default: '#4F98C5' }};
+    --m-hero-emphasis: {{ settings.hero_heading_accent | default: '#9BD2F3' }};
+    --m-navy-950: {{ settings.navy_950 | default: '#071422' }};
+    --m-navy-900: {{ settings.navy_900 | default: '#0A2235' }};
+    --m-announcement-bg: {{ settings.announcement_color | default: '#0C2942' }};
+    --m-hero-gradient: {{ settings.hero_gradient | default: 'linear-gradient(100deg, #0A2034 0%, #133450 55%, #235477 100%)' }};
+    --m-marquee-rule: {{ settings.marquee_rule | default: '#111111' }};
+    --m-marquee-plus: {{ settings.marquee_plus | default: '#FF7618' }};
+    --m-page-max: {{ settings.page_max_width | default: 1460 }}px;
+    --m-gutter-desktop: {{ settings.page_gutter_desktop | default: 52 }}px;
+    --m-gutter-tablet: {{ settings.page_gutter_tablet | default: 32 }}px;
+    --m-gutter-mobile: {{ settings.page_gutter_mobile | default: 18 }}px;
+    --m-grid-gap: {{ settings.grid_gap | default: 24 }}px;
+    --m-section-space: {{ settings.section_spacing | default: 100 }}px;
+    --m-primary-button-bg: {{ settings.primary_button_bg | default: '#E30614' }};
+    --m-primary-button-ink: {{ settings.primary_button_text | default: '#FFFFFF' }};
+    --m-primary-button-hover: {{ settings.primary_button_hover | default: '#B90010' }};
+    --m-secondary-button-bg: {{ settings.secondary_button_bg | default: '#F4F7FB' }};
+    --m-secondary-button-ink: {{ settings.secondary_button_text | default: '#0A2235' }};
+    --m-secondary-button-border: {{ settings.secondary_button_border | default: '#9EB4C5' }};
+    --m-secondary-button-hover: {{ settings.secondary_button_hover | default: '#DCEAF2' }};
+    --m-button-radius: {{ settings.button_radius | default: 3 }}px;
+    --m-button-padding-x: {{ settings.button_padding_x | default: 22 }}px;
+    --m-button-padding-y: {{ settings.button_padding_y | default: 14 }}px;
+    --m-button-hover-lift: {{ settings.button_hover_lift | default: 2 }}px;
+    --m-header-rest-bg: {{ settings.header_rest_bg | default: '#0A2235' }};
+    --m-header-scrolled-bg: {{ settings.header_scrolled_bg | default: '#071422' }};
+    --m-header-rest-ink: {{ settings.header_rest_text | default: '#FFFFFF' }};
+    --m-header-scrolled-ink: {{ settings.header_scrolled_text | default: '#FFFFFF' }};
+    --m-header-rest-icon: {{ settings.header_rest_icon | default: '#FFFFFF' }};
+    --m-header-scrolled-icon: {{ settings.header_scrolled_icon | default: '#FFFFFF' }};
+    --m-header-scrolled-hover: {{ settings.header_scrolled_hover | default: '#9BD2F3' }};
+    --m-header-rest-opacity: {{ settings.header_rest_opacity | default: 90 | divided_by: 100.0 }};
+    --m-header-blur: {{ settings.header_blur | default: 12 }}px;
+    --m-header-height: {{ settings.header_height | default: 84 }}px;
+    --m-header-scrolled-height: {{ settings.header_scrolled_height | default: 72 }}px;
+    --m-search-overlay: {{ settings.search_overlay_color | default: '#071422' }};
+    --m-search-overlay-opacity: {{ settings.search_overlay_opacity | default: 65 | divided_by: 100.0 }};
+    --m-search-panel-width: {{ settings.search_panel_width | default: 640 }}px;
+    --m-motion-duration: {{ settings.animation_duration | default: 650 }}ms;
+    --m-motion-delay: {{ settings.animation_delay | default: 0 }}ms;
+  }
+</style>

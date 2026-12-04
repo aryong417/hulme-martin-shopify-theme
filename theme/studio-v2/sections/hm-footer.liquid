@@ -1,0 +1,147 @@
+<footer class="hm-footer color-{{ section.settings.color_scheme }}"><div class="hm-container hm-width-full"><div class="hm-footer-grid"><div>{% render 'hm-brand', title: section.settings.brand_title, subtitle: section.settings.brand_subtitle %}<div class="hm-rte">{{ section.settings.text }}</div>{% if section.settings.show_mark %}{% render 'hm-britain-mark' %}{% endif %}</div>{% for block in section.blocks %}<div {{ block.shopify_attributes }}><h3>{{ block.settings.heading | escape }}</h3>{% if block.settings.menu != blank %}<ul>{% for link in block.settings.menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% endfor %}</ul>{% else %}<ul>{% for i in (1..6) %}{% assign label_key = 'label_' | append: i %}{% assign link_key = 'link_' | append: i %}{% if block.settings[label_key] != blank %}<li><a href="{{ block.settings[link_key] }}">{{ block.settings[label_key] | escape }}</a></li>{% endif %}{% endfor %}</ul>{% endif %}</div>{% endfor %}<div><h3>{{ section.settings.contact_heading | escape }}</h3><p><a href="tel:{{ settings.phone_link | escape }}">{{ settings.phone | escape }}</a><br><a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a></p><div class="hm-rte">{{ settings.address }}</div></div></div><div class="hm-footer-bottom"><span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | escape }}</span><div>{% if shop.privacy_policy != blank %}<a href="{{ shop.privacy_policy.url }}">{{ section.settings.privacy_label | escape }}</a>{% elsif settings.privacy_url != blank %}<a href="{{ settings.privacy_url }}">{{ section.settings.privacy_label | escape }}</a>{% endif %}{% if shop.terms_of_service != blank %}<a href="{{ shop.terms_of_service.url }}">{{ section.settings.terms_label | escape }}</a>{% elsif settings.terms_url != blank %}<a href="{{ settings.terms_url }}">{{ section.settings.terms_label | escape }}</a>{% endif %}</div></div></div></footer>
+{% schema %}
+{
+  "name": "HM — Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_title",
+      "label": "Brand title",
+      "default": "Hulme Martin"
+    },
+    {
+      "type": "text",
+      "id": "brand_subtitle",
+      "label": "Brand subtitle",
+      "default": "HEAT SEALERS"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Introduction",
+      "default": "<p>British heat sealing expertise. Practical advice. Equipment and support for the work ahead.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mark",
+      "label": "Show Made in Britain mark",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Contact heading",
+      "default": "Let’s talk"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright name",
+      "default": "Hulme Martin Heat Sealers Ltd."
+    },
+    {
+      "type": "text",
+      "id": "privacy_label",
+      "label": "Privacy link label",
+      "default": "Privacy"
+    },
+    {
+      "type": "text",
+      "id": "terms_label",
+      "label": "Terms link label",
+      "default": "Terms"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "max_blocks": 3,
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Explore"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "Fallback link 1 label"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "Fallback link 1"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "Fallback link 2 label"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "Fallback link 2"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "Fallback link 3 label"
+        },
+        {
+          "type": "url",
+          "id": "link_3",
+          "label": "Fallback link 3"
+        },
+        {
+          "type": "text",
+          "id": "label_4",
+          "label": "Fallback link 4 label"
+        },
+        {
+          "type": "url",
+          "id": "link_4",
+          "label": "Fallback link 4"
+        },
+        {
+          "type": "text",
+          "id": "label_5",
+          "label": "Fallback link 5 label"
+        },
+        {
+          "type": "url",
+          "id": "link_5",
+          "label": "Fallback link 5"
+        },
+        {
+          "type": "text",
+          "id": "label_6",
+          "label": "Fallback link 6 label"
+        },
+        {
+          "type": "url",
+          "id": "link_6",
+          "label": "Fallback link 6"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

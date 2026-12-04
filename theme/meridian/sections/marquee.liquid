@@ -1,0 +1,298 @@
+<div class="m-marquee{% if section.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if section.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if section.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
+  data-meridian-marquee data-direction="{{ section.settings.direction }}" data-pause-hover="{{ section.settings.pause_on_hover }}"
+  style="--mm-bg:{% if section.settings.background_type == 'gradient' %}{{ section.settings.background_gradient }}{% else %}{{ section.settings.background_color }}{% endif %};--mm-color:{{ section.settings.text_color }};--mm-rule:{{ section.settings.rule_color }};--mm-rule-size:{{ section.settings.rule_thickness }}px;--mm-plus:{{ section.settings.separator_color }};--mm-py:{{ section.settings.inner_padding_y }}px;--mm-px:{{ section.settings.inner_padding_x }}px;--mm-gap:{{ section.settings.item_gap }}px;--mm-speed:{{ section.settings.speed }}s;--mm-font-desktop:{{ section.settings.font_size_desktop }}px;--mm-font-mobile:{{ section.settings.font_size_mobile }}px;--mm-margin-top:{{ section.settings.margin_top }}px;--mm-margin-bottom:{{ section.settings.margin_bottom }}px;">
+  <div class="m-marquee__viewport" data-meridian-marquee-viewport>
+    <div class="m-marquee__track" data-meridian-marquee-track>
+      <div class="m-marquee__segment" data-meridian-marquee-segment>{% content_for 'blocks' %}</div>
+    </div>
+  </div>
+</div>
+{% if section.settings.advanced_css != blank %}<style>#shopify-section-{{ section.id }} .m-marquee { {{ section.settings.advanced_css }} }</style>{% endif %}
+{% schema %}
+{
+  "name": "t:sections.marquee.name",
+  "tag": "section",
+  "class": "m-marquee-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.marquee.headers.header_0"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "t:sections.marquee.settings.background_type",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:sections.marquee.options.background_type.solid"
+        },
+        {
+          "value": "gradient",
+          "label": "t:sections.marquee.options.background_type.gradient"
+        }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.marquee.settings.background_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:sections.marquee.settings.background_gradient",
+      "default": "linear-gradient(90deg,#FFFFFF,#F4F7FB)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.marquee.settings.text_color",
+      "default": "#142033"
+    },
+    {
+      "type": "color",
+      "id": "separator_color",
+      "label": "t:sections.marquee.settings.separator_color",
+      "default": "#FF7618"
+    },
+    {
+      "type": "color",
+      "id": "rule_color",
+      "label": "t:sections.marquee.settings.rule_color",
+      "default": "#111111"
+    },
+    {
+      "type": "range",
+      "id": "rule_thickness",
+      "label": "t:sections.marquee.settings.rule_thickness",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "inner_padding_y",
+      "label": "t:sections.marquee.settings.inner_padding_y",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 22,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "inner_padding_x",
+      "label": "t:sections.marquee.settings.inner_padding_x",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.marquee.headers.header_1"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:sections.marquee.settings.speed",
+      "min": 5,
+      "max": 120,
+      "step": 5,
+      "default": 35,
+      "unit": "s"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "t:sections.marquee.settings.direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.marquee.options.direction.left"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.marquee.options.direction.right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "t:sections.marquee.settings.pause_on_hover",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "label": "t:sections.marquee.settings.item_gap",
+      "min": 12,
+      "max": 130,
+      "step": 2,
+      "default": 42,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.marquee.headers.header_2"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "label": "t:sections.marquee.settings.font_size_desktop",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "t:sections.marquee.settings.font_size_mobile",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:sections.marquee.settings.margin_top",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:sections.marquee.settings.margin_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:sections.marquee.settings.custom_class"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:sections.marquee.settings.anchor_id"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:sections.marquee.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:sections.marquee.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:sections.marquee.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "advanced_css",
+      "label": "t:sections.marquee.settings.custom_css"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.marquee.presets.default",
+      "blocks": [
+        {
+          "type": "marquee-item",
+          "settings": {
+            "text": "BRITISH ENGINEERING SINCE 1960",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        },
+        {
+          "type": "marquee-item",
+          "settings": {
+            "text": "PRECISION HEAT SEALING",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        },
+        {
+          "type": "marquee-item",
+          "settings": {
+            "text": "UK MANUFACTURING",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        },
+        {
+          "type": "marquee-item",
+          "settings": {
+            "text": "WORLDWIDE SUPPLY",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        },
+        {
+          "type": "marquee-item",
+          "settings": {
+            "text": "RELIABLE · SERVICEABLE · BUILT TO LAST",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        },
+        {
+          "type": "marquee-item",
+          "settings": {
+            "text": "MACHINES, SPARES & EXPERTISE",
+            "font_size": 14,
+            "show_separator": true,
+            "text_color": "#142033",
+            "separator_color": "#FF7618"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,26 @@
+{% render 'predictive-search', section: section %}
+{% schema %}
+{
+  "name": "t:sections.predictive_search.name",
+  "tag": "section",
+  "class": "m-predictive-search-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.predictive_search.headers.header_0"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.predictive_search.headers.header_1"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,254 @@
+<section id="{% if section.settings.anchor != blank %}{{ section.settings.anchor | handleize }}{% else %}hm-{{ section.id }}{% endif %}" class="hm-section color-{{ section.settings.color_scheme }}{% if section.settings.border_top %} hm-divider{% endif %}" style="--pt:{{ section.settings.padding_top }}px;--pb:{{ section.settings.padding_bottom }}px;--mp:{{ section.settings.mobile_padding }}px"><div class="hm-container hm-width-{{ section.settings.width }}"><div class="quote-layout"><div>{% if section.settings.eyebrow != blank %}<p class="hm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}{% if section.settings.heading != blank %}<h2 class="hm-title">{{ section.settings.heading }}</h2>{% endif %}<div class="hm-rte">{{ section.settings.text }}</div>{% if section.settings.show_contact_details %}<div class="contact-item"><small>{{ section.settings.call_label | escape }}</small><a href="tel:{{ settings.phone_link | escape }}">{{ settings.phone | escape }}</a></div><div class="contact-item"><small>{{ section.settings.mail_label | escape }}</small><a href="mailto:{{ settings.email | escape }}">{{ settings.email | escape }}</a></div><div class="contact-item"><small>{{ section.settings.address_label | escape }}</small><div class="hm-rte">{{ settings.address }}</div></div>{% endif %}<div class="hm-rte">{{ section.settings.note }}</div></div><div class="form-panel"><h3>{{ section.settings.form_heading | escape }}</h3><p class="muted">{{ section.settings.required_note | escape }}</p>{% form 'contact', id: 'enquiry-form' %}{% if form.posted_successfully? %}<p class="form-response" role="status">{{ section.settings.success | escape }}</p>{% else %}{% if form.errors %}<div class="form-response" role="alert">{{ form.errors | default_errors }}</div>{% endif %}<div class="form-grid"><label class="form-field">{{ section.settings.name_label | escape }}<input name="contact[name]" value="{{ form.name | escape }}" autocomplete="name" required maxlength="120"></label><label class="form-field">{{ section.settings.email_label | escape }}<input type="email" name="contact[email]" value="{{ form.email | escape }}" autocomplete="email" required maxlength="200"></label><label class="form-field">{{ section.settings.company_label | escape }}<input name="contact[company]" autocomplete="organization" maxlength="160"></label><label class="form-field">{{ section.settings.phone_label | escape }}<input type="tel" name="contact[phone]" value="{{ form.phone | escape }}" autocomplete="tel" maxlength="50"></label><label class="form-field full">{{ section.settings.type_label | escape }}<select name="contact[enquiry_type]" required><option value="machine">{{ 'interface.choosing_a_machine_request_pricing' | t }}</option><option value="spares">{{ 'interface.spares_consumables' | t }}</option><option value="support">{{ 'interface.technical_support_servicing' | t }}</option><option value="Henkelman">{{ 'interface.henkelman_vacuum_packing' | t }}</option><option value="accessories">{{ 'interface.accessories_workstation_setup' | t }}</option><option value="general">{{ 'interface.general_enquiry' | t }}</option></select></label><label class="form-field full">{{ section.settings.model_label | escape }}<input name="contact[machine]" maxlength="200" placeholder="{{ section.settings.model_hint | escape }}"></label><label class="form-field full">{{ section.settings.message_label | escape }}<textarea name="contact[body]" required minlength="10" maxlength="5000" placeholder="{{ section.settings.message_hint | escape }}"></textarea></label>{% for block in section.blocks %}{% assign field_id = 'contact-extra-' | append: block.id %}<label class="form-field full" for="{{ field_id }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}{% if block.settings.required %} *{% endif %}{% if block.settings.type == 'textarea' %}<textarea id="{{ field_id }}" name="contact[{{ block.settings.label | escape }}]" {% if block.settings.required %}required{% endif %}></textarea>{% else %}<input id="{{ field_id }}" type="{{ block.settings.type }}" name="contact[{{ block.settings.label | escape }}]" {% if block.settings.required %}required{% endif %}>{% endif %}</label>{% endfor %}<label class="check-row form-field full"><span><input type="checkbox" required name="contact[privacy_acknowledged]" value="yes">{{ 'interface.i_have_read_the' | t }}<a href="{{ shop.privacy_policy.url | default: settings.privacy_url }}" target="_blank" rel="noopener" style="text-decoration:underline">{{ 'interface.privacy_policy' | t }}</a>{{ 'interface.and_understand_my_details_will_be_used_to_respond_to_this_enquiry' | t }}</span></label></div><button class="btn" style="width:100%;margin-top:25px" type="submit">{{ section.settings.send_label | escape }} →</button>{% endif %}{% endform %}</div></div></div></section>
+{% schema %}
+{
+  "name": "HM — Contact form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Let’s get the details right."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Introduction",
+      "default": "<p>You don’t need to know the model before getting in touch. Describe your packaging or the problem you’re working on, and include any details you already have.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Supporting note",
+      "default": "<p>For spares or service enquiries, your machine model and serial number help us identify the correct next step.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_details",
+      "label": "Show contact details",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "call_label",
+      "label": "Telephone heading",
+      "default": "Call our team"
+    },
+    {
+      "type": "text",
+      "id": "mail_label",
+      "label": "Email heading",
+      "default": "Email us"
+    },
+    {
+      "type": "text",
+      "id": "address_label",
+      "label": "Address heading",
+      "default": "Find us"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Form heading",
+      "default": "Your enquiry."
+    },
+    {
+      "type": "text",
+      "id": "required_note",
+      "label": "Required fields note",
+      "default": "Fields marked * are required."
+    },
+    {
+      "type": "text",
+      "id": "name_label",
+      "label": "Name Label",
+      "default": "Your name *"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email Label",
+      "default": "Email address *"
+    },
+    {
+      "type": "text",
+      "id": "company_label",
+      "label": "Company Label",
+      "default": "Company"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Phone Label",
+      "default": "Phone number"
+    },
+    {
+      "type": "text",
+      "id": "type_label",
+      "label": "Type Label",
+      "default": "How can we help? *"
+    },
+    {
+      "type": "text",
+      "id": "model_label",
+      "label": "Model Label",
+      "default": "Machine model / serial number, if known"
+    },
+    {
+      "type": "text",
+      "id": "message_label",
+      "label": "Message Label",
+      "default": "Tell us about your requirements *"
+    },
+    {
+      "type": "text",
+      "id": "model_hint",
+      "label": "Model Hint",
+      "default": "For example, HM 3000 CD"
+    },
+    {
+      "type": "text",
+      "id": "message_hint",
+      "label": "Message Hint",
+      "default": "What are you packing? Tell us about your material, pack size, daily workflow or the help you need."
+    },
+    {
+      "type": "text",
+      "id": "send_label",
+      "label": "Send Label",
+      "default": "Send enquiry"
+    },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "Success",
+      "default": "Thank you. Your enquiry has been sent. Our team will review the details and get back to you."
+    },
+    {
+      "type": "header",
+      "content": "Layout & appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Content width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "wide",
+          "label": "Wide / centred"
+        },
+        {
+          "value": "reading",
+          "label": "Reading width"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile vertical space",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "Top divider",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section anchor (no spaces)"
+    }
+  ],
+  "limit": 1,
+  "blocks": [
+    {
+      "type": "field",
+      "name": "Additional field",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Field label",
+          "default": "Additional information"
+        },
+        {
+          "type": "select",
+          "id": "type",
+          "label": "Field type",
+          "options": [
+            {
+              "value": "text",
+              "label": "Short text"
+            },
+            {
+              "value": "textarea",
+              "label": "Long text"
+            },
+            {
+              "value": "email",
+              "label": "Email"
+            },
+            {
+              "value": "tel",
+              "label": "Telephone"
+            }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "checkbox",
+          "id": "required",
+          "label": "Required",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "HM — Contact form"
+    }
+  ]
+}
+{% endschema %}

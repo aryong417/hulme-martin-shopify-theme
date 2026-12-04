@@ -1,0 +1,255 @@
+<section class="hm-hero color-{{ section.settings.color_scheme }} hm-hero-{{ section.settings.layout }}" style="--hero-height:{{ section.settings.height }}px;--hero-mobile:{{ section.settings.mobile_height }}px;--hero-heading:{{ section.settings.heading_size }}px;--hero-heading-mobile:{{ section.settings.mobile_heading_size }}px;--overlay:{{ section.settings.overlay | divided_by: 100.0 }};--hero-position:{{ section.settings.text_position }}">
+<div class="hm-hero-media">{% render 'hm-image', image: section.settings.image, mobile_image: section.settings.mobile_image, fallback: section.settings.bundled_image, fit: section.settings.image_fit, alt: section.settings.image_alt, loading: 'eager', sizes: '100vw' %}</div>
+<div class="hm-hero-copy"><p class="hm-eyebrow">{{ section.settings.eyebrow | escape }}</p><{{ section.settings.heading_tag }}>{{ section.settings.heading }}</{{ section.settings.heading_tag }}><div class="hm-rte hm-hero-intro">{{ section.settings.text }}</div><div class="hm-actions">{% if section.settings.button_label != blank and section.settings.button_link != blank %}<a class="hm-button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}{% if section.settings.secondary_label != blank and section.settings.secondary_link != blank %}<a class="hm-button hm-button-outline" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label | escape }} <span aria-hidden="true">→</span></a>{% endif %}</div>{% if section.settings.note != blank %}<p class="hm-hero-note">{{ section.settings.note | escape }}</p>{% endif %}</div>
+{% if section.settings.caption != blank %}<div class="hm-hero-caption">{{ section.settings.caption | escape }}</div>{% endif %}</section>
+{% schema %}
+{
+  "name": "HM — Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heat sealing.<br>Built around your business."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Introduction",
+      "default": "<p>Heat sealing machines, vacuum packers and the expertise to choose well. Built around your packaging. Backed by people who know it.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Supporting note",
+      "default": "Machines. Spares. Specialist support."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Image caption"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "bundled_image",
+      "label": "Bundled image",
+      "options": [
+        {
+          "value": "none",
+          "label": "No bundled image"
+        },
+        {
+          "value": "hm-3000-cd.webp",
+          "label": "HM 3000 CD"
+        },
+        {
+          "value": "hm-1000p.webp",
+          "label": "HM 1000P"
+        },
+        {
+          "value": "hm-6500-dl.webp",
+          "label": "HM 6500 DL"
+        },
+        {
+          "value": "hm-305-ctd-large.webp",
+          "label": "HM 305 CTD"
+        },
+        {
+          "value": "boxer-42.webp",
+          "label": "Henkelman Boxer 42"
+        },
+        {
+          "value": "jumbo-35.webp",
+          "label": "Henkelman Jumbo 35"
+        },
+        {
+          "value": "hm-hero-photo.webp",
+          "label": "HM machinery photograph"
+        },
+        {
+          "value": "hm-detail-photo.png",
+          "label": "HM machine detail"
+        },
+        {
+          "value": "hm-support-photo.webp",
+          "label": "HM support photograph"
+        },
+        {
+          "value": "vacuum-application.jpg",
+          "label": "Vacuum packaging application"
+        }
+      ],
+      "default": "hm-hero-photo.webp"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Fill / crop"
+        },
+        {
+          "value": "contain",
+          "label": "Fit entire image"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "split",
+          "label": "Split image and text"
+        },
+        {
+          "value": "image-left",
+          "label": "Image on left"
+        },
+        {
+          "value": "overlay",
+          "label": "Full-width image with overlay"
+        }
+      ],
+      "default": "split"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "Vertical text position",
+      "options": [
+        {
+          "value": "center",
+          "label": "Centre"
+        },
+        {
+          "value": "end",
+          "label": "Bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1 — page title"
+        },
+        {
+          "value": "h2",
+          "label": "H2 — section title"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Desktop minimum height",
+      "min": 360,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "label": "Mobile image height",
+      "min": 200,
+      "max": 520,
+      "step": 20,
+      "unit": "px",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Desktop heading size",
+      "min": 36,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "label": "Mobile heading size",
+      "min": 28,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "overlay",
+      "label": "Image overlay darkness",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 35
+    }
+  ],
+  "presets": [
+    {
+      "name": "HM — Hero"
+    }
+  ]
+}
+{% endschema %}

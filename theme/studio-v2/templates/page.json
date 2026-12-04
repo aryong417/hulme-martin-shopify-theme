@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "s1": {
+      "type": "hm-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "s1"
+  ]
+}

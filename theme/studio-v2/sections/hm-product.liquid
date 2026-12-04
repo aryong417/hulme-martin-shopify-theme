@@ -1,0 +1,276 @@
+<section id="{% if section.settings.anchor != blank %}{{ section.settings.anchor | handleize }}{% else %}hm-{{ section.id }}{% endif %}" class="hm-section color-{{ section.settings.color_scheme }}{% if section.settings.border_top %} hm-divider{% endif %}" style="--pt:{{ section.settings.padding_top }}px;--pb:{{ section.settings.padding_bottom }}px;--mp:{{ section.settings.mobile_padding }}px"><div class="hm-container hm-width-{{ section.settings.width }}">{% assign selected_variant = product.selected_or_first_available_variant %}<div class="hm-product-layout" style="--gallery-width:{{ section.settings.gallery_width }}%"><div class="hm-product-media{% if section.settings.sticky_media %} hm-product-sticky{% endif %}">{% for media in product.media %}<div class="hm-media-item" id="media-{{ media.id }}">{% case media.media_type %}{% when 'image' %}{{ media | image_url: width: 1600 | image_tag: widths: '400, 700, 1100, 1600', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'lazy' }}{% when 'video' %}{{ media | video_tag: controls: true, image_size: '1200x', preload: 'none' }}{% when 'external_video' %}{{ media | external_video_tag }}{% when 'model' %}{{ media | model_viewer_tag }}{% endcase %}</div>{% else %}{{ 'product-1' | placeholder_svg_tag }}{% endfor %}</div><div class="hm-product-copy">{% for block in section.blocks %}<div class="hm-product-block" {{ block.shopify_attributes }}>{% case block.type %}
+{% when '@app' %}{% render block %}
+{% when 'title' %}{% if block.settings.show_vendor %}<p class="hm-eyebrow">{{ product.vendor | escape }} / {{ product.type | escape }}</p>{% endif %}<h1>{{ product.title | escape }}</h1><p>{{ product.metafields.custom.subtitle.value | escape }}</p>
+{% when 'description' %}<div class="hm-rte">{{ product.description }}</div>
+{% when 'text' %}<div class="hm-rte">{{ block.settings.text }}</div>
+{% when 'highlights' %}<div class="spec-highlights">{% if product.metafields.custom.seal_length_mm != blank %}<div><strong>{{ product.metafields.custom.seal_length_mm.value }} mm</strong><small>{{ block.settings.length_label | escape }}</small></div>{% endif %}{% if product.metafields.custom.seal_width != blank %}<div><strong>{{ product.metafields.custom.seal_width.value | escape }}</strong><small>{{ block.settings.width_label | escape }}</small></div>{% endif %}{% if product.metafields.custom.weight != blank %}<div><strong>{{ product.metafields.custom.weight.value | escape }}</strong><small>{{ block.settings.weight_label | escape }}</small></div>{% endif %}</div>
+{% when 'purchase' %}{% if product.tags contains 'shop-online' %}<div data-purchase-panel>{% form 'product', product %}{{ form.errors | default_errors }}<p class="price" data-variant-price style="font-size:28px;color:var(--navy)">{{ selected_variant.price | money }}</p><p class="micro">{% if cart.taxes_included %}{{ 'interface.tax_included' | t }}{% else %}{{ 'interface.tax_at_checkout' | t }}{% endif %} {{ 'interface.shipping_at_checkout' | t }}</p><label class="form-field">{{ 'interface.choose_an_option' | t }}<select name="id" data-variant-select>{% for variant in product.variants %}<option value="{{ variant.id }}" data-available="{{ variant.available }}" data-price="{{ variant.price | money | escape }}" {% if variant == selected_variant %}selected{% endif %}>{{ variant.title | escape }}{% unless variant.available %} — unavailable{% endunless %}</option>{% endfor %}</select></label><label class="form-field" style="margin-top:15px">{{ 'interface.quantity' | t }}<input type="number" name="quantity" min="1" value="1" step="1" required></label><button class="btn red" type="submit" name="add" data-add-to-cart {% unless selected_variant.available %}disabled{% endunless %}>{% if selected_variant.available %}{{ 'interface.add_to_basket' | t }}{% else %}{{ 'interface.unavailable' | t }}{% endif %}</button>{% endform %}</div>{% else %}<a class="btn red" href="{{ settings.contact_url }}?model={{ product.title | url_encode }}">{{ block.settings.quote_label | escape }} →</a><button class="btn outline" data-add-machine="{{ product.handle }}" data-product-name="{{ product.title | escape }}" data-product-detail="{{ product.type | escape }}">{{ block.settings.list_label | escape }}</button><p class="micro">{{ block.settings.note | escape }}</p>{% endif %}
+
+{% when 'datasheet' %}{% if product.metafields.custom.datasheet != blank %}<a class="hm-text-link" href="{{ product.metafields.custom.datasheet.value.url }}" target="_blank" rel="noopener">{{ block.settings.label | escape }} ↓</a>{% endif %}
+{% when 'accordion' %}<details class="hm-product-accordion"><summary>{{ block.settings.heading | escape }}</summary><div class="hm-rte">{{ block.settings.text }}{{ block.settings.page.content }}</div></details>
+{% when 'specifications' %}<h2 class="hm-small-title">{{ block.settings.heading | escape }}</h2>{% if product.metafields.custom.specifications != blank %}<table class="spec-table"><tbody>{% for spec in product.metafields.custom.specifications.value %}<tr><th scope="row">{{ spec.label | escape }}</th><td>{{ spec.value | escape }}</td></tr>{% endfor %}</tbody></table>{% else %}<p>{{ block.settings.empty | escape }}</p>{% endif %}
+{% when 'applications' %}{% if product.metafields.custom.applications != blank %}<h2 class="hm-small-title">{{ block.settings.heading | escape }}</h2>{{ product.metafields.custom.applications | metafield_tag }}{% endif %}
+{% when 'liquid' %}{{ block.settings.code }}
+{% endcase %}</div>{% endfor %}</div></div></div></section>{% if product.tags contains 'shop-online' %}<script type="application/ld+json">{{ product | structured_data }}</script>{% endif %}
+{% schema %}
+{
+  "name": "HM — Product information",
+  "settings": [
+    {
+      "type": "range",
+      "id": "gallery_width",
+      "label": "Gallery width",
+      "min": 35,
+      "max": 60,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_media",
+      "label": "Sticky gallery",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Layout & appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Content width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "wide",
+          "label": "Wide / centred"
+        },
+        {
+          "value": "reading",
+          "label": "Reading width"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile vertical space",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "Top divider",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section anchor (no spaces)"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "title",
+      "name": "Title & vendor",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_vendor",
+          "label": "Show vendor and type",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Product description",
+      "limit": 1,
+      "settings": []
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "highlights",
+      "name": "Key specifications",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "length_label",
+          "label": "Length label",
+          "default": "Seal length"
+        },
+        {
+          "type": "text",
+          "id": "width_label",
+          "label": "Width label",
+          "default": "Seal width / bar"
+        },
+        {
+          "type": "text",
+          "id": "weight_label",
+          "label": "Weight label",
+          "default": "Weight"
+        }
+      ]
+    },
+    {
+      "type": "purchase",
+      "name": "Buy / request quote",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "quote_label",
+          "label": "Quote button",
+          "default": "Request pricing & advice"
+        },
+        {
+          "type": "text",
+          "id": "list_label",
+          "label": "List button",
+          "default": "Add to enquiry list"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Enquiry note",
+          "default": "Tell us about your material and configuration. Price, suitability and lead time are confirmed by quotation."
+        }
+      ]
+    },
+    {
+      "type": "datasheet",
+      "name": "Specification download",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link label",
+          "default": "Download specification PDF"
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Collapsible content",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Useful information"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Page content"
+        }
+      ]
+    },
+    {
+      "type": "specifications",
+      "name": "Technical table",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Technical specification"
+        },
+        {
+          "type": "text",
+          "id": "empty",
+          "label": "Empty message",
+          "default": "Contact our team for the specification and configuration of this product."
+        }
+      ]
+    },
+    {
+      "type": "applications",
+      "name": "Applications",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Applications"
+        }
+      ]
+    },
+    {
+      "type": "liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "code",
+          "label": "Liquid / HTML"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

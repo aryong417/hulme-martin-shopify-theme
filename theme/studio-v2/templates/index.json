@@ -1,0 +1,224 @@
+{
+  "sections": {
+    "s1": {
+      "type": "hm-hero",
+      "settings": {
+        "heading": "A better seal.<br>A stronger working day.",
+        "text": "<p>Heat sealing machines, vacuum packers and the expertise to choose well. Built around your packaging. Backed by people who know it.</p>",
+        "eyebrow": "British engineering. Everyday reliability.",
+        "bundled_image": "hm-hero-photo.webp",
+        "height": 660,
+        "heading_size": 76,
+        "button_label": "Explore our machines",
+        "button_link": "/collections/machines",
+        "secondary_label": "Find the right sealer",
+        "secondary_link": "/pages/find-the-right-sealer",
+        "caption": "HM 305 CTD · Constant heat sealing",
+        "overlay": 35
+      }
+    },
+    "s2": {
+      "type": "hm-facts",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "mobile_padding": 24
+      },
+      "blocks": {
+        "b1": {
+          "type": "fact",
+          "settings": {
+            "heading": "Since 1960",
+            "text": "British heat sealing expertise"
+          }
+        },
+        "b2": {
+          "type": "fact",
+          "settings": {
+            "heading": "Your application first",
+            "text": "Practical advice and sample testing"
+          }
+        },
+        "b3": {
+          "type": "fact",
+          "settings": {
+            "heading": "Support that continues",
+            "text": "Spares, servicing and technical help"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "s3": {
+      "type": "hm-image-text",
+      "settings": {
+        "heading": "Your packaging.<br>Our starting point.",
+        "text": "<p>From your first packing bench to an established production line, the right equipment starts with the job you need to do. Your material, pack dimensions and working day all influence the choice of sealing method.</p><p>Explore our impulse and constant heat machines, discuss vacuum packing, or ask us to help identify the components that keep your current equipment working.</p>",
+        "eyebrow": "Start with what you need",
+        "bundled_image": "hm-3000-cd.webp",
+        "image_fit": "contain",
+        "button_label": "Find your machine",
+        "button_link": "/collections/machines",
+        "image_position": "right"
+      }
+    },
+    "s4": {
+      "type": "hm-image-cards",
+      "settings": {
+        "heading": "Equipment. Parts. People who can help.",
+        "eyebrow": "A clear next step",
+        "padding_top": 20
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "heading": "Find your machine.",
+            "text": "<p>Explore impulse, constant heat and vacuum sealing by the job you need to do.</p>",
+            "bundled_image": "hm-305-ctd-large.webp",
+            "link_label": "Browse machines",
+            "link": "/collections/machines",
+            "eyebrow": "01 / MACHINERY"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "heading": "Keep things moving.",
+            "text": "<p>Find replacement components and consumables for your existing Hulme Martin sealer.</p>",
+            "bundled_image": "hm-detail-photo.png",
+            "link_label": "Find your spares",
+            "link": "/collections/spares",
+            "eyebrow": "02 / PARTS & CONSUMABLES"
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "heading": "Get expert help.",
+            "text": "<p>Advice, sample testing and technical support from people who understand your equipment.</p>",
+            "bundled_image": "hm-1000p.webp",
+            "link_label": "Speak to our team",
+            "link": "/pages/support",
+            "eyebrow": "03 / SPECIALIST SUPPORT"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "s5": {
+      "type": "hm-cta",
+      "settings": {
+        "heading": "The right machine.<br>Without the guesswork.",
+        "text": "<p>Not sure which sealer suits your packaging? Start with your material, pack size and working day. We’ll help narrow down the options.</p>",
+        "button_label": "Find the right sealer",
+        "button_link": "/pages/find-the-right-sealer",
+        "color_scheme": "scheme-2",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "s6": {
+      "type": "hm-featured",
+      "settings": {
+        "eyebrow": "Built around your working day",
+        "heading": "Meet the machines.",
+        "collection": "machines",
+        "columns": 3,
+        "limit": 3
+      }
+    },
+    "s7": {
+      "type": "hm-image-text",
+      "settings": {
+        "heading": "A fresh perspective<br>on vacuum packing.",
+        "text": "<p>For applications where the air needs to be removed before sealing, explore the Henkelman chamber vacuum range. From compact tabletop equipment to larger production requirements, the right specification starts with your product and pack.</p><p>We supply Henkelman equipment through Windsor Food Machinery. Speak to us about machine selection, configuration and the next step for your business.</p>",
+        "eyebrow": "Henkelman vacuum packaging",
+        "bundled_image": "vacuum-application.jpg",
+        "color_scheme": "scheme-2",
+        "image_position": "left",
+        "button_label": "Explore Henkelman",
+        "button_link": "/pages/henkelman"
+      }
+    },
+    "s8": {
+      "type": "hm-image-cards",
+      "settings": {
+        "heading": "Different products.<br>The same need for a reliable seal.",
+        "eyebrow": "Built around your application"
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "heading": "Food & beverage",
+            "text": "<p>Discuss the packaging, handling and sealing method for your food products.</p>",
+            "bundled_image": "boxer-42.webp",
+            "link_label": "Discuss food packaging",
+            "link": "/pages/find-the-right-sealer?application=food",
+            "eyebrow": ""
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "heading": "Industrial & manufacturing",
+            "text": "<p>Protect components, organise parts and support your packing process.</p>",
+            "bundled_image": "hm-3000-cd.webp",
+            "link_label": "Explore industrial applications",
+            "link": "/pages/find-the-right-sealer?application=industrial",
+            "eyebrow": ""
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "heading": "Retail & specialist work",
+            "text": "<p>From small batches to unusual materials, start with a practical conversation.</p>",
+            "bundled_image": "hm-1000p.webp",
+            "link_label": "Tell us about your application",
+            "link": "/pages/contact",
+            "eyebrow": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "s9": {
+      "type": "hm-image-text",
+      "settings": {
+        "heading": "British expertise.<br>A practical approach.",
+        "text": "<p>Hulme Martin has been part of Britain’s heat sealing industry since 1960. Our focus is simple: helping businesses choose suitable equipment and keep it working.</p><p>Bring us your material, your pack and the workflow you have in mind. We can discuss the options, sample testing and the support you need after the machine arrives.</p>",
+        "eyebrow": "About Hulme Martin",
+        "bundled_image": "hm-detail-photo.png",
+        "image_position": "right",
+        "button_label": "Get to know Hulme Martin",
+        "button_link": "/pages/about",
+        "color_scheme": "scheme-4"
+      }
+    }
+  },
+  "order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9"
+  ]
+}

@@ -1,0 +1,61 @@
+<section class="page-header color-{{ section.settings.hero_scheme }}"><div class="wrap"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">{{ 'interface.home' | t }}</a><span>/</span><span>{{ collection.title | escape }}</span></nav><div class="eyebrow">{{ section.settings.eyebrow | escape }}</div><h1>{{ collection.title | escape }}</h1>{% if collection.description != blank %}<div class="lead muted">{{ collection.description }}</div>{% else %}<p class="lead muted">{{ section.settings.intro }}</p>{% endif %}</div></section>
+<section class="section wrap" data-catalog-scope style="--product-columns:{{ section.settings.columns }}">{% paginate collection.products by section.settings.page_size %}
+<form method="get" class="filter-bar" style="margin-bottom:30px">{% for filter in collection.filters %}{% if filter.type == 'list' or filter.type == 'boolean' %}<label class="form-field">{{ filter.label | escape }}<select name="{{ filter.param_name }}"><option value="">{{ 'interface.all' | t }}</option>{% for value in filter.values %}<option value="{{ value.value | escape }}" {% if value.active %}selected{% endif %}>{{ value.label | escape }} ({{ value.count }})</option>{% endfor %}</select></label>{% endif %}{% endfor %}<label class="form-field">{{ 'interface.sort_by' | t }}<select name="sort_by">{% assign sort_by = collection.sort_by | default: collection.default_sort_by %}{% for option in collection.sort_options %}<option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}</select></label><button class="btn small" type="submit">{{ 'interface.apply_filters' | t }}</button><a class="text-link" href="{{ collection.url }}">{{ 'interface.clear_filters' | t }}</a></form>
+{% if collection.handle == 'spares' %}<div class="finder-band" style="display:block;margin-bottom:35px" id="spares-finder"><div class="eyebrow">{{ 'interface.find_spares_by_machine' | t }}</div><h2>{{ section.settings.spares_heading | escape }}</h2><p>{{ section.settings.spares_text | escape }}</p><label class="form-field" style="max-width:420px;margin-top:20px">{{ 'interface.machine_model' | t }}<select data-compatibility-select><option value="">{{ 'interface.all_models_on_this_page' | t }}</option>{% for tag in collection.all_tags %}{% assign prefix = tag | slice: 0, 6 %}{% if prefix == 'model:' %}<option value="{{ tag | remove_first: 'model:' | escape }}">{{ tag | remove_first: 'model:' | replace: '-', ' ' | upcase }}</option>{% endif %}{% endfor %}</select></label><p class="result-count" style="margin-top:15px" data-compatibility-count role="status">{{ collection.products.size }} products on this page</p><a class="text-link" href="{{ routes.root_url }}pages/contact?type=spares">{{ 'interface.need_help_identifying_a_part' | t }}</a></div>{% else %}<div class="catalog-top"><div class="filter-bar"><button class="filter-button active" data-filter="all" aria-pressed="true">{{ 'interface.all_on_this_page' | t }}</button><button class="filter-button" data-filter="impulse" aria-pressed="false">{{ 'interface.impulse' | t }}</button><button class="filter-button" data-filter="constant" aria-pressed="false">{{ 'interface.constant_heat' | t }}</button><button class="filter-button" data-filter="vacuum" aria-pressed="false">{{ 'interface.vacuum' | t }}</button></div><label class="search-box"><input type="search" data-catalog-search placeholder="Search this page" aria-label="Search machines on this page"></label></div><p class="result-count" data-result-count role="status"></p>{% endif %}
+<div class="product-grid">{% for p in collection.products %}{% render 'hm-product-card', p: p %}{% else %}<p>{{ 'interface.no_products_match_your_selection' | t }}<a class="text-link" href="{{ routes.root_url }}pages/contact">{{ 'interface.ask_our_team_for_help' | t }}</a></p>{% endfor %}</div><div class="empty-state" data-empty hidden><p>{{ 'interface.no_matching_machines_try_another_category_or_search_term' | t }}</p><button class="btn outline" data-reset-filters>{{ 'interface.reset_filters' | t }}</button></div>{% if paginate.pages > 1 %}<nav class="pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav><p class="muted" style="font-size:11px">{{ 'interface.quick_search_and_model_selection_apply_to_this_page_use_catalogue' | t }}</p>{% endif %}{% endpaginate %}</section>
+
+{% schema %}
+{
+  "name": "HM — Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Find the right equipment"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Fallback introduction",
+      "default": "<p>Explore the range, compare the details and ask us to help confirm the right choice for your application.</p>"
+    },
+    {
+      "type": "text",
+      "id": "spares_heading",
+      "label": "Spares finder heading",
+      "default": "Start with your machine."
+    },
+    {
+      "type": "text",
+      "id": "spares_text",
+      "label": "Spares finder explanation",
+      "default": "Only products tagged as compatible with the selected model are shown. Confirm the serial number and configuration if you are unsure."
+    },
+    {
+      "type": "range",
+      "id": "page_size",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Desktop columns",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "color_scheme",
+      "id": "hero_scheme",
+      "label": "Hero colour scheme",
+      "default": "scheme-2"
+    }
+  ]
+}
+{% endschema %}

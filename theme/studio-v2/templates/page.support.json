@@ -1,0 +1,187 @@
+{
+  "sections": {
+    "s1": {
+      "type": "hm-hero",
+      "settings": {
+        "heading": "Keep your equipment<br>working at its best.",
+        "text": "<p>From choosing a machine to finding a replacement part, our support starts with the details of your application. Tell us what you’re working with and what you need to achieve.</p>",
+        "eyebrow": "Technical support",
+        "bundled_image": "hm-detail-photo.png",
+        "height": 520,
+        "heading_size": 60,
+        "button_label": "Request technical help",
+        "button_link": "/pages/contact?type=support",
+        "secondary_label": "Find spares",
+        "secondary_link": "/collections/spares"
+      }
+    },
+    "s2": {
+      "type": "hm-image-cards",
+      "settings": {
+        "heading": "Practical help.<br>From the first question onwards.",
+        "eyebrow": "Support built around you"
+      },
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "heading": "Application advice & testing.",
+            "text": "<p>Discuss your packaging material and arrange sample testing to understand which sealing method and configuration could suit your application.</p>",
+            "bundled_image": "hm-305-ctd-large.webp",
+            "link_label": "Discuss sample testing",
+            "link": "/pages/contact?type=support",
+            "eyebrow": ""
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "heading": "Machine demonstrations.",
+            "text": "<p>Factory and video demonstrations can be arranged. Tell us about your application so we can discuss a useful demonstration and any samples required.</p>",
+            "bundled_image": "hm-3000-cd.webp",
+            "link_label": "Ask about a demonstration",
+            "link": "/pages/contact?type=support",
+            "eyebrow": ""
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "heading": "Servicing & replacement parts.",
+            "text": "<p>Share the model, serial number and symptoms. We can discuss telephone advice, replacement components and available service options.</p>",
+            "bundled_image": "hm-detail-photo.png",
+            "link_label": "Ask about your machine",
+            "link": "/pages/contact?type=support",
+            "eyebrow": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "s3": {
+      "type": "hm-image-text",
+      "settings": {
+        "heading": "A few details help us<br>give you a useful answer.",
+        "text": "<p>When you contact us, include the machine model and serial number, the material you are sealing and its thickness if known. Tell us your current settings, what the seal looks like and when the problem started.</p><p>Clear photographs of the machine and the seal can help explain the issue. Contact the team first to agree how to share them and whether a sample test or further assessment is appropriate.</p>",
+        "eyebrow": "Start with your machine",
+        "bundled_image": "hm-1000p.webp",
+        "image_fit": "contain",
+        "image_position": "right",
+        "color_scheme": "scheme-4",
+        "button_label": "Send a technical enquiry",
+        "button_link": "/pages/contact?type=support"
+      }
+    },
+    "s4": {
+      "type": "hm-downloads",
+      "settings": {
+        "eyebrow": "The detail, to hand",
+        "heading": "Product literature.",
+        "anchor": "downloads"
+      },
+      "blocks": {
+        "b1": {
+          "type": "download",
+          "settings": {
+            "heading": "HM 3000 CD",
+            "text": "Original manufacturer specification · PDF",
+            "bundled_file": "hm-3000-cd.pdf"
+          }
+        },
+        "b2": {
+          "type": "download",
+          "settings": {
+            "heading": "HM 1000P",
+            "text": "Original manufacturer specification · PDF",
+            "bundled_file": "hm-1000p.pdf"
+          }
+        },
+        "b3": {
+          "type": "download",
+          "settings": {
+            "heading": "HM 6500 DL",
+            "text": "Original manufacturer specification · PDF",
+            "bundled_file": "hm-6500-dl.pdf"
+          }
+        },
+        "b4": {
+          "type": "download",
+          "settings": {
+            "heading": "HM 305 CTD",
+            "text": "Original manufacturer specification · PDF",
+            "bundled_file": "hm-305-ctd.pdf"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "s5": {
+      "type": "hm-faq",
+      "settings": {
+        "heading": "Support, explained.",
+        "text": "<p>Useful answers before you contact our team.</p>",
+        "border_top": true
+      },
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Can you test my packaging material?",
+            "answer": "<p>Yes. Contact Hulme Martin to arrange sample testing at the factory. The team can discuss the result and share photographs or video, helping you assess the proposed sealing method before choosing a machine.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I see a machine demonstrated?",
+            "answer": "<p>Factory and video demonstrations can be arranged. Tell us which application you have in mind so the team can discuss a useful demonstration and any samples required.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer servicing or repairs?",
+            "answer": "<p>Contact the team with your model, serial number and a description of the issue. Telephone advice may help first. On-site engineering support can be discussed, subject to availability and a quotation.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "How quickly can equipment or spares arrive?",
+            "answer": "<p>Availability and delivery timing depend on the product, stock and courier arrangements. Ask for a current lead time when requesting a quotation; avoid scheduling production around an unconfirmed delivery date.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "What should I include in a technical enquiry?",
+            "answer": "<p>Include the model and serial number, the packaging material and its thickness if known, your current settings, the symptom and when it started. Clear photographs of the machine and the seal can help the team understand the problem.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    }
+  },
+  "order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+  ]
+}

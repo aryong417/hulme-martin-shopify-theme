@@ -1,0 +1,57 @@
+{
+  "sections": {
+    "s1": {
+      "type": "hm-product",
+      "settings": {
+        "padding_top": 48
+      },
+      "blocks": {
+        "b1": {
+          "type": "title",
+          "settings": {}
+        },
+        "b2": {
+          "type": "description",
+          "settings": {}
+        },
+        "b3": {
+          "type": "highlights",
+          "settings": {}
+        },
+        "b4": {
+          "type": "purchase",
+          "settings": {}
+        },
+        "b5": {
+          "type": "datasheet",
+          "settings": {}
+        },
+        "b6": {
+          "type": "specifications",
+          "settings": {}
+        },
+        "b7": {
+          "type": "applications",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7"
+      ]
+    },
+    "s2": {
+      "type": "hm-related-spares",
+      "settings": {}
+    }
+  },
+  "order": [
+    "s1",
+    "s2"
+  ]
+}

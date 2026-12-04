@@ -1,0 +1,269 @@
+{%- comment -%}MERIDIAN collection — per-section settings{%- endcomment -%}
+<div class="m-commerce m-commerce--collection{% if section.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if section.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if section.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}" {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %} style="--mc-inner:{% if section.settings.inner_width > 0 %}{{ section.settings.inner_width }}px{% else %}none{% endif %};--mc-pt:{{ section.settings.padding_top }}px;--mc-pb:{{ section.settings.padding_bottom }}px;--mc-px:{{ section.settings.padding_side }}px;--mc-bg:{{ section.settings.bg_color }};--mc-fg:{{ section.settings.text_color }};">
+<div class="m-commerce__inner">
+<header class="m-commerce__heading"><p class="m-commerce__eyebrow">{{ 'meridian.commerce.catalogue' | t }}</p><h1>{{ collection.title | escape }}</h1>{% if section.settings.show_description and collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif %}</header>
+{% paginate collection.products by section.settings.page_size %}
+  <div class="m-commerce__catalogue">
+  {% if section.settings.show_filters and collection.filters.size > 0 %}
+  <aside class="m-commerce__filters" aria-label="{{ 'meridian.commerce.filters' | t }}">
+    <form action="{{ collection.url }}" method="get" data-meridian-filters>
+      {% if collection.sort_by != blank %}<input type="hidden" name="sort_by" value="{{ collection.sort_by | escape }}">{% endif %}
+      {% for filter in collection.filters %}
+        <details class="m-commerce__disclosure" open><summary>{{ filter.label | escape }}</summary>
+        {% case filter.type %}
+        {% when 'price_range' %}
+          <label>{{ 'meridian.commerce.min_price' | t }}<input type="number" name="{{ filter.min_value.param_name }}" value="{% if filter.min_value.value %}{{ filter.min_value.value | money_without_currency | replace: ',', '' }}{% endif %}" min="0" step="0.01" placeholder="0"></label>
+          <label>{{ 'meridian.commerce.max_price' | t }}<input type="number" name="{{ filter.max_value.param_name }}" value="{% if filter.max_value.value %}{{ filter.max_value.value | money_without_currency | replace: ',', '' }}{% endif %}" min="0" step="0.01" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"></label>
+        {% else %}
+          {% for value in filter.values %}
+            <label class="m-commerce__filter-choice"><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}> <span>{{ value.label | escape }} ({{ value.count }})</span></label>
+          {% endfor %}
+        {% endcase %}
+        </details>
+      {% endfor %}
+      <button type="submit" class="m-commerce__button">{{ 'meridian.commerce.apply_filters' | t }}</button>
+      <a class="m-commerce__text-link" href="{{ collection.url }}">{{ 'meridian.commerce.clear_filters' | t }}</a>
+    </form>
+  </aside>
+  {% endif %}
+  <div class="m-commerce__results">
+    <form class="m-commerce__toolbar" action="{{ collection.url }}" method="get">
+      <span>{{ 'meridian.commerce.product_count' | t: count: collection.products_count }}</span>
+      {% if section.settings.show_sort %}
+      <label>{{ 'meridian.commerce.sort' | t }}
+        <select name="sort_by" data-meridian-sort>
+          {% assign m_sort = collection.sort_by | default: collection.default_sort_by %}
+          {% for option in collection.sort_options %}<option value="{{ option.value | escape }}" {% if m_sort == option.value %}selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      {% for filter in collection.filters %}
+        {% if filter.type == 'price_range' %}
+          {% if filter.min_value.value != blank %}<input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}">{% endif %}
+          {% if filter.max_value.value != blank %}<input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}">{% endif %}
+        {% else %}{% for active in filter.active_values %}<input type="hidden" name="{{ active.param_name }}" value="{{ active.value | escape }}">{% endfor %}{% endif %}
+      {% endfor %}
+    </form>
+    {% if collection.products.size > 0 %}
+    <div class="m-commerce__grid m-commerce__grid--{{ section.settings.columns_desktop }}" style="--mc-col-tablet:{{ section.settings.columns_tablet }};--mc-col-mobile:{{ section.settings.columns_mobile }};">
+      {% for item in collection.products %}{% render 'product-card', product: item, show_image: true, show_price: section.settings.show_prices, show_spec: section.settings.show_specs, commerce_override: section.settings.commerce_mode %}{% endfor %}
+    </div>
+    {% else %}<p>{{ 'meridian.commerce.no_products' | t }}</p>{% endif %}
+    {% if paginate.pages > 1 %}<nav class="m-commerce__pagination" aria-label="{{ 'meridian.commerce.pagination' | t }}">{{ paginate | default_pagination }}</nav>{% endif %}
+  </div></div>
+{% endpaginate %}
+  {% content_for 'blocks' %}
+</div></div>
+{% if section.settings.advanced_css != blank %}<style>#shopify-section-{{ section.id }} .m-commerce { {{ section.settings.advanced_css }} }</style>{% endif %}
+{% schema %}
+{
+  "name": "t:sections.main_collection.name",
+  "tag": "section",
+  "class": "m-commerce-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:sections.main_collection.settings.show_description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "t:sections.main_collection.settings.show_filters",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "t:sections.main_collection.settings.show_sort",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_prices",
+      "label": "t:sections.main_collection.settings.show_prices",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_specs",
+      "label": "t:sections.main_collection.settings.show_specs",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "commerce_mode",
+      "label": "t:sections.main_collection.settings.commerce_mode",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "t:sections.main_collection.options.commerce_mode.inherit"
+        },
+        {
+          "value": "cart",
+          "label": "t:sections.main_collection.options.commerce_mode.cart"
+        },
+        {
+          "value": "quote",
+          "label": "t:sections.main_collection.options.commerce_mode.quote"
+        },
+        {
+          "value": "both",
+          "label": "t:sections.main_collection.options.commerce_mode.both"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
+      "id": "page_size",
+      "label": "t:sections.main_collection.settings.page_size",
+      "options": [
+        {
+          "value": "12",
+          "label": "t:sections.main_collection.options.page_size.12"
+        },
+        {
+          "value": "24",
+          "label": "t:sections.main_collection.options.page_size.24"
+        },
+        {
+          "value": "36",
+          "label": "t:sections.main_collection.options.page_size.36"
+        },
+        {
+          "value": "48",
+          "label": "t:sections.main_collection.options.page_size.48"
+        }
+      ],
+      "default": "24"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:sections.main_collection.settings.columns_desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "t:sections.main_collection.settings.columns_tablet",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "t:sections.main_collection.settings.columns_mobile",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:sections.main_collection.settings.anchor_id"
+    },
+    {
+      "type": "range",
+      "id": "inner_width",
+      "label": "t:sections.main_collection.settings.inner_width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "default": 1380,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.main_collection.settings.padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 88,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.main_collection.settings.padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 88,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_side",
+      "label": "t:sections.main_collection.settings.padding_side",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 44,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:sections.main_collection.settings.bg_color",
+      "default": "#F7F7F4"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.main_collection.settings.text_color",
+      "default": "#142033"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:sections.main_collection.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:sections.main_collection.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:sections.main_collection.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:sections.main_collection.settings.custom_class"
+    },
+    {
+      "type": "textarea",
+      "id": "advanced_css",
+      "label": "t:sections.main_collection.settings.custom_css"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection catalogue"
+    }
+  ]
+}
+{% endschema %}

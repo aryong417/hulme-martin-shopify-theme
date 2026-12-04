@@ -1,0 +1,245 @@
+<section id="{% if section.settings.anchor != blank %}{{ section.settings.anchor | handleize }}{% else %}hm-{{ section.id }}{% endif %}" class="hm-section color-{{ section.settings.color_scheme }}{% if section.settings.border_top %} hm-divider{% endif %}" style="--pt:{{ section.settings.padding_top }}px;--pb:{{ section.settings.padding_bottom }}px;--mp:{{ section.settings.mobile_padding }}px"><div class="hm-container hm-width-{{ section.settings.width }}"><div class="hm-split hm-split-{{ section.settings.image_position }}" style="--split-ratio:{{ section.settings.image_width }}%;--media-height:{{ section.settings.image_height }}px"><div class="hm-split-media">{% render 'hm-image', image: section.settings.image, mobile_image: section.settings.mobile_image, fallback: section.settings.bundled_image, fit: section.settings.image_fit, alt: section.settings.image_alt, loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw' %}{% if section.settings.caption != blank %}<span class="hm-photo-caption">{{ section.settings.caption | escape }}</span>{% endif %}</div><div class="hm-split-copy">{% if section.settings.eyebrow != blank %}<p class="hm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}{% if section.settings.heading != blank %}<h2 class="hm-title">{{ section.settings.heading }}</h2>{% endif %}<div class="hm-rte">{{ section.settings.text }}</div><div class="hm-actions">{% if section.settings.button_label != blank and section.settings.button_link != blank %}<a class="hm-button" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}{% if section.settings.secondary_label != blank and section.settings.secondary_link != blank %}<a class="hm-button hm-button-outline" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label | escape }} <span aria-hidden="true">→</span></a>{% endif %}</div></div></div></div></section>
+{% schema %}
+{
+  "name": "HM — Image & text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built around your working day."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Tell us about your material, pack size and production process. We can help you understand the options and discuss the next step.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary button label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image (optional)"
+    },
+    {
+      "type": "select",
+      "id": "bundled_image",
+      "label": "Bundled image",
+      "options": [
+        {
+          "value": "none",
+          "label": "No bundled image"
+        },
+        {
+          "value": "hm-3000-cd.webp",
+          "label": "HM 3000 CD"
+        },
+        {
+          "value": "hm-1000p.webp",
+          "label": "HM 1000P"
+        },
+        {
+          "value": "hm-6500-dl.webp",
+          "label": "HM 6500 DL"
+        },
+        {
+          "value": "hm-305-ctd-large.webp",
+          "label": "HM 305 CTD"
+        },
+        {
+          "value": "boxer-42.webp",
+          "label": "Henkelman Boxer 42"
+        },
+        {
+          "value": "jumbo-35.webp",
+          "label": "Henkelman Jumbo 35"
+        },
+        {
+          "value": "hm-hero-photo.webp",
+          "label": "HM machinery photograph"
+        },
+        {
+          "value": "hm-detail-photo.png",
+          "label": "HM machine detail"
+        },
+        {
+          "value": "hm-support-photo.webp",
+          "label": "HM support photograph"
+        },
+        {
+          "value": "vacuum-application.jpg",
+          "label": "Vacuum packaging application"
+        }
+      ],
+      "default": "hm-detail-photo.png"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "Fill / crop"
+        },
+        {
+          "value": "contain",
+          "label": "Fit entire image"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image description"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Photo caption"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "image_width",
+      "label": "Image column width",
+      "min": 35,
+      "max": 65,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Image minimum height",
+      "min": 280,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "default": 480
+    },
+    {
+      "type": "header",
+      "content": "Layout & appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Colour scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Content width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "wide",
+          "label": "Wide / centred"
+        },
+        {
+          "value": "reading",
+          "label": "Reading width"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom space",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding",
+      "label": "Mobile vertical space",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "border_top",
+      "label": "Top divider",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section anchor (no spaces)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "HM — Image & text"
+    }
+  ]
+}
+{% endschema %}

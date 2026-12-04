@@ -1,0 +1,16 @@
+{% unless settings.commerce_mode == 'quote' %}
+<dialog class="m-cart-drawer" id="MeridianCartDrawer" data-meridian-dialog="cart" aria-labelledby="MeridianCartDrawerTitle">
+  <div class="m-cart-drawer__panel">
+    <div class="m-cart-drawer__heading"><h2 id="MeridianCartDrawerTitle">{{ 'cart.title' | t }}</h2><button type="button" class="m-cart-drawer__close" data-meridian-cart-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
+    <p class="m-commerce__notice" data-meridian-cart-error aria-live="assertive" hidden></p>
+    <div class="m-cart-drawer__items" data-meridian-cart-items aria-live="polite"><p>{{ 'accessibility.loading' | t }}</p></div>
+    <div class="m-cart-drawer__footer">
+      {% if section.settings.enable_note %}<form data-meridian-cart-note-form><label for="MeridianDrawerNote">{{ 'cart.note' | t }}</label><textarea id="MeridianDrawerNote" name="note" rows="2" data-meridian-cart-note></textarea><button type="submit" class="m-commerce__text-link">{{ 'meridian.commerce.save_note' | t }}</button></form>{% endif %}
+      {% if section.settings.enable_free_shipping and section.settings.free_shipping_threshold > 0 %}<div class="m-cart-drawer__shipping" data-meridian-free-shipping data-threshold="{{ section.settings.free_shipping_threshold | times: 100 }}" aria-live="polite"></div>{% endif %}
+      <div class="m-cart-drawer__subtotal"><span>{{ 'cart.subtotal' | t }}</span><strong data-meridian-cart-subtotal></strong></div>
+      <small>{{ 'meridian.commerce.taxes_shipping' | t }}</small>
+      <div class="m-cart-drawer__actions"><a href="{{ routes.cart_url }}" class="m-commerce__button m-commerce__button--outline">{{ 'meridian.commerce.view_cart' | t }}</a><form method="post" action="{{ routes.cart_url }}" class="m-cart-drawer__checkout-form"><button name="checkout" type="submit" class="m-commerce__button" data-meridian-checkout>{{ 'cart.checkout' | t }}</button></form></div>
+    </div>
+  </div>
+</dialog>
+{% endunless %}

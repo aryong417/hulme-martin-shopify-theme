@@ -1,0 +1,14 @@
+<dialog class="m-search-dialog" id="MeridianSearchDialog" aria-label="{{ 'general.search' | t }}" data-meridian-dialog="search" data-panel-layout="{{ settings.search_panel_layout }}" style="--ms-overlay:{{ settings.search_overlay_color.red }},{{ settings.search_overlay_color.green }},{{ settings.search_overlay_color.blue }};--ms-opacity:{{ settings.search_overlay_opacity | divided_by: 100.0 }};--ms-panel-bg:{{ settings.search_panel_bg }};--ms-panel-width:{{ settings.search_panel_width }}px;--ms-input-ink:{{ settings.search_input_color }};--ms-placeholder:{{ settings.search_placeholder_color }};--ms-row-hover:{{ settings.search_suggestion_hover }};">
+  <div class="m-search-dialog__panel" role="document">
+    <form action="{{ routes.search_url }}" method="get" role="search" data-meridian-search-form>
+      <div class="m-search-dialog__inputrow">
+        <label class="m-visually-hidden" for="MeridianSearchInput">{{ 'general.search' | t }}</label>
+        <input id="MeridianSearchInput" class="m-search-dialog__input" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{{ 'general.search_placeholder' | t }}" data-meridian-search-input aria-controls="MeridianSearchSuggestions" aria-autocomplete="list" aria-expanded="false">
+        <input type="hidden" name="type" value="product,page,article,collection">
+        <button class="m-search-dialog__submit" type="submit" aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button>
+        <button class="m-search-dialog__close" type="button" data-meridian-search-close aria-label="{{ 'accessibility.close_search' | t }}">{% render 'icon', name: 'close' %}</button>
+      </div>
+    </form>
+    <div id="MeridianSearchSuggestions" class="m-search-dialog__results" data-meridian-search-suggestions data-limit="{{ settings.search_result_limit }}" role="region" aria-live="polite" aria-label="{{ 'accessibility.search_results' | t }}" hidden></div>
+  </div>
+</dialog>

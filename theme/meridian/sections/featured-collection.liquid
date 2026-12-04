@@ -1,0 +1,409 @@
+{%- liquid
+ assign m_background = section.settings.background_color
+ if section.settings.background_type == 'gradient'
+   assign m_background = section.settings.background_gradient
+ endif
+-%}
+<section class="m-home-band m-home-featured{% if section.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if section.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if section.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if section.settings.entrance_animation != 'none' %} m-animate{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"{% if section.settings.anchor_id != blank %} id="{{ section.settings.anchor_id | handleize }}"{% endif %} data-m-animation="{{ section.settings.entrance_animation | replace: '_', '-' }}" data-animation-trigger="{{ section.settings.animation_trigger }}" data-shadow="{{ section.settings.shadow }}" style="--mh-background:{{ m_background }};--mh-ink:{{ section.settings.text_color }};--mh-max:{% if section.settings.inner_max_width > 0 %}{{ section.settings.inner_max_width }}px{% else %}none{% endif %};--mh-pt:{{ section.settings.padding_top }}px;--mh-pr:{{ section.settings.padding_right }}px;--mh-pb:{{ section.settings.padding_bottom }}px;--mh-pl:{{ section.settings.padding_left }}px;--mh-mt:{{ section.settings.margin_top }}px;--mh-mb:{{ section.settings.margin_bottom }}px;--m-anim-duration:{{ section.settings.animation_duration }}ms;--m-anim-delay:{{ section.settings.animation_delay }}ms;">
+<div class="m-home-band__inner">
+{% content_for 'blocks' %}
+{%- assign m_featured = section.settings.collection -%}
+{% if m_featured == blank %}{% assign m_featured = collections['heat-sealers'] %}{% endif %}
+{% if m_featured != blank and m_featured.products_count > 0 %}
+  <div class="m-home-product-grid" style="--m-prod-cols:{{ section.settings.columns_desktop }};--m-prod-cols-mobile:{{ section.settings.columns_mobile }}">
+  {% for m_product in m_featured.products limit: section.settings.product_limit %}
+    {% render 'product-card', product: m_product, show_image: true, show_vendor: section.settings.show_vendor, show_spec: section.settings.show_short_spec, show_price: section.settings.show_prices, commerce_override: section.settings.commerce_override, quote_label: section.settings.quote_label %}
+  {% endfor %}
+  </div>
+  <a class="m-home-more" href="{{ m_featured.url }}">{{ 'meridian.homepage.see_all' | t }} <span aria-hidden="true">↗</span></a>
+{% elsif request.design_mode or section.settings.hide_empty == false %}
+  <div class="m-home-placeholder" role="note"><span aria-hidden="true">◌</span><p>{{ 'meridian.homepage.featured_empty' | t }}</p><a href="/collections/heat-sealers">{{ 'meridian.homepage.view_collection' | t }} ↗</a></div>
+{% endif %}
+</div>
+</section>
+{% if section.settings.advanced_css != blank %}
+<style>#shopify-section-{{ section.id }} .m-home-band { {{ section.settings.advanced_css }} }</style>
+{% endif %}
+{% schema %}
+{
+  "name": "t:sections.featured-collection.name",
+  "tag": "div",
+  "class": "m-band-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:sections.featured-collection.settings.anchor_id"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "t:sections.featured-collection.settings.background_type",
+      "options": [
+        {
+          "value": "solid",
+          "label": "t:sections.featured-collection.options.solid"
+        },
+        {
+          "value": "gradient",
+          "label": "t:sections.featured-collection.options.gradient"
+        }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.featured-collection.settings.background_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:sections.featured-collection.settings.background_gradient",
+      "default": "linear-gradient(105deg, #07182C 0%, #164C79 100%)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:sections.featured-collection.settings.text_color",
+      "default": "#142033"
+    },
+    {
+      "type": "range",
+      "id": "inner_max_width",
+      "label": "t:sections.featured-collection.settings.inner_max_width",
+      "min": 0,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1460
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.featured-collection.settings.padding_top",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 112
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "t:sections.featured-collection.settings.padding_right",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.featured-collection.settings.padding_bottom",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 112
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "t:sections.featured-collection.settings.padding_left",
+      "min": 0,
+      "max": 240,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:sections.featured-collection.settings.margin_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:sections.featured-collection.settings.margin_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "shadow",
+      "label": "t:sections.featured-collection.settings.shadow",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.featured-collection.options.none"
+        },
+        {
+          "value": "soft",
+          "label": "t:sections.featured-collection.options.soft"
+        },
+        {
+          "value": "strong",
+          "label": "t:sections.featured-collection.options.strong"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:sections.featured-collection.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:sections.featured-collection.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:sections.featured-collection.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "t:sections.featured-collection.settings.entrance_animation",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.featured-collection.options.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:sections.featured-collection.options.fade"
+        },
+        {
+          "value": "fade_up",
+          "label": "t:sections.featured-collection.options.fade_up"
+        },
+        {
+          "value": "slide_left",
+          "label": "t:sections.featured-collection.options.slide_left"
+        },
+        {
+          "value": "zoom",
+          "label": "t:sections.featured-collection.options.zoom"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "animation_trigger",
+      "label": "t:sections.featured-collection.settings.animation_trigger",
+      "options": [
+        {
+          "value": "load",
+          "label": "t:sections.featured-collection.options.load"
+        },
+        {
+          "value": "scroll",
+          "label": "t:sections.featured-collection.options.scroll"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "t:sections.featured-collection.settings.animation_duration",
+      "min": 100,
+      "max": 1500,
+      "step": 50,
+      "unit": "ms",
+      "default": 650
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "t:sections.featured-collection.settings.animation_delay",
+      "min": 0,
+      "max": 1200,
+      "step": 50,
+      "unit": "ms",
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:sections.featured-collection.settings.custom_class"
+    },
+    {
+      "type": "textarea",
+      "id": "advanced_css",
+      "label": "t:sections.featured-collection.settings.custom_css"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.featured-collection.settings.collection"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "t:sections.featured-collection.settings.product_limit",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:sections.featured-collection.settings.columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "t:sections.featured-collection.settings.columns_mobile",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:sections.featured-collection.settings.show_vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_short_spec",
+      "label": "t:sections.featured-collection.settings.show_short_spec",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_prices",
+      "label": "t:sections.featured-collection.settings.show_prices",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "commerce_override",
+      "label": "t:sections.featured-collection.settings.commerce_override",
+      "options": [
+        {
+          "value": "inherit",
+          "label": "t:sections.featured-collection.options.inherit"
+        },
+        {
+          "value": "cart",
+          "label": "t:sections.featured-collection.options.cart"
+        },
+        {
+          "value": "quote",
+          "label": "t:sections.featured-collection.options.quote"
+        },
+        {
+          "value": "both",
+          "label": "t:sections.featured-collection.options.both"
+        }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "text",
+      "id": "quote_label",
+      "label": "t:sections.featured-collection.settings.quote_label",
+      "default": "Request a Quote"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_empty",
+      "label": "t:sections.featured-collection.settings.hide_empty",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured-collection.presets.default",
+      "settings": {
+        "collection": "heat-sealers"
+      },
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "layout_mode": "column",
+            "gap_desktop": 18,
+            "gap_mobile": 14,
+            "custom_class": "m-home-section-head"
+          },
+          "blocks": [
+            {
+              "type": "eyebrow",
+              "settings": {
+                "text": "OUR EQUIPMENT",
+                "text_color": "#4F98C5",
+                "rule_color": "#4F98C5",
+                "leading_rule": true,
+                "font_size_desktop": 12,
+                "letter_spacing": 2
+              }
+            },
+            {
+              "type": "heading",
+              "settings": {
+                "heading_tag": "h2",
+                "heading": "Precision machinery. <em>Proven performance.</em>",
+                "font_size_desktop": 50,
+                "font_size_tablet": 46,
+                "font_size_mobile": 34,
+                "font_weight": "600",
+                "text_color": "#142033",
+                "line_height": 115,
+                "letter_spacing": -1,
+                "custom_class": ""
+              }
+            },
+            {
+              "type": "text",
+              "settings": {
+                "text": "<p>Discover heat sealers engineered for dependable industrial use. For specialist requirements, our team can help you choose.</p>",
+                "font_size_desktop": 16,
+                "font_size_mobile": 14,
+                "line_height": 170,
+                "font_weight": "400",
+                "text_color": "#677580",
+                "custom_class": ""
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

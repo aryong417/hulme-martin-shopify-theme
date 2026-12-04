@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "s1": {
+      "type": "hm-hero",
+      "settings": {
+        "heading": "Tell us what you<br>need to seal.",
+        "text": "<p>A new machine, a replacement part or a technical question. Share a few details and we can help you take the next step.</p>",
+        "eyebrow": "Contact / Request a quote",
+        "bundled_image": "hm-detail-photo.png",
+        "height": 420,
+        "heading_size": 58
+      }
+    },
+    "s2": {
+      "type": "hm-contact",
+      "settings": {}
+    }
+  },
+  "order": [
+    "s1",
+    "s2"
+  ]
+}

@@ -1,0 +1,525 @@
+<div class="m-custom{% if section.settings.hide_on_desktop %} m-hide-desktop{% endif %}{% if section.settings.hide_on_tablet %} m-hide-tablet{% endif %}{% if section.settings.hide_on_mobile %} m-hide-mobile{% endif %}{% if section.settings.entrance_animation != 'none' %} m-animate{% endif %}{% if section.settings.custom_class != blank %} {{ section.settings.custom_class | escape }}{% endif %}"
+  {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
+  data-layout-desktop="{{ section.settings.layout_mode }}" data-layout-tablet="{{ section.settings.layout_tablet }}" data-layout-mobile="{{ section.settings.layout_mobile }}" data-m-animation="{{ section.settings.entrance_animation }}" data-animation-trigger="{{ section.settings.animation_trigger }}"
+  style="--mc-bg:{% if section.settings.background_type == 'solid' %}{{ section.settings.background_color }}{% elsif section.settings.background_type == 'gradient' %}{{ section.settings.background_gradient }}{% else %}transparent{% endif %};--mc-max:{% if section.settings.inner_max_width > 0 %}{{ section.settings.inner_max_width }}px{% else %}none{% endif %};--mc-min:{{ section.settings.min_height }}px;--mc-pt:{{ section.settings.padding_top }}px;--mc-pr:{{ section.settings.padding_right }}px;--mc-pb:{{ section.settings.padding_bottom }}px;--mc-pl:{{ section.settings.padding_left }}px;--mc-mt:{{ section.settings.margin_top }}px;--mc-mb:{{ section.settings.margin_bottom }}px;--mc-cols-d:{{ section.settings.columns_desktop }};--mc-cols-t:{{ section.settings.columns_tablet }};--mc-cols-m:{{ section.settings.columns_mobile }};--mc-gap-d:{{ section.settings.gap_desktop }}px;--mc-gap-m:{{ section.settings.gap_mobile }}px;--mc-justify:{{ section.settings.horizontal_align }};--mc-align:{{ section.settings.vertical_align }};--mc-fit:{{ section.settings.background_fit }};--mc-focal:{{ section.settings.background_focal_x }}% {{ section.settings.background_focal_y }}%;--mc-overlay:{% if section.settings.overlay_type == 'solid' %}{{ section.settings.overlay_color }}{% else %}{{ section.settings.overlay_gradient }}{% endif %};--mc-overlay-opacity:{% if section.settings.overlay_type == 'none' %}0{% else %}{{ section.settings.overlay_opacity | divided_by: 100.0 }}{% endif %};--m-anim-duration:{{ section.settings.animation_duration }}ms;--m-anim-delay:{{ section.settings.animation_delay }}ms;">
+  <div class="m-custom__media" aria-hidden="true">
+  {%- if section.settings.background_type == 'image' and section.settings.background_image != blank -%}
+    {{ section.settings.background_image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 2400', sizes: '100vw', loading: 'lazy' }}
+  {%- elsif section.settings.background_type == 'video' and section.settings.background_video != blank -%}
+    {{ section.settings.background_video | video_tag: autoplay: true, muted: true, loop: true, playsinline: true, controls: false, class: 'm-custom__background-video' }}
+  {%- endif -%}
+  </div>
+  <div class="m-custom__overlay" aria-hidden="true"></div>
+  <div class="m-custom__container" data-meridian-builder-container>{% content_for 'blocks' %}</div>
+</div>
+{% if section.settings.advanced_css != blank %}<style>#shopify-section-{{ section.id }} .m-custom { {{ section.settings.advanced_css }} }</style>{% endif %}
+{% schema %}
+{
+  "name": "t:sections.custom_section.name",
+  "tag": "section",
+  "class": "m-custom-section",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.custom_section.headers.header_0"
+    },
+    {
+      "type": "select",
+      "id": "layout_mode",
+      "label": "t:sections.custom_section.settings.layout_mode",
+      "options": [
+        {
+          "value": "row",
+          "label": "t:sections.custom_section.options.layout_mode.row"
+        },
+        {
+          "value": "column",
+          "label": "t:sections.custom_section.options.layout_mode.column"
+        },
+        {
+          "value": "grid",
+          "label": "t:sections.custom_section.options.layout_mode.grid"
+        }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "select",
+      "id": "layout_tablet",
+      "label": "t:sections.custom_section.settings.layout_tablet",
+      "options": [
+        {
+          "value": "row",
+          "label": "t:sections.custom_section.options.layout_tablet.row"
+        },
+        {
+          "value": "column",
+          "label": "t:sections.custom_section.options.layout_tablet.column"
+        },
+        {
+          "value": "grid",
+          "label": "t:sections.custom_section.options.layout_tablet.grid"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "select",
+      "id": "layout_mobile",
+      "label": "t:sections.custom_section.settings.layout_mobile",
+      "options": [
+        {
+          "value": "row",
+          "label": "t:sections.custom_section.options.layout_mobile.row"
+        },
+        {
+          "value": "column",
+          "label": "t:sections.custom_section.options.layout_mobile.column"
+        },
+        {
+          "value": "grid",
+          "label": "t:sections.custom_section.options.layout_mobile.grid"
+        }
+      ],
+      "default": "column"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:sections.custom_section.settings.columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "t:sections.custom_section.settings.columns_tablet",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "t:sections.custom_section.settings.columns_mobile",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "gap_desktop",
+      "label": "t:sections.custom_section.settings.gap_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "label": "t:sections.custom_section.settings.gap_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_align",
+      "label": "t:sections.custom_section.settings.horizontal_align",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.custom_section.options.horizontal_align.start"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.custom_section.options.horizontal_align.center"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.custom_section.options.horizontal_align.end"
+        },
+        {
+          "value": "space-between",
+          "label": "t:sections.custom_section.options.horizontal_align.space-between"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "select",
+      "id": "vertical_align",
+      "label": "t:sections.custom_section.settings.vertical_align",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.custom_section.options.vertical_align.start"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.custom_section.options.vertical_align.center"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.custom_section.options.vertical_align.end"
+        },
+        {
+          "value": "stretch",
+          "label": "t:sections.custom_section.options.vertical_align.stretch"
+        }
+      ],
+      "default": "stretch"
+    },
+    {
+      "type": "range",
+      "id": "inner_max_width",
+      "label": "t:sections.custom_section.settings.inner_max_width",
+      "min": 0,
+      "max": 1800,
+      "step": 20,
+      "default": 1460,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "t:sections.custom_section.settings.min_height",
+      "min": 0,
+      "max": 1000,
+      "step": 20,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.custom_section.headers.header_1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:sections.custom_section.settings.padding_top",
+      "min": 0,
+      "max": 300,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "t:sections.custom_section.settings.padding_right",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 52,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:sections.custom_section.settings.padding_bottom",
+      "min": 0,
+      "max": 300,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "t:sections.custom_section.settings.padding_left",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 52,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "label": "t:sections.custom_section.settings.margin_top",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "label": "t:sections.custom_section.settings.margin_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.custom_section.headers.header_2"
+    },
+    {
+      "type": "select",
+      "id": "background_type",
+      "label": "t:sections.custom_section.settings.background_type",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.custom_section.options.background_type.none"
+        },
+        {
+          "value": "solid",
+          "label": "t:sections.custom_section.options.background_type.solid"
+        },
+        {
+          "value": "gradient",
+          "label": "t:sections.custom_section.options.background_type.gradient"
+        },
+        {
+          "value": "image",
+          "label": "t:sections.custom_section.options.background_type.image"
+        },
+        {
+          "value": "video",
+          "label": "t:sections.custom_section.options.background_type.video"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:sections.custom_section.settings.background_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color_background",
+      "id": "background_gradient",
+      "label": "t:sections.custom_section.settings.background_gradient",
+      "default": "linear-gradient(110deg,#FFFFFF,#F4F7FB)"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "t:sections.custom_section.settings.background_image"
+    },
+    {
+      "type": "video",
+      "id": "background_video",
+      "label": "t:sections.custom_section.settings.background_video"
+    },
+    {
+      "type": "select",
+      "id": "background_fit",
+      "label": "t:sections.custom_section.settings.background_fit",
+      "options": [
+        {
+          "value": "cover",
+          "label": "t:sections.custom_section.options.background_fit.cover"
+        },
+        {
+          "value": "contain",
+          "label": "t:sections.custom_section.options.background_fit.contain"
+        },
+        {
+          "value": "fill",
+          "label": "t:sections.custom_section.options.background_fit.fill"
+        }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "range",
+      "id": "background_focal_x",
+      "label": "t:sections.custom_section.settings.background_focal_x",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "background_focal_y",
+      "label": "t:sections.custom_section.settings.background_focal_y",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "overlay_type",
+      "label": "t:sections.custom_section.settings.overlay_type",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.custom_section.options.overlay_type.none"
+        },
+        {
+          "value": "solid",
+          "label": "t:sections.custom_section.options.overlay_type.solid"
+        },
+        {
+          "value": "gradient",
+          "label": "t:sections.custom_section.options.overlay_type.gradient"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "t:sections.custom_section.settings.overlay_color",
+      "default": "#071422"
+    },
+    {
+      "type": "color_background",
+      "id": "overlay_gradient",
+      "label": "t:sections.custom_section.settings.overlay_gradient",
+      "default": "linear-gradient(90deg,#071422,transparent)"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:sections.custom_section.settings.overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 20,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.custom_section.headers.header_3"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:sections.custom_section.settings.custom_class"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:sections.custom_section.settings.anchor_id"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_desktop",
+      "label": "t:sections.custom_section.settings.hide_on_desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_tablet",
+      "label": "t:sections.custom_section.settings.hide_on_tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_mobile",
+      "label": "t:sections.custom_section.settings.hide_on_mobile",
+      "default": false
+    },
+    {
+      "type": "select",
+      "id": "entrance_animation",
+      "label": "t:sections.custom_section.settings.entrance_animation",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.custom_section.options.entrance_animation.none"
+        },
+        {
+          "value": "fade",
+          "label": "t:sections.custom_section.options.entrance_animation.fade"
+        },
+        {
+          "value": "fade-up",
+          "label": "t:sections.custom_section.options.entrance_animation.fade-up"
+        },
+        {
+          "value": "fade-down",
+          "label": "t:sections.custom_section.options.entrance_animation.fade-down"
+        },
+        {
+          "value": "slide-left",
+          "label": "t:sections.custom_section.options.entrance_animation.slide-left"
+        },
+        {
+          "value": "slide-right",
+          "label": "t:sections.custom_section.options.entrance_animation.slide-right"
+        },
+        {
+          "value": "zoom",
+          "label": "t:sections.custom_section.options.entrance_animation.zoom"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "animation_trigger",
+      "label": "t:sections.custom_section.settings.animation_trigger",
+      "options": [
+        {
+          "value": "load",
+          "label": "t:sections.custom_section.options.animation_trigger.load"
+        },
+        {
+          "value": "scroll",
+          "label": "t:sections.custom_section.options.animation_trigger.scroll"
+        }
+      ],
+      "default": "scroll"
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "label": "t:sections.custom_section.settings.animation_duration",
+      "min": 100,
+      "max": 2000,
+      "step": 50,
+      "default": 650,
+      "unit": "ms"
+    },
+    {
+      "type": "range",
+      "id": "animation_delay",
+      "label": "t:sections.custom_section.settings.animation_delay",
+      "min": 0,
+      "max": 2000,
+      "step": 50,
+      "default": 0,
+      "unit": "ms"
+    },
+    {
+      "type": "textarea",
+      "id": "advanced_css",
+      "label": "t:sections.custom_section.settings.custom_css"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.custom_section.presets.empty"
+    }
+  ]
+}
+{% endschema %}
